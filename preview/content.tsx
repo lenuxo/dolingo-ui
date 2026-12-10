@@ -2,13 +2,7 @@ import { useText } from "@/hooks/use-dolingo-locale";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { DemoCard } from "./card";
 import {
   Carousel,
   CarouselContent,
@@ -73,21 +67,6 @@ function DemoBadge() {
       <Badge variant="secondary">{t("草稿", "Draft")}</Badge>
       <Badge variant="outline">{t("归档", "Archived")}</Badge>
     </>
-  );
-}
-
-function DemoCard() {
-  const t = useText();
-  return (
-    <Card className="w-full">
-      <CardHeader>
-        <CardTitle>{t("周末计划", "Weekend plans")}</CardTitle>
-        <CardDescription>
-          {t("周六 · 10:00", "Saturday \u00b7 10:00")}
-        </CardDescription>
-      </CardHeader>
-      <CardContent>{t("工作室设计评审", "Studio design review")}</CardContent>
-    </Card>
   );
 }
 
