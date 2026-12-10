@@ -5,7 +5,7 @@
     "cn@^0.5.2"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.0/public/r/theme.json"
+    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.1/public/r/theme.json"
   ],
   "files": [
     {
