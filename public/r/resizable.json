@@ -6,7 +6,7 @@
     "react-resizable-panels@^4.27.2"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.14/public/r/theme.json"
+    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.15/public/r/theme.json"
   ],
   "files": [
     {

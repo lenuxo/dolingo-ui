@@ -159,18 +159,18 @@ function ThemePanel() {
 function gallery({
   default: items,
 }: {
-  default: { id: string; label: string; Demo: React.ComponentType }[];
+  default: { id: string; title?: string; label: string; Demo: React.ComponentType }[];
 }) {
   return {
     default: function Gallery() {
       const locale = useDolingoLocale();
       return (
         <div className="gallery">
-          {items.map(({ id, label, Demo }) => (
+          {items.map(({ id, title, label, Demo }) => (
             <article key={id} id={"demo-" + id}>
               <div className="tile-head">
                 <h3>
-                  {id
+                  {title ?? id
                     .split("-")
                     .map((w) =>
                       w === "otp"
@@ -242,7 +242,7 @@ function App({ changeLanguage }: { changeLanguage: () => void }) {
           <div>
             <div className="release">
               <i /> {t("React 组件库", "React component library")}{" "}
-              <span>/</span> v0.2.14
+              <span>/</span> v0.2.15
             </div>
             <h1>
               Dolingo <em>UI.</em>

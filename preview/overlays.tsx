@@ -23,23 +23,13 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import {
-  HoverCard,
-  HoverCardContent,
-  HoverCardTrigger,
-} from "@/components/ui/hover-card";
+import { DemoHoverCard, DemoTooltip } from "./hints";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Switch } from "@/components/ui/switch";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-import { Star } from "lucide-react";
 
 function DemoAlertDialog() {
   const t = useText();
@@ -96,26 +86,6 @@ function DemoSheet() {
   );
 }
 
-function DemoHoverCard() {
-  const t = useText();
-  return (
-    <HoverCard>
-      <HoverCardTrigger
-        href="https://github.com/lenuxo/dolingo-ui"
-        className="underline"
-      >
-        @dolingo
-      </HoverCardTrigger>
-      <HoverCardContent>
-        {t(
-          "Dolingo UI · MIT 组件库",
-          "Dolingo UI \u00b7 MIT component library",
-        )}
-      </HoverCardContent>
-    </HoverCard>
-  );
-}
-
 function DemoPopover() {
   const t = useText();
   return (
@@ -129,22 +99,6 @@ function DemoPopover() {
         </label>
       </PopoverContent>
     </Popover>
-  );
-}
-
-function DemoTooltip() {
-  const t = useText();
-  return (
-    <Tooltip>
-      <TooltipTrigger
-        render={
-          <Button variant="outline" aria-label={t("收藏", "Favorites")} />
-        }
-      >
-        <Star />
-      </TooltipTrigger>
-      <TooltipContent>{t("收藏项目", "Add to favorites")}</TooltipContent>
-    </Tooltip>
   );
 }
 

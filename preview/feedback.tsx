@@ -5,7 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
-import { toast } from "sonner";
+import { DemoSonner } from "./toast";
 import { Spinner } from "@/components/ui/spinner";
 
 function DemoAlert() {
@@ -47,18 +47,6 @@ function DemoSkeleton() {
   );
 }
 
-function DemoSonner() {
-  const t = useText();
-  return (
-    <Button
-      variant="outline"
-      onClick={() => toast.success(t("更改已保存", "Changes saved"))}
-    >
-      {t("发送通知", "Send notification")}{" "}
-    </Button>
-  );
-}
-
 function DemoSpinner() {
   const t = useText();
   return (
@@ -72,6 +60,6 @@ export default [
   { id: "alert", label: "提示", Demo: DemoAlert },
   { id: "progress", label: "进度条", Demo: DemoProgress },
   { id: "skeleton", label: "骨架屏", Demo: DemoSkeleton },
-  { id: "sonner", label: "通知", Demo: DemoSonner },
+  { id: "sonner", title: "Toast", label: "通知", Demo: DemoSonner },
   { id: "spinner", label: "加载指示", Demo: DemoSpinner },
 ];
