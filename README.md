@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.6/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.7/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.6/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.7/public/r/{name}.json"
   }
 }
 ```
@@ -44,7 +44,7 @@ import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
 
 ## Supported components
 
-The v0.2.6 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.7 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
@@ -77,6 +77,10 @@ Pair `Checkbox` with a visible label or provide an accessible name. Use `checked
 ## Radio Group
 
 Give the group an accessible name and associate each `RadioGroupItem` with a label. Arrow keys move between options. Pass `disabled` to lock the entire group or an individual option, and `aria-invalid={true}` on the group or item to show validation styling.
+
+## Command
+
+Use `Command` inline or put it inside `CommandDialog`. Pass a button through `trigger` to open the dialog and restore focus on close. Use `CommandGroup`, `CommandSeparator` and `CommandEmpty` to organize results. `CommandShortcut` displays a shortcut label. Handle its key combination in your application.
 
 ## Development
 

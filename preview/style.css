@@ -379,7 +379,8 @@ footer {
     #demo-button-group,
     #demo-card,
     #demo-checkbox,
-    #demo-radio-group
+    #demo-radio-group,
+    #demo-command
   ) {
   grid-column: 1 / -1;
 }
@@ -388,7 +389,8 @@ footer {
     #demo-button-group,
     #demo-card,
     #demo-checkbox,
-    #demo-radio-group
+    #demo-radio-group,
+    #demo-command
   )
   .stage {
   display: block;

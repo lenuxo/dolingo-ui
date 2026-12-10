@@ -7,13 +7,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import {
-  Command,
-  CommandEmpty,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
+import { DemoCommand } from "./command";
 import { toast } from "sonner";
 import {
   ContextMenu,
@@ -76,25 +70,6 @@ function DemoBreadcrumb() {
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
-  );
-}
-
-function DemoCommand() {
-  const t = useText();
-  return (
-    <Command className="border">
-      <CommandInput placeholder={t("搜索操作", "Search actions")} />
-      <CommandList>
-        <CommandEmpty>{t("无匹配操作", "No matching actions")}</CommandEmpty>
-        {[t("创建文档", "Create document"), t("导出文件", "Export file")].map(
-          (v) => (
-            <CommandItem key={v} onSelect={() => toast(v)}>
-              {v}
-            </CommandItem>
-          ),
-        )}
-      </CommandList>
-    </Command>
   );
 }
 
