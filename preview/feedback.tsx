@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DemoSonner } from "./toast";
-import { Spinner } from "@/components/ui/spinner";
+import { DemoSpinner } from "./spinner";
 
 function DemoAlert() {
   const t = useText();
@@ -44,15 +44,6 @@ function DemoSkeleton() {
       <Skeleton className="h-4 w-full" />
       <Skeleton className="h-4 w-1/2" />
     </div>
-  );
-}
-
-function DemoSpinner() {
-  const t = useText();
-  return (
-    <>
-      <Spinner /> {t("正在加载", "Loading")}{" "}
-    </>
   );
 }
 

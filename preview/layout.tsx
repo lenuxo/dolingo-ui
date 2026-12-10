@@ -6,7 +6,7 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
+import { DemoSeparator } from "./separator";
 
 function DemoResizable() {
   const t = useText();
@@ -33,17 +33,6 @@ function DemoScrollArea() {
         </p>
       ))}
     </ScrollArea>
-  );
-}
-
-function DemoSeparator() {
-  const t = useText();
-  return (
-    <div className="stack">
-      <strong>{t("工作空间", "Workspace")}</strong>
-      <Separator />
-      <span>{t("个人设置", "Personal settings")}</span>
-    </div>
   );
 }
 

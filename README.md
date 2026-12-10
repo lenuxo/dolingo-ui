@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.15/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.16/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.15/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.16/public/r/{name}.json"
   }
 }
 ```
@@ -52,9 +52,15 @@ The gallery shows physical and logical popup sides, a hover card inside a dialog
 
 Install `@dolingo/sonner` for Toast and mount `Toaster` once. Use the usual `toast()`, `toast.success()` or `toast.promise()` calls from `sonner`. The gallery shows dismissible notifications, an undo action and both async outcomes.
 
+## Textarea, spinner, slider and separator
+
+Textarea grows with its content and uses the same field colors, focus ring and raised edge as Input. The gallery covers labels, hints, validation and disabled fields. Spinner supports size overrides through `className`, pauses animation for reduced motion and can be hidden from assistive technology with `aria-hidden` when nearby text already announces the loading state.
+
+Pass a number to Slider for one thumb or an array for a range. Use `getAriaLabel` to name each thumb and `getAriaValueText` when the value needs units. Separator supports both orientations. Pass `decorative` when the line only adds visual separation, such as between links in an already labeled navigation group.
+
 ## Supported components
 
-The v0.2.15 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.16 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |

@@ -13,7 +13,7 @@ Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Bas
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.15/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.16/public/r/{name}.json"
   }
 }
 ```
@@ -27,7 +27,7 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 也可以直接使用固定版本的 URL。
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.15/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.16/public/r/input-group.json
 ```
 
 CLI 会把源码写入项目配置的组件和 hooks 目录。安装共享主题会更新全局 shadcn 颜色和圆角变量，项目中引用这些变量的已有界面也会随之变化。使用 Tooltip 时，在相应组件树外层挂载 `TooltipProvider`；使用通知时，安装 `@dolingo/sonner` 并在应用中挂载一次 `Toaster`。
@@ -54,9 +54,15 @@ import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
 
 安装 `@dolingo/sonner` 并挂载一次 `Toaster`，即可通过 Sonner 的 `toast()`、`toast.success()` 或 `toast.promise()` 发送通知。预览中可关闭通知、撤销操作，以及查看异步成功和失败两种结果。
 
+## 多行输入、加载指示、滑块和分隔线
+
+Textarea 会随内容增高，并与 Input 共用字段颜色、焦点环和下沿样式。预览包含标签、说明、校验和禁用状态。Spinner 可通过 `className` 调整大小，并遵循减少动态效果设置。已有文字提示加载状态时，可给图标设置 `aria-hidden`。
+
+为 Slider 传入数字可得到单个滑块，传入数组可选择范围。使用 `getAriaLabel` 分别命名各滑块，数值需要单位时可以用 `getAriaValueText`。Separator 支持水平和垂直布局，纯装饰线可设置 `decorative`，例如已有导航分组里的链接分隔线。
+
 ## 支持的组件
 
-v0.2.15 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
+v0.2.16 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
 
 | 类别 | 可安装的组件 ID |
 | --- | --- |

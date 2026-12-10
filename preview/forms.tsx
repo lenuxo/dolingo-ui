@@ -23,8 +23,8 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { DemoRadioGroup } from "./radio-group";
 import { DemoSelect } from "./select";
 import { DemoSwitch } from "./switch";
-import { Slider } from "@/components/ui/slider";
-import { Textarea } from "@/components/ui/textarea";
+import { DemoSlider } from "./slider";
+import { DemoTextarea } from "./textarea";
 
 function DemoCalendar() {
   const [date, setDate] = useState<Date | undefined>(() => new Date());
@@ -73,34 +73,6 @@ function DemoNativeSelect() {
       <option>{t("简体中文", "Simplified Chinese")}</option>
       <option>English</option>
     </NativeSelect>
-  );
-}
-
-function DemoSlider() {
-  const t = useText();
-  const [n, setN] = useState(65);
-  return (
-    <div className="stack">
-      <span>
-        {t("音量 ·", "Volume \u00b7")} {n}%
-      </span>
-      <Slider
-        aria-label={t("音量", "Volume")}
-        value={[n]}
-        onValueChange={(v) => setN(Array.isArray(v) ? v[0] : v)}
-      />
-    </div>
-  );
-}
-
-function DemoTextarea() {
-  const t = useText();
-  return (
-    <Textarea
-      aria-label={t("笔记", "Notes")}
-      placeholder={t("写下你的想法…", "Write down your thoughts\u2026")}
-      rows={3}
-    />
   );
 }
 
