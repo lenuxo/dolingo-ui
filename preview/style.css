@@ -373,10 +373,24 @@ footer {
   }
 }
 
-.gallery :is(#demo-button, #demo-button-group, #demo-card, #demo-checkbox) {
+.gallery
+  :is(
+    #demo-button,
+    #demo-button-group,
+    #demo-card,
+    #demo-checkbox,
+    #demo-radio-group
+  ) {
   grid-column: 1 / -1;
 }
-:is(#demo-button, #demo-button-group, #demo-card, #demo-checkbox) .stage {
+:is(
+    #demo-button,
+    #demo-button-group,
+    #demo-card,
+    #demo-checkbox,
+    #demo-radio-group
+  )
+  .stage {
   display: block;
 }
 .button-matrix {

@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { DemoRadioGroup } from "./radio-group";
 import {
   Select,
   SelectContent,
@@ -151,23 +151,6 @@ function DemoNativeSelect() {
       <option>{t("简体中文", "Simplified Chinese")}</option>
       <option>English</option>
     </NativeSelect>
-  );
-}
-
-function DemoRadioGroup() {
-  const t = useText();
-  return (
-    <RadioGroup
-      defaultValue="weekly"
-      aria-label={t("摘要频率", "Digest frequency")}
-    >
-      {["weekly", "daily"].map((v, i) => (
-        <label key={v}>
-          <RadioGroupItem value={v} />
-          {[t("每周摘要", "Weekly digest"), t("每日摘要", "Daily digest")][i]}
-        </label>
-      ))}
-    </RadioGroup>
   );
 }
 
