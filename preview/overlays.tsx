@@ -12,15 +12,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import { DemoDialog } from "./dialog";
 import {
   Drawer,
   DrawerClose,
@@ -84,31 +76,6 @@ function DemoAlertDialog() {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  );
-}
-
-function DemoDialog() {
-  const t = useText();
-  return (
-    <Dialog>
-      <DialogTrigger render={<Button variant="outline" />}>
-        {t("查看详情", "View details")}{" "}
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>{t("查看详情", "View details")}</DialogTitle>
-          <DialogDescription>
-            {t(
-              "设计稿 · 最近更新于昨天",
-              "Design file \u00b7 Updated yesterday",
-            )}
-          </DialogDescription>
-        </DialogHeader>
-        <DialogClose render={<Button variant="outline" />}>
-          {t("关闭", "Close")}
-        </DialogClose>
-      </DialogContent>
-    </Dialog>
   );
 }
 
