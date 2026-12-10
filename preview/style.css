@@ -383,6 +383,11 @@ footer {
     #demo-input,
     #demo-input-group,
     #demo-input-otp,
+    #demo-select,
+    #demo-switch,
+    #demo-tabs,
+    #demo-toggle,
+    #demo-toggle-group,
     #demo-command
   ) {
   grid-column: 1 / -1;
@@ -396,6 +401,11 @@ footer {
     #demo-input,
     #demo-input-group,
     #demo-input-otp,
+    #demo-select,
+    #demo-switch,
+    #demo-tabs,
+    #demo-toggle,
+    #demo-toggle-group,
     #demo-command
   )
   .stage {

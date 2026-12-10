@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.10/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.11/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.10/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.11/public/r/{name}.json"
   }
 }
 ```
@@ -44,7 +44,7 @@ import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
 
 ## Supported components
 
-The v0.2.10 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.11 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
@@ -97,6 +97,14 @@ Use the native input `type`, associate a label, and use `aria-describedby` for h
 Use `InputGroupAddon` with `inline-start`, `inline-end`, `block-start`, or `block-end`. Place `InputGroupInput` or `InputGroupTextarea` inside the group so its focus and disabled states style the outer frame. Pass `disabled` to any addon button that should be unavailable.
 
 In `InputOTP`, match the number of slots to `maxLength`, and set `aria-invalid` on the single input to mark all groups. Use `pattern` to restrict accepted characters and `pasteTransformer` to normalize copied codes, such as removing spaces or hyphens.
+
+## Select and Switch
+
+Use `SelectTrigger` with a visible label or accessible name. The default and standalone small trigger are 48px and 44px tall. A small trigger in `ButtonGroup` aligns with a 40px button. Use `SelectContent` with `alignItemWithTrigger={false}` to position the popup on a chosen side. Pair `Switch` with a label and use `checked` and `onCheckedChange` for controlled state.
+
+## Tabs, Toggle, and Toggle Group
+
+Use `TabsList` with `variant="line"` for underlined tabs. Set `orientation="vertical"` on `Tabs` or `ToggleGroup` for vertical layout and Up/Down navigation. Use `defaultPressed` or `pressed` for a standalone toggle, and `multiple` on a group where several items can be pressed. For joined outline items set `spacing={0}`. Give icon-only controls an accessible name.
 
 ## Development
 

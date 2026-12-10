@@ -52,7 +52,7 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from "@/components/ui/sidebar";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DemoTabs } from "./tabs";
 
 function DemoBreadcrumb() {
   const t = useText();
@@ -194,24 +194,6 @@ function DemoSidebar() {
         </SidebarMenu>
       </Sidebar>
     </SidebarProvider>
-  );
-}
-
-function DemoTabs() {
-  const t = useText();
-  return (
-    <Tabs defaultValue="details">
-      <TabsList>
-        <TabsTrigger value="details">{t("详情", "Details")}</TabsTrigger>
-        <TabsTrigger value="history">{t("历史", "History")}</TabsTrigger>
-      </TabsList>
-      <TabsContent value="details">
-        {t("设计文件 · 2.4 MB", "Design file \u00b7 2.4 MB")}
-      </TabsContent>
-      <TabsContent value="history">
-        {t("昨天更新了文件", "File updated yesterday")}
-      </TabsContent>
-    </Tabs>
   );
 }
 

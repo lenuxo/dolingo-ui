@@ -3,16 +3,8 @@ import { useText } from "@/hooks/use-dolingo-locale";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { DemoButtonGroup } from "./button-group";
-import { Toggle } from "@/components/ui/toggle";
-import {
-  AlignCenter,
-  AlignLeft,
-  AlignRight,
-  ArrowRight,
-  Bold,
-  Plus,
-} from "lucide-react";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ArrowRight, Plus } from "lucide-react";
+import { DemoToggle, DemoToggleGroup } from "./toggle";
 
 const variants = [
   "default",
@@ -123,36 +115,6 @@ function DemoButton() {
         );
       })}
     </Tabs>
-  );
-}
-
-function DemoToggle() {
-  const t = useText();
-  return (
-    <Toggle variant="outline" aria-label={t("加粗", "Bold")}>
-      <Bold /> {t("加粗", "Bold")}{" "}
-    </Toggle>
-  );
-}
-
-function DemoToggleGroup() {
-  const t = useText();
-  return (
-    <ToggleGroup
-      defaultValue={["left"]}
-      variant="outline"
-      aria-label={t("对齐", "Alignment")}
-    >
-      <ToggleGroupItem value="left" aria-label={t("左对齐", "Align left")}>
-        <AlignLeft />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="center" aria-label={t("居中", "Center")}>
-        <AlignCenter />
-      </ToggleGroupItem>
-      <ToggleGroupItem value="right" aria-label={t("右对齐", "Align right")}>
-        <AlignRight />
-      </ToggleGroupItem>
-    </ToggleGroup>
   );
 }
 

@@ -13,7 +13,7 @@ Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Bas
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.10/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.11/public/r/{name}.json"
   }
 }
 ```
@@ -27,7 +27,7 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 也可以直接使用固定版本的 URL。
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.10/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.11/public/r/input-group.json
 ```
 
 CLI 会把源码写入项目配置的组件和 hooks 目录。安装共享主题会更新全局 shadcn 颜色和圆角变量，项目中引用这些变量的已有界面也会随之变化。使用 Tooltip 时，在相应组件树外层挂载 `TooltipProvider`；使用通知时，安装 `@dolingo/sonner` 并在应用中挂载一次 `Toaster`。
@@ -46,7 +46,7 @@ import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
 
 ## 支持的组件
 
-v0.2.10 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
+v0.2.11 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
 
 | 类别 | 可安装的组件 ID |
 | --- | --- |
@@ -99,6 +99,14 @@ Card 默认使用 24px 间距，`size="sm"` 使用 16px。可在根组件覆盖 
 `InputGroupAddon` 支持 `inline-start`、`inline-end`、`block-start` 和 `block-end` 四个位置。使用组内的 `InputGroupInput` 或 `InputGroupTextarea`，外框就能随控件的聚焦和禁用状态变化。需要禁用附加区按钮时，在按钮上设置 `disabled`。
 
 `InputOTP` 的槽位总数应与 `maxLength` 一致。在验证码输入上设置 `aria-invalid` 会同步标记各组。可用 `pattern` 限制字符，用 `pasteTransformer` 去掉粘贴内容中的空格或连字符。
+
+## 选择框与开关
+
+为 `SelectTrigger` 关联可见标签或提供可访问名称。默认和独立小号触发器分别高 48px 和 44px。小号触发器在 `ButtonGroup` 中与 40px 按钮对齐。在 `SelectContent` 上设置 `alignItemWithTrigger={false}`，即可按指定方向弹出菜单。为 `Switch` 关联标签，受控状态用 `checked` 和 `onCheckedChange`。
+
+## 选项卡、切换按钮与切换组
+
+将 `TabsList` 设为 `variant="line"` 可使用下划线样式。要纵向排列并使用上下方向键导航，在 `Tabs` 或 `ToggleGroup` 上设置 `orientation="vertical"`。独立切换按钮可用 `defaultPressed` 或 `pressed`，切换组可用 `multiple` 开启多选。描边组用 `spacing={0}` 拼接边框。纯图标控件需提供可访问名称。
 
 ## 本地开发
 

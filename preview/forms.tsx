@@ -22,15 +22,9 @@ import { DemoInputOtp } from "./input-otp";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { DemoRadioGroup } from "./radio-group";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { DemoSelect } from "./select";
+import { DemoSwitch } from "./switch";
 import { Slider } from "@/components/ui/slider";
-import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 
 function DemoCalendar() {
@@ -108,24 +102,6 @@ function DemoNativeSelect() {
   );
 }
 
-function DemoSelect() {
-  const t = useText();
-  return (
-    <Select defaultValue={t("草稿", "Draft")}>
-      <SelectTrigger aria-label={t("发布状态", "Publication status")}>
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        {[t("草稿", "Draft"), t("已发布", "Published")].map((v) => (
-          <SelectItem key={v} value={v}>
-            {v}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
-  );
-}
-
 function DemoSlider() {
   const t = useText();
   const [n, setN] = useState(65);
@@ -140,15 +116,6 @@ function DemoSlider() {
         onValueChange={(v) => setN(Array.isArray(v) ? v[0] : v)}
       />
     </div>
-  );
-}
-
-function DemoSwitch() {
-  const t = useText();
-  return (
-    <label>
-      <Switch defaultChecked /> {t("自动保存", "Autosave")}{" "}
-    </label>
   );
 }
 

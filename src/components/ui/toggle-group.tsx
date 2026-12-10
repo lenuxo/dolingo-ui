@@ -11,13 +11,11 @@ import { toggleVariants } from "@/components/ui/toggle"
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
     spacing?: number
-    orientation?: "horizontal" | "vertical"
   }
 >({
   size: "default",
   variant: "default",
   spacing: 2,
-  orientation: "horizontal",
 })
 
 function ToggleGroup({
@@ -26,6 +24,7 @@ function ToggleGroup({
   size,
   spacing = 2,
   orientation = "horizontal",
+  style,
   children,
   ...props
 }: ToggleGroupPrimitive.Props &
@@ -33,6 +32,7 @@ function ToggleGroup({
     spacing?: number
     orientation?: "horizontal" | "vertical"
   }) {
+  const gapStyle = { "--gap": spacing } as React.CSSProperties
   return (
     <ToggleGroupPrimitive
       data-slot="toggle-group"
@@ -40,15 +40,18 @@ function ToggleGroup({
       data-size={size}
       data-spacing={spacing}
       data-orientation={orientation}
-      style={{ "--gap": spacing } as React.CSSProperties}
+      orientation={orientation}
+      style={typeof style === "function"
+        ? (state) => ({ ...gapStyle, ...style(state) })
+        : { ...gapStyle, ...style }}
       className={cn(
-        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-[spacing=0]:data-[variant=outline]:rounded-lg data-vertical:flex-col data-vertical:items-stretch",
+        "group/toggle-group flex w-fit max-w-full flex-row items-center gap-[--spacing(var(--gap))] data-vertical:flex-col data-vertical:items-stretch",
         className
       )}
       {...props}
     >
       <ToggleGroupContext.Provider
-        value={{ variant, size, spacing, orientation }}
+        value={{ variant, size, spacing }}
       >
         {children}
       </ToggleGroupContext.Provider>
@@ -64,19 +67,21 @@ function ToggleGroupItem({
   ...props
 }: TogglePrimitive.Props & VariantProps<typeof toggleVariants>) {
   const context = React.useContext(ToggleGroupContext)
+  const itemVariant = context.variant ?? variant
+  const itemSize = context.size ?? size
 
   return (
     <TogglePrimitive
       data-slot="toggle-group-item"
-      data-variant={context.variant || variant}
-      data-size={context.size || size}
+      data-variant={itemVariant}
+      data-size={itemSize}
       data-spacing={context.spacing}
       className={cn(
-        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-3 group-data-[spacing=0]/toggle-group:shadow-none focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-2.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-2.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-3xl group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-3xl group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-3xl group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-3xl data-[state=on]:bg-muted group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
-        toggleVariants({
-          variant: context.variant || variant,
-          size: context.size || size,
-        }),
+        toggleVariants({ variant: itemVariant, size: itemSize }),
+        "relative shrink-0 focus-visible:z-10 data-[spacing=0]:rounded-none",
+        "group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-s-[var(--dolingo-button-radius,1rem)] group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-e-[var(--dolingo-button-radius,1rem)]",
+        "group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-[var(--dolingo-button-radius,1rem)] group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-[var(--dolingo-button-radius,1rem)]",
+        "group-data-horizontal/toggle-group:data-[spacing=0]:[&:is([data-variant=outline]+[data-variant=outline])]:border-s-0 group-data-vertical/toggle-group:data-[spacing=0]:[&:is([data-variant=outline]+[data-variant=outline])]:border-t-0",
         className
       )}
       {...props}
