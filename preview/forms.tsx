@@ -14,8 +14,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox";
-import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { DemoField } from "./field";
 import { DemoInput } from "./input";
 import { DemoInputGroup } from "./input-group";
 import { DemoInputOtp } from "./input-otp";
@@ -64,21 +63,6 @@ function DemoCombobox() {
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
-  );
-}
-
-function DemoField() {
-  const t = useText();
-  return (
-    <Field>
-      <FieldLabel htmlFor="project-name">
-        {t("项目名称", "Project name")}
-      </FieldLabel>
-      <Input id="project-name" placeholder={t("工作室", "Studio")} />
-      <FieldDescription>
-        {t("显示在工作区顶部。", "Shown at the top of your workspace.")}
-      </FieldDescription>
-    </Field>
   );
 }
 

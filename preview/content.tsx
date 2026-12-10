@@ -16,14 +16,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { Bar, BarChart, XAxis } from "recharts";
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty";
-import { Folder } from "lucide-react";
+import { DemoEmpty } from "./empty";
 import { DemoItem } from "./item";
 import { Kbd } from "@/components/ui/kbd";
 import {
@@ -100,26 +93,6 @@ function DemoChart() {
         <Bar dataKey="views" fill="var(--color-views)" radius={3} />
       </BarChart>
     </ChartContainer>
-  );
-}
-
-function DemoEmpty() {
-  const t = useText();
-  return (
-    <Empty>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <Folder />
-        </EmptyMedia>
-        <EmptyTitle>{t("暂无收藏", "No favorites yet")}</EmptyTitle>
-        <EmptyDescription>
-          {t(
-            "收藏的文件会显示在这里。",
-            "Your favorite files will appear here.",
-          )}
-        </EmptyDescription>
-      </EmptyHeader>
-    </Empty>
   );
 }
 

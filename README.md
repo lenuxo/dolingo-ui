@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.12/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.13/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.12/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.13/public/r/{name}.json"
   }
 }
 ```
@@ -44,7 +44,7 @@ import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
 
 ## Supported components
 
-The v0.2.12 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.13 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
@@ -111,6 +111,12 @@ Use `TabsList` with `variant="line"` for underlined tabs. Set `orientation="vert
 Compose `Item` with media, content, and actions. Use `variant` and `size` to pick the surface and density. For a clickable row, pass an anchor or button through `render`. When the row has its own link and action button, place them in `ItemContent` and `ItemActions` as siblings. Give direct entries in `ItemGroup` list-item semantics.
 
 Link a `Label` to a checkbox, input, or textarea through `htmlFor` and the control's `id`. Disable the control with `disabled`. Set `data-disabled="true"` on its `Field` or on the label to dim a label that precedes the control.
+
+## Field and Empty
+
+Pair `FieldLabel` with the control using `htmlFor` and `id`. Associate help and error text through `aria-describedby`. Style an invalid field with `data-invalid` on `Field` and `aria-invalid` on the control. Use `orientation="responsive"` inside a `FieldGroup` to switch to a horizontal layout once the group is wide enough. `FieldError` accepts one message or a list of error objects.
+
+Compose `EmptyHeader` with a title, description, and optional media. Put recovery actions or search inside `EmptyContent`. Add `border` for a dashed outline, or `bg-muted` for a tinted surface.
 
 ## Development
 
