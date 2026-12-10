@@ -38,12 +38,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
-import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-} from "@/components/ui/pagination";
+import { DemoPagination } from "./pagination";
 import { useState } from "react";
 import {
   Sidebar,
@@ -150,30 +145,6 @@ function DemoNavigationMenu() {
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
-  );
-}
-
-function DemoPagination() {
-  const [n, setN] = useState(1);
-  return (
-    <Pagination>
-      <PaginationContent>
-        {[1, 2, 3].map((i) => (
-          <PaginationItem key={i}>
-            <PaginationLink
-              href="#catalog"
-              isActive={i === n}
-              onClick={(e) => {
-                e.preventDefault();
-                setN(i);
-              }}
-            >
-              {i}
-            </PaginationLink>
-          </PaginationItem>
-        ))}
-      </PaginationContent>
-    </Pagination>
   );
 }
 

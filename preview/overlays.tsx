@@ -24,12 +24,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { DemoHoverCard, DemoTooltip } from "./hints";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { Switch } from "@/components/ui/switch";
+import { DemoPopover } from "./popover";
 
 function DemoAlertDialog() {
   const t = useText();
@@ -83,22 +78,6 @@ function DemoSheet() {
         </SheetClose>
       </SheetContent>
     </Sheet>
-  );
-}
-
-function DemoPopover() {
-  const t = useText();
-  return (
-    <Popover>
-      <PopoverTrigger render={<Button variant="outline" />}>
-        {t("显示设置", "Display settings")}{" "}
-      </PopoverTrigger>
-      <PopoverContent>
-        <label>
-          <Switch /> {t("紧凑模式", "Compact mode")}{" "}
-        </label>
-      </PopoverContent>
-    </Popover>
   );
 }
 

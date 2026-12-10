@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.16/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.17/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.16/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.17/public/r/{name}.json"
   }
 }
 ```
@@ -58,9 +58,15 @@ Textarea grows with its content and uses the same field colors, focus ring and r
 
 Pass a number to Slider for one thumb or an array for a range. Use `getAriaLabel` to name each thumb and `getAriaValueText` when the value needs units. Separator supports both orientations. Pass `decorative` when the line only adds visual separation, such as between links in an already labeled navigation group.
 
+## Select, scroll area, popover and pagination
+
+Select wraps long option text and keeps the menu within the viewport. The gallery includes groups, multiple selection, item alignment, validation, and a select inside a dialog. Set Scroll Area's `orientation` to `horizontal` or `both` to add a horizontal scrollbar. Pass labels and other viewport attributes through `viewportProps`.
+
+Popover supports physical and logical placement, alignment, viewport collision padding, and `PopoverClose`. Pagination uses `aria-current="page"` for the active link. Pass `disabled` to disable a page link, such as Previous on the first page. Links still support regular URLs and browser navigation.
+
 ## Supported components
 
-The v0.2.16 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.17 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |

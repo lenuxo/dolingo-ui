@@ -5,7 +5,7 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { DemoScrollArea } from "./scroll-area";
 import { DemoSeparator } from "./separator";
 
 function DemoResizable() {
@@ -20,19 +20,6 @@ function DemoResizable() {
         <div className="p-4">{t("内容", "Content")}</div>
       </ResizablePanel>
     </ResizablePanelGroup>
-  );
-}
-
-function DemoScrollArea() {
-  const t = useText();
-  return (
-    <ScrollArea className="h-28 w-full rounded-lg border">
-      {Array.from({ length: 12 }, (_, i) => (
-        <p className="p-2" key={i}>
-          {t("文档", "Document")} {i + 1}
-        </p>
-      ))}
-    </ScrollArea>
   );
 }
 

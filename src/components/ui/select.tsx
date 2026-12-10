@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
@@ -38,7 +40,7 @@ function SelectTrigger({
       data-slot="select-trigger"
       data-size={size}
       className={cn(
-        "flex w-fit min-w-0 max-w-full cursor-pointer items-center justify-between gap-1.5 rounded-[var(--dolingo-button-radius,1rem)] border-2 border-input bg-muted px-4 py-2 text-[15px] font-bold whitespace-nowrap text-foreground shadow-[0_4px_0_var(--input)] transition-[border-color,background-color,box-shadow] outline-none motion-reduce:transition-none data-placeholder:text-muted-foreground data-[size=default]:h-12 data-[size=sm]:h-11",
+        "flex w-fit min-w-0 max-w-full cursor-pointer items-center justify-between group/select-trigger gap-1.5 rounded-[var(--dolingo-button-radius,1rem)] border-2 border-input bg-muted px-4 py-2 text-[15px] font-bold whitespace-nowrap text-foreground shadow-[0_4px_0_var(--input)] transition-[border-color,background-color,box-shadow] outline-none motion-reduce:transition-none data-placeholder:text-muted-foreground hover:bg-muted/75 aria-expanded:bg-muted data-[size=default]:h-12 data-[size=sm]:h-11",
         "focus-visible:ring-3 focus-visible:not-aria-invalid:border-ring focus-visible:not-aria-invalid:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
@@ -48,7 +50,7 @@ function SelectTrigger({
       {children}
       <SelectPrimitive.Icon
         render={
-          <ChevronDownIcon aria-hidden="true" className="pointer-events-none size-4 text-muted-foreground" />
+          <ChevronDownIcon aria-hidden="true" className="pointer-events-none size-4 text-muted-foreground transition-transform group-aria-expanded/select-trigger:rotate-180 motion-reduce:transition-none" />
         }
       />
     </SelectPrimitive.Trigger>
@@ -63,11 +65,12 @@ function SelectContent({
   align = "center",
   alignOffset = 0,
   alignItemWithTrigger = true,
+  collisionPadding = 8,
   ...props
 }: SelectPrimitive.Popup.Props &
   Pick<
     SelectPrimitive.Positioner.Props,
-    "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"
+    "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger" | "collisionPadding"
   >) {
   return (
     <SelectPrimitive.Portal>
@@ -77,20 +80,23 @@ function SelectContent({
         align={align}
         alignOffset={alignOffset}
         alignItemWithTrigger={alignItemWithTrigger}
+        collisionPadding={collisionPadding}
         className="isolate z-50"
       >
         <SelectPrimitive.Popup
           data-slot="select-content"
           data-align-trigger={alignItemWithTrigger}
-          className={cn(
-            "relative isolate z-50 max-h-[min(var(--available-height,100dvh),22rem)] w-(--anchor-width) min-w-[min(9rem,var(--available-width,100vw))] max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain rounded-[18px] border-2 border-border bg-popover text-popover-foreground duration-100",
-            "motion-safe:data-[align-trigger=false]:data-open:animate-in motion-safe:data-[align-trigger=false]:data-closed:animate-out data-open:fade-in-0 data-open:zoom-in-95 data-closed:fade-out-0 data-closed:zoom-out-95",
-            className
-          )}
+          className={(state) =>
+            cn(
+              "relative isolate z-50 max-h-[min(var(--available-height,100dvh),22rem)] w-(--anchor-width) min-w-[min(9rem,var(--available-width,100vw),calc(100vw-1rem))] max-w-[min(var(--available-width,100vw),calc(100vw-1rem))] origin-(--transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain rounded-[18px] border-2 border-border bg-popover text-popover-foreground outline-none",
+              "data-[align-trigger=false]:transition-[scale,opacity] duration-150 ease-out data-[align-trigger=false]:data-starting-style:scale-95 data-[align-trigger=false]:data-starting-style:opacity-0 data-[align-trigger=false]:data-ending-style:scale-95 data-[align-trigger=false]:data-ending-style:opacity-0 data-instant:transition-none motion-reduce:transition-none",
+              typeof className === "function" ? className(state) : className
+            )
+          }
           {...props}
         >
           <SelectScrollUpButton />
-          <SelectPrimitive.List className="p-1">{children}</SelectPrimitive.List>
+          <SelectPrimitive.List data-slot="select-list" className="min-w-0 p-1">{children}</SelectPrimitive.List>
           <SelectScrollDownButton />
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
@@ -126,12 +132,12 @@ function SelectItem({
       )}
       {...props}
     >
-      <SelectPrimitive.ItemText className="flex min-w-0 flex-1 items-center gap-2 break-words">
+      <SelectPrimitive.ItemText className="flex min-w-0 flex-1 items-center gap-2 wrap-anywhere">
         {children}
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         render={
-          <span aria-hidden="true" className="pointer-events-none absolute end-2 flex size-4 items-center justify-center" />
+          <span aria-hidden="true" className="pointer-events-none absolute end-2 top-1/2 flex size-4 -translate-y-1/2 items-center justify-center text-primary" />
         }
       >
         <CheckIcon className="pointer-events-none" />

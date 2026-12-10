@@ -24,25 +24,26 @@ type ExampleProps = {
   rich?: boolean;
   multiple?: boolean;
   options?: Option[];
+  onSelection?: (value: string) => void;
 };
 const positions = [
   ["top", "上方", "Top"], ["right", "右侧", "Right"], ["bottom", "下方", "Bottom"],
   ["left", "左侧", "Left"], ["inline-start", "起始侧", "Inline start"], ["inline-end", "结束侧", "Inline end"],
 ] as const;
 
-function OptionView({ option }: { option: Option }) {
+function OptionView({ option, compact = false }: { option: Option; compact?: boolean }) {
   return (
     <span className="inline-flex min-w-0 items-center gap-2">
       {option.icon}
       <span className="min-w-0">
-        <span className="block truncate">{option.label}</span>
+        <span className={compact ? "block truncate" : "block whitespace-normal wrap-anywhere"}>{option.label}</span>
         {option.description && <span className="block whitespace-normal text-xs font-normal text-muted-foreground">{option.description}</span>}
       </span>
     </span>
   );
 }
 
-function ExampleSelect({ label, id, describedBy, options, size, side = "bottom", aligned = false, disabled, invalid, rich, multiple }: ExampleProps) {
+function ExampleSelect({ label, id, describedBy, options, size, side = "bottom", aligned = false, disabled, invalid, rich, multiple, onSelection }: ExampleProps) {
   const t = useText();
   const entries = options ?? [
     { value: "draft", label: t("草稿", "Draft") },
@@ -50,8 +51,9 @@ function ExampleSelect({ label, id, describedBy, options, size, side = "bottom",
     { value: "published", label: t("已发布", "Published") },
     { value: "archived", label: t("已归档", "Archived"), disabled: true },
   ];
+  const defaultValue = multiple ? [] : rich || aligned ? entries[0]?.value : undefined;
   return (
-    <Select<string, boolean> items={entries} defaultValue={rich ? entries[0].value : multiple ? [] : undefined} disabled={disabled} multiple={multiple}>
+    <Select<string, boolean> items={entries} defaultValue={defaultValue} disabled={disabled} multiple={multiple} onValueChange={(value) => { if (typeof value === "string") onSelection?.(value); }}>
       <SelectTrigger
         id={id}
         size={size}
@@ -63,7 +65,7 @@ function ExampleSelect({ label, id, describedBy, options, size, side = "bottom",
         <SelectValue placeholder={label}>
           {(value) => {
             const entry = entries.find((option) => option.value === value);
-            if (entry && (rich || entry.icon)) return <OptionView option={entry} />;
+            if (entry && (rich || entry.icon)) return <OptionView option={entry} compact />;
             if (Array.isArray(value) && value.length > 0) {
               return entries.filter((option) => value.includes(option.value)).map((option) => option.label).join(", ");
             }
@@ -85,11 +87,13 @@ function ExampleSelect({ label, id, describedBy, options, size, side = "bottom",
 function SelectField({ invalid = false }: { invalid?: boolean }) {
   const t = useText();
   const id = useId();
+  const [chosen, setChosen] = useState("");
+  const showError = invalid && !chosen;
   return (
-    <Field data-invalid={invalid || undefined}>
+    <Field data-invalid={showError || undefined}>
       <FieldLabel htmlFor={id}>{t("发布状态", "Publication status")}</FieldLabel>
-      <ExampleSelect id={id} describedBy={id + "-hint"} label={t("选择状态", "Choose a status")} invalid={invalid} />
-      {invalid
+      <ExampleSelect id={id} describedBy={id + "-hint"} label={t("选择状态", "Choose a status")} invalid={showError} onSelection={setChosen} />
+      {showError
         ? <FieldError id={id + "-hint"}>{t("请选择一个状态。", "Choose a status to continue.")}</FieldError>
         : <FieldDescription id={id + "-hint"}>{t("状态会显示在项目列表中。", "The status appears in the project list.")}</FieldDescription>}
     </Field>
@@ -132,13 +136,17 @@ export function DemoSelect() {
     { label: t("资料", "Documents"), items: [{ value: "report", label: t("报告", "Report") }, { value: "notes", label: t("笔记", "Notes") }] },
     { label: t("媒体", "Media"), items: [{ value: "photo", label: t("照片", "Photo") }, { value: "audio", label: t("音频", "Audio") }] },
   ];
-  const large = Array.from({length: 40}, (_, i) => ({value: `item-${i+1}`, label:t(`条目 ${i+1}`, `Item ${i+1}`)}));
+  const large = Array.from({ length: 40 }, (_, i) => ({
+    value: `item-${i + 1}`,
+    label: i === 39 ? t("条目 40：包含较长名称的归档项目", "Item 40: an archived project with a longer name") : t(`条目 ${i + 1}`, `Item ${i + 1}`),
+  }));
 
   return (
     <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-      <ControlExample title={t("基础与尺寸", "Basic and sizes")}>
+      <ControlExample title={t("基础", "Basic")}><ExampleSelect label={label} /></ControlExample>
+      <ControlExample title={t("尺寸", "Sizes")}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-4">
-          <ExampleSelect label={label} />
+          <ExampleSelect label={t("默认尺寸", "Default size")} />
           <ExampleSelect label={t("小号选择框", "Small select")} size="sm" />
         </div>
       </ControlExample>
@@ -164,11 +172,11 @@ export function DemoSelect() {
           </SelectContent>
         </Select>
       </ControlExample>
-      <ControlExample title={t("长列表与多选", "Large list and multiple selection")}>
-        <div className="flex flex-wrap gap-x-3 gap-y-4">
-          <ExampleSelect label={t("选择条目", "Choose an item")} options={large} />
-          <ExampleSelect label={t("选择多个图表", "Choose chart types")} options={charts} multiple />
-        </div>
+      <ControlExample title={t("长列表", "Large List")}>
+        <ExampleSelect label={t("选择条目", "Choose an item")} options={large} />
+      </ControlExample>
+      <ControlExample title={t("多选", "Multiple Selection")}>
+        <ExampleSelect label={t("选择多个图表", "Choose chart types")} options={charts} multiple />
       </ControlExample>
       <ControlExample title={t("带说明的选项", "Descriptive options")}>
         <ExampleSelect label={t("显示密度", "Display density")} rich options={[
@@ -176,17 +184,19 @@ export function DemoSelect() {
           {value:"compact",label:t("紧凑", "Compact"),description:t("在屏幕上显示更多条目。", "Show more items on screen.")},
         ]} />
       </ControlExample>
-      <ControlExample title={t("搭配按钮与选项对齐", "Button and item alignment")}>
+      <ControlExample title={t("搭配按钮", "With Button")}>
         <SelectWithButton />
         <SelectWithButton size="sm" />
+      </ControlExample>
+      <ControlExample title={t("对齐当前选项", "Item Aligned")}>
         <ExampleSelect label={t("对齐当前选项", "Align current item")} aligned />
       </ControlExample>
-      <ControlExample title={t("表单状态", "Field states")}>
-        <SelectField />
-        <SelectField invalid />
+      <ControlExample title={t("搭配字段", "With Field")}><SelectField /></ControlExample>
+      <ControlExample title={t("无效状态", "Invalid")}><SelectField invalid /></ControlExample>
+      <ControlExample title={t("禁用", "Disabled")}>
         <ExampleSelect label={t("已禁用的选择框", "Disabled select")} disabled />
       </ControlExample>
-      <ControlExample title={t("搭配输入与弹窗", "With inputs and a dialog")}>
+      <ControlExample title={t("搭配输入和原生选择框", "With Input and Native Select")}>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-4">
           <Input type="search" aria-label={t("搜索项目", "Search projects")} placeholder={t("搜索项目", "Search projects")} />
           <ExampleSelect label={t("筛选", "Filter")} />
@@ -195,6 +205,8 @@ export function DemoSelect() {
             <NativeSelectOption>{t("按日期", "By date")}</NativeSelectOption>
           </NativeSelect>
         </div>
+      </ControlExample>
+      <ControlExample title={t("在对话框内", "In Dialog")}>
         <Dialog>
           <DialogTrigger render={<Button variant="outline" className="justify-self-start" />}>{t("打开弹窗", "Open dialog")}</DialogTrigger>
           <DialogContent>
