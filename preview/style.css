@@ -195,7 +195,7 @@
   .section-heading { flex-direction: column; align-items: flex-start; gap: .4rem; }
   .section-heading [data-slot="button"] { align-self: flex-start; padding-inline: 0; }
   .catalog-group, .guide-section, .component-stage [id] { scroll-margin-top: 7.25rem; }
-  .command-snippet code { font-size: .78125rem; }
+  .command-snippet code { font-size: .78125rem; white-space: pre-wrap; overflow-wrap: anywhere; }
   .site-footer { margin-top: 3rem; }
 }
 @media (max-width: 380px) {
