@@ -1,7 +1,7 @@
 import { useText } from "@/hooks/use-dolingo-locale";
 import { Calendar } from "@/components/ui/calendar";
 import { useState } from "react";
-import { Checkbox } from "@/components/ui/checkbox";
+import { DemoCheckbox } from "./checkbox";
 import {
   Combobox,
   ComboboxContent,
@@ -44,15 +44,6 @@ import { Textarea } from "@/components/ui/textarea";
 function DemoCalendar() {
   const [date, setDate] = useState<Date | undefined>(() => new Date());
   return <Calendar mode="single" selected={date} onSelect={setDate} />;
-}
-
-function DemoCheckbox() {
-  const t = useText();
-  return (
-    <label>
-      <Checkbox defaultChecked /> {t("接收更新通知", "Receive updates")}{" "}
-    </label>
-  );
 }
 
 function DemoCombobox() {

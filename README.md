@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.4/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.5/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.4/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.5/public/r/{name}.json"
   }
 }
 ```
@@ -44,7 +44,7 @@ import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
 
 ## Supported components
 
-The v0.2.4 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.5 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
@@ -69,6 +69,10 @@ Card uses 24px spacing by default and 16px with `size="sm"`. Set `--card-spacing
 ## Button Group
 
 Place components directly in `ButtonGroup` to join their edges. Use `ButtonGroupText` for labels or live values and `orientation="vertical"` to stack controls. Nested groups retain their own corners and have a gap between them. A grouped Select trigger matches the 48px default or 40px small button height.
+
+## Checkbox
+
+Pair `Checkbox` with a visible label or provide an accessible name. Use `checked` and `onCheckedChange` to control selection, `indeterminate` for partial selection, `disabled` to disable interaction, and `aria-invalid={true}` to mark a validation error. The gallery shows partial selection in the table header.
 
 ## Development
 

@@ -2,24 +2,29 @@
 
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { cn } from "cn"
-import { CheckIcon } from "lucide-react"
+import { CheckIcon, MinusIcon } from "lucide-react"
 
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer relative flex size-6 shrink-0 items-center justify-center rounded-[5px] border-2 border-input transition-shadow outline-none group-has-disabled/field:opacity-50 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 aria-invalid:aria-checked:border-primary dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground group-has-[:focus-visible]/field-label:data-checked:border-primary dark:data-checked:bg-primary",
+        "group/checkbox peer relative flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border-2 border-input outline-none transition-[background-color,border-color,box-shadow] motion-reduce:transition-none after:absolute after:-inset-x-3 after:-inset-y-2",
+        "disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default",
+        "dark:data-unchecked:bg-input/30 [&:is([data-checked],[data-indeterminate])]:border-primary [&:is([data-checked],[data-indeterminate])]:bg-primary [&:is([data-checked],[data-indeterminate])]:text-primary-foreground",
+        "focus-visible:ring-3 focus-visible:[&:not([aria-invalid=true],[data-invalid])]:ring-ring/50 focus-visible:data-unchecked:[&:not([aria-invalid=true],[data-invalid])]:border-ring",
+        "group-has-[>[data-slot=field]]/field-label:focus-visible:[&:not([aria-invalid=true],[data-invalid])]:ring-0 group-has-[>[data-slot=field]]/field-label:focus-visible:data-unchecked:[&:not([aria-invalid=true],[data-invalid])]:border-input",
+        "[&:is([aria-invalid=true],[data-invalid])]:ring-3 [&:is([aria-invalid=true],[data-invalid])]:ring-destructive/20 dark:[&:is([aria-invalid=true],[data-invalid])]:ring-destructive/40 [&:is([aria-invalid=true],[data-invalid])[data-unchecked]]:border-destructive",
         className
       )}
       {...props}
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"
-        className="grid place-content-center text-current transition-none [&>svg]:size-4"
+        className="grid place-content-center text-current [&>svg]:size-4"
       >
-        <CheckIcon
-        />
+        <CheckIcon strokeWidth={2.5} aria-hidden="true" className="group-data-indeterminate/checkbox:hidden" />
+        <MinusIcon strokeWidth={2.5} aria-hidden="true" className="hidden group-data-indeterminate/checkbox:block" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
