@@ -19,14 +19,7 @@ import { Bar, BarChart, XAxis } from "recharts";
 import { DemoEmpty } from "./empty";
 import { DemoItem } from "./item";
 import { Kbd } from "@/components/ui/kbd";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { DemoTable } from "./table";
 
 function DemoAspectRatio() {
   return (
@@ -91,28 +84,6 @@ function DemoKbd() {
       <Kbd>⌘</Kbd>
       <Kbd>K</Kbd>
     </>
-  );
-}
-
-function DemoTable() {
-  const t = useText();
-  return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>{t("文件", "File")}</TableHead>
-          <TableHead>{t("格式", "Format")}</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {[t("封面", "Cover"), t("图标", "Icon")].map((v, i) => (
-          <TableRow key={v}>
-            <TableCell>{v}</TableCell>
-            <TableCell>{i ? "SVG" : "PNG"}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
   );
 }
 

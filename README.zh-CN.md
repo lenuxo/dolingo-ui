@@ -13,7 +13,7 @@ Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Bas
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.17/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.18/public/r/{name}.json"
   }
 }
 ```
@@ -27,7 +27,7 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 也可以直接使用固定版本的 URL。
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.17/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.18/public/r/input-group.json
 ```
 
 CLI 会把源码写入项目配置的组件和 hooks 目录。安装共享主题会更新全局 shadcn 颜色和圆角变量，项目中引用这些变量的已有界面也会随之变化。使用 Tooltip 时，在相应组件树外层挂载 `TooltipProvider`；使用通知时，安装 `@dolingo/sonner` 并在应用中挂载一次 `Toaster`。
@@ -66,9 +66,15 @@ Select 支持长选项换行，菜单会根据视口限制尺寸。预览包括�
 
 Popover 支持物理和逻辑方向、对齐、视口边距与 `PopoverClose`。Pagination 用 `aria-current="page"` 标识当前页。传入 `disabled` 可禁用分页链接，例如首页的上一页。可用链接仍支持常规 URL 与浏览器导航。
 
+## 侧滑面板和表格
+
+Sheet 支持从视口四边滑入并遵循减少动态效果设置。将长内容放在 `SheetBody` 中，可在标题和页脚之间滚动。面板内已提供自己的 `SheetClose` 时，可用 `showCloseButton={false}` 隐藏右上角关闭按钮。
+
+Table 保留原生表格语义，宽表格可在容器内横向滚动。用 `containerProps={{ role: "region", tabIndex: 0, "aria-label": "…" }}` 给滚动容器命名并让键盘可聚焦。预览包括表格说明、合计、选中行、行菜单、选择框和可编辑数量。
+
 ## 支持的组件
 
-v0.2.17 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
+v0.2.18 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
 
 | 类别 | 可安装的组件 ID |
 | --- | --- |

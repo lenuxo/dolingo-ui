@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.17/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.18/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.17/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.18/public/r/{name}.json"
   }
 }
 ```
@@ -64,9 +64,15 @@ Select wraps long option text and keeps the menu within the viewport. The galler
 
 Popover supports physical and logical placement, alignment, viewport collision padding, and `PopoverClose`. Pagination uses `aria-current="page"` for the active link. Pass `disabled` to disable a page link, such as Previous on the first page. Links still support regular URLs and browser navigation.
 
+## Sheet and table
+
+Sheet supports all four viewport edges and respects reduced motion. Put long content in `SheetBody` to scroll it between the header and footer. Use `showCloseButton={false}` to hide the top-right control when the panel provides its own `SheetClose`.
+
+Table uses native table semantics and a horizontally scrollable wrapper. Give wide tables a labeled keyboard scroll target with `containerProps={{ role: "region", tabIndex: 0, "aria-label": "…" }}`. The gallery includes captions, totals, selected rows, row menus, selects, and editable quantities.
+
 ## Supported components
 
-The v0.2.17 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.18 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |

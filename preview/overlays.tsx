@@ -14,15 +14,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { DemoDialog } from "./dialog";
 import { DemoDrawer } from "./drawer";
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { DemoSheet } from "./sheet";
 import { DemoHoverCard, DemoTooltip } from "./hints";
 import { DemoPopover } from "./popover";
 
@@ -53,31 +45,6 @@ function DemoAlertDialog() {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  );
-}
-
-function DemoSheet() {
-  const t = useText();
-  return (
-    <Sheet>
-      <SheetTrigger render={<Button variant="outline" />}>
-        {t("打开面板", "Open panel")}{" "}
-      </SheetTrigger>
-      <SheetContent>
-        <SheetHeader>
-          <SheetTitle>{t("打开面板", "Open panel")}</SheetTitle>
-          <SheetDescription>
-            {t(
-              "设计稿 · 最近更新于昨天",
-              "Design file \u00b7 Updated yesterday",
-            )}
-          </SheetDescription>
-        </SheetHeader>
-        <SheetClose render={<Button variant="outline" />}>
-          {t("关闭", "Close")}
-        </SheetClose>
-      </SheetContent>
-    </Sheet>
   );
 }
 
