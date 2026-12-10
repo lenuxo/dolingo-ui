@@ -6,7 +6,7 @@
     "cn@^0.5.2"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.1.1/public/r/theme.json"
   ],
   "files": [
     {

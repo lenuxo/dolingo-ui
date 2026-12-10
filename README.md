@@ -1,4 +1,4 @@
-# Frame Study UI
+# Dolingo UI
 
 An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Its ink-and-amber palette includes light and dark modes, compact corners, bordered cards and system typography. The registry contains 54 UI modules, one mobile breakpoint hook and a shared theme.
 
@@ -7,7 +7,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.1.1/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -15,13 +15,13 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@frame-study": "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.1.1/public/r/{name}.json"
   }
 }
 ```
 
 ```sh
-pnpm dlx shadcn@latest add @frame-study/button
+pnpm dlx shadcn@latest add @dolingo/button
 ```
 
 Each UI item installs the shared theme, which sets global shadcn color variables and radius for light and dark modes. Existing components using these variables also change appearance. The CLI writes source into your configured UI and hooks directories; review its prompts for existing files. Use the standard shadcn base stylesheet and dark-mode class in the consuming app. Tooltip and toast consumers mount TooltipProvider and Toaster where needed.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
-  "title": "Frame Study theme",
+  "title": "Dolingo theme",
   "description": "Ink and amber surfaces for light and dark appearance.",
   "cssVars": {
     "light": {
