@@ -6,7 +6,11 @@ import {
   Combobox,
   ComboboxContent,
   ComboboxEmpty,
-  ComboboxInput,
+  ComboboxValue,
+  ComboboxChips,
+  ComboboxChip,
+  ComboboxChipsInput,
+  useComboboxAnchor,
   ComboboxItem,
   ComboboxList,
 } from "@/components/ui/combobox";
@@ -53,19 +57,26 @@ function DemoCheckbox() {
 
 function DemoCombobox() {
   const t = useText();
+  const anchor = useComboboxAnchor();
+  const cities = [
+    t("北京", "Beijing"),
+    t("杭州", "Hangzhou"),
+    t("成都", "Chengdu"),
+  ];
   return (
-    <Combobox
-      items={[
-        t("北京", "Beijing"),
-        t("杭州", "Hangzhou"),
-        t("成都", "Chengdu"),
-      ]}
-    >
-      <ComboboxInput
-        aria-label={t("选择城市", "Choose a city")}
-        placeholder={t("搜索城市", "Search cities")}
-      />
-      <ComboboxContent>
+    <Combobox multiple items={cities} defaultValue={[cities[0]]}>
+      <ComboboxChips ref={anchor} className="w-full">
+        <ComboboxValue>
+          {(values: string[]) =>
+            values.map((city) => <ComboboxChip key={city}>{city}</ComboboxChip>)
+          }
+        </ComboboxValue>
+        <ComboboxChipsInput
+          aria-label={t("选择城市", "Choose cities")}
+          placeholder={t("搜索城市", "Search cities")}
+        />
+      </ComboboxChips>
+      <ComboboxContent anchor={anchor}>
         <ComboboxEmpty>{t("无匹配城市", "No matching cities")}</ComboboxEmpty>
         <ComboboxList>
           {(item: string) => (

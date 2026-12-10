@@ -15,6 +15,12 @@ function DemoButton() {
         {t("保存更改", "Save changes")}
       </Button>
       <Button
+        variant="secondary"
+        onClick={() => toast(t("已创建副本", "Copy created"))}
+      >
+        {t("创建副本", "Duplicate")}
+      </Button>
+      <Button
         variant="outline"
         onClick={() => toast(t("已创建草稿", "Draft created"))}
       >

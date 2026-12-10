@@ -7,77 +7,85 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Dolingo theme",
-      "description": "Leaf green light and dark palettes with raised controls.",
+      "description": "Grass-green actions, sky-blue focus and cool neutral surfaces in light and dark modes.",
       "cssVars": {
         "light": {
-          "background": "#f7faf6",
-          "foreground": "#233123",
+          "background": "#fbfdff",
+          "foreground": "#213b4a",
           "card": "#ffffff",
-          "primary": "#64cf35",
-          "primary-foreground": "#153308",
-          "secondary": "#e4f0e0",
-          "secondary-foreground": "#2c4927",
-          "muted": "#eff5ed",
-          "muted-foreground": "#52654d",
-          "accent": "#e3f7d9",
-          "accent-foreground": "#25521a",
-          "destructive": "#b72c38",
-          "border": "#ccdcca",
-          "input": "#92aa89",
-          "ring": "#32801f",
-          "card-foreground": "#233123",
+          "primary": "#367f19",
+          "primary-foreground": "#ffffff",
+          "secondary": "#e4f4ff",
+          "secondary-foreground": "#164663",
+          "muted": "#f0f5f8",
+          "muted-foreground": "#4b6472",
+          "accent": "#e7f8cb",
+          "accent-foreground": "#325a16",
+          "destructive": "#bc3344",
+          "border": "#c9d9e1",
+          "input": "#829aa8",
+          "ring": "#087bb3",
+          "card-foreground": "#213b4a",
           "popover": "#ffffff",
-          "popover-foreground": "#233123",
+          "popover-foreground": "#213b4a",
           "sidebar": "#ffffff",
-          "sidebar-foreground": "#233123",
-          "sidebar-primary": "#64cf35",
-          "sidebar-primary-foreground": "#153308",
-          "sidebar-accent": "#e3f7d9",
-          "sidebar-accent-foreground": "#25521a",
-          "sidebar-border": "#ccdcca",
-          "sidebar-ring": "#32801f",
-          "chart-1": "#32801f",
-          "chart-2": "#315f91",
-          "chart-3": "#23776d",
-          "chart-4": "#765098",
-          "chart-5": "#a84f3f",
+          "sidebar-foreground": "#213b4a",
+          "sidebar-primary": "#367f19",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#e7f8cb",
+          "sidebar-accent-foreground": "#325a16",
+          "sidebar-border": "#c9d9e1",
+          "sidebar-ring": "#087bb3",
+          "chart-1": "#54aa26",
+          "chart-2": "#2698ce",
+          "chart-3": "#e59239",
+          "chart-4": "#9462bb",
+          "chart-5": "#d55363",
           "radius": "0.4375rem",
-          "dolingo-button-edge": "#388821",
-          "dolingo-button-radius": "1rem"
+          "dolingo-button-edge": "#245c0e",
+          "dolingo-button-radius": "1rem",
+          "dolingo-action-blue": "#116fa2",
+          "dolingo-blue-edge": "#0d547c",
+          "dolingo-danger-ink": "#ffffff",
+          "dolingo-link-blue": "#146e9b"
         },
         "dark": {
-          "background": "#152017",
-          "foreground": "#eaf3e7",
-          "card": "#1c2a1e",
-          "primary": "#86dd54",
-          "primary-foreground": "#14290d",
-          "secondary": "#2a402b",
-          "secondary-foreground": "#d7edd2",
-          "muted": "#263528",
-          "muted-foreground": "#b0c4ab",
-          "accent": "#294625",
-          "accent-foreground": "#cbefba",
-          "destructive": "#ff938a",
-          "border": "#405442",
-          "input": "#57715a",
-          "ring": "#9ee87a",
-          "card-foreground": "#eaf3e7",
-          "popover": "#1c2a1e",
-          "popover-foreground": "#eaf3e7",
-          "sidebar": "#1c2a1e",
-          "sidebar-foreground": "#eaf3e7",
-          "sidebar-primary": "#86dd54",
-          "sidebar-primary-foreground": "#14290d",
-          "sidebar-accent": "#294625",
-          "sidebar-accent-foreground": "#cbefba",
-          "sidebar-border": "#405442",
-          "sidebar-ring": "#9ee87a",
-          "chart-1": "#9ee87a",
-          "chart-2": "#8dc5ff",
-          "chart-3": "#75d2bf",
-          "chart-4": "#dda3ff",
-          "chart-5": "#ffa795",
-          "dolingo-button-edge": "#487f36"
+          "background": "#0e1e29",
+          "foreground": "#e7f3f9",
+          "card": "#162b39",
+          "primary": "#83d746",
+          "primary-foreground": "#17300b",
+          "secondary": "#193b50",
+          "secondary-foreground": "#cfecff",
+          "muted": "#1e3442",
+          "muted-foreground": "#a9c1cf",
+          "accent": "#284320",
+          "accent-foreground": "#d0f3a7",
+          "destructive": "#ff8c96",
+          "border": "#375260",
+          "input": "#5f7e8e",
+          "ring": "#58c4f1",
+          "card-foreground": "#e7f3f9",
+          "popover": "#162b39",
+          "popover-foreground": "#e7f3f9",
+          "sidebar": "#162b39",
+          "sidebar-foreground": "#e7f3f9",
+          "sidebar-primary": "#83d746",
+          "sidebar-primary-foreground": "#17300b",
+          "sidebar-accent": "#284320",
+          "sidebar-accent-foreground": "#d0f3a7",
+          "sidebar-border": "#375260",
+          "sidebar-ring": "#58c4f1",
+          "chart-1": "#85cf49",
+          "chart-2": "#52b9ef",
+          "chart-3": "#f9ac61",
+          "chart-4": "#c79aee",
+          "chart-5": "#ff8998",
+          "dolingo-button-edge": "#487e24",
+          "dolingo-action-blue": "#1873a4",
+          "dolingo-blue-edge": "#10517a",
+          "dolingo-danger-ink": "#29151b",
+          "dolingo-link-blue": "#80d0fa"
         }
       }
     },
@@ -96,7 +104,7 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -113,8 +121,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/button.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -131,7 +139,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -147,7 +155,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -164,7 +172,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -182,7 +190,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -200,8 +208,8 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-dolingo-locale.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-dolingo-locale.json"
       ]
     },
     {
@@ -219,8 +227,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/separator.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/separator.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -238,7 +246,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -256,9 +264,9 @@
         "react-day-picker@^10.0.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/button.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-dolingo-locale.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-dolingo-locale.json"
       ]
     },
     {
@@ -274,7 +282,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -292,9 +300,9 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/button.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-dolingo-locale.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-dolingo-locale.json"
       ]
     },
     {
@@ -311,7 +319,7 @@
         "recharts@^3.8.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -329,7 +337,7 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -345,7 +353,7 @@
         "@base-ui/react@^1.9.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -363,9 +371,9 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/button.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/input-group.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/input-group.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -383,10 +391,10 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/dialog.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/input-group.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-dolingo-locale.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/dialog.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/input-group.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-dolingo-locale.json"
       ]
     },
     {
@@ -404,7 +412,7 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -422,9 +430,9 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/button.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-dolingo-locale.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-dolingo-locale.json"
       ]
     },
     {
@@ -441,7 +449,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -459,7 +467,7 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -476,7 +484,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -493,9 +501,9 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/label.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/separator.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/label.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/separator.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -512,7 +520,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -529,10 +537,10 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/button.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/input.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/textarea.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/input.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/textarea.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -550,7 +558,7 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -567,7 +575,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -585,8 +593,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/separator.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/separator.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -602,7 +610,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -618,7 +626,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -636,8 +644,8 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/dropdown-menu.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/dropdown-menu.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -654,7 +662,7 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -673,7 +681,7 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -690,9 +698,9 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/button.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-dolingo-locale.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-dolingo-locale.json"
       ]
     },
     {
@@ -709,7 +717,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -726,7 +734,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -743,7 +751,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -760,7 +768,7 @@
         "react-resizable-panels@^4.27.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -777,7 +785,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -795,7 +803,7 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -812,7 +820,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -830,9 +838,9 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/button.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-dolingo-locale.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-dolingo-locale.json"
       ]
     },
     {
@@ -851,15 +859,15 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/button.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/input.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/separator.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/sheet.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/skeleton.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/tooltip.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-mobile.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-dolingo-locale.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/input.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/separator.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/sheet.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/skeleton.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/tooltip.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-mobile.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-dolingo-locale.json"
       ]
     },
     {
@@ -875,7 +883,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -892,7 +900,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -910,8 +918,8 @@
         "sonner@^2.0.8"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-dolingo-locale.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-dolingo-locale.json"
       ]
     },
     {
@@ -928,8 +936,8 @@
         "lucide-react@^1.89.0"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/use-dolingo-locale.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/use-dolingo-locale.json"
       ]
     },
     {
@@ -946,7 +954,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -962,7 +970,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -980,7 +988,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -996,7 +1004,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -1014,8 +1022,8 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json",
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/toggle.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/toggle.json"
       ]
     },
     {
@@ -1033,7 +1041,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
@@ -1050,7 +1058,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
-        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/theme.json"
+        "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/theme.json"
       ]
     },
     {
