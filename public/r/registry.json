@@ -1,0 +1,1054 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "frame-study",
+  "homepage": "https://github.com/lenuxo/frame-study-ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Frame Study theme",
+      "description": "Ink and amber surfaces for light and dark appearance.",
+      "cssVars": {
+        "light": {
+          "background": "#f6f8fb",
+          "foreground": "#152538",
+          "card": "#ffffff",
+          "primary": "#854700",
+          "primary-foreground": "#ffffff",
+          "secondary": "#e4ebf3",
+          "secondary-foreground": "#213d58",
+          "muted": "#edf1f6",
+          "muted-foreground": "#4d6276",
+          "accent": "#fff0d6",
+          "accent-foreground": "#603504",
+          "destructive": "#b72c38",
+          "border": "#ced8e2",
+          "input": "#92a6ba",
+          "ring": "#956010",
+          "card-foreground": "#152538",
+          "popover": "#ffffff",
+          "popover-foreground": "#152538",
+          "sidebar": "#ffffff",
+          "sidebar-foreground": "#152538",
+          "sidebar-primary": "#854700",
+          "sidebar-primary-foreground": "#ffffff",
+          "sidebar-accent": "#fff0d6",
+          "sidebar-accent-foreground": "#603504",
+          "sidebar-border": "#ced8e2",
+          "sidebar-ring": "#956010",
+          "chart-1": "#965400",
+          "chart-2": "#315f91",
+          "chart-3": "#23776d",
+          "chart-4": "#765098",
+          "chart-5": "#a84f3f",
+          "radius": "0.4375rem"
+        },
+        "dark": {
+          "background": "#121a25",
+          "foreground": "#e6edf5",
+          "card": "#192433",
+          "primary": "#ffc879",
+          "primary-foreground": "#241707",
+          "secondary": "#233246",
+          "secondary-foreground": "#d6e3f0",
+          "muted": "#202c3a",
+          "muted-foreground": "#a9bacb",
+          "accent": "#423322",
+          "accent-foreground": "#ffdcac",
+          "destructive": "#ff938a",
+          "border": "#39485a",
+          "input": "#516278",
+          "ring": "#ffd094",
+          "card-foreground": "#e6edf5",
+          "popover": "#192433",
+          "popover-foreground": "#e6edf5",
+          "sidebar": "#192433",
+          "sidebar-foreground": "#e6edf5",
+          "sidebar-primary": "#ffc879",
+          "sidebar-primary-foreground": "#241707",
+          "sidebar-accent": "#423322",
+          "sidebar-accent-foreground": "#ffdcac",
+          "sidebar-border": "#39485a",
+          "sidebar-ring": "#ffd094",
+          "chart-1": "#ffbf68",
+          "chart-2": "#8dc5ff",
+          "chart-3": "#75d2bf",
+          "chart-4": "#dda3ff",
+          "chart-5": "#ffa795"
+        }
+      }
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "aspect-ratio",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/aspect-ratio.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/separator.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0",
+        "react-day-picker@^10.0.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "carousel",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "embla-carousel-react@^8.6.0",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "recharts@^3.8.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/input-group.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/command.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cmdk@^1.1.1",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/dialog.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/input-group.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/label.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/separator.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/input.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/textarea.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/input-otp.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "input-otp@^1.5.0",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "item",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/item.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/separator.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/dropdown-menu.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "native-select",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/native-select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/resizable.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "react-resizable-panels@^4.27.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/button.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/input.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/separator.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/sheet.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/skeleton.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/tooltip.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/use-mobile.json"
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "lucide-react@^1.89.0",
+        "next-themes@^0.4.6",
+        "sonner@^2.0.8"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2",
+        "lucide-react@^1.89.0"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/toggle-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json",
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/toggle.json"
+      ]
+    },
+    {
+      "name": "toggle",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/toggle.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "class-variance-authority@^0.7.1",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react@^1.9.0",
+        "cn@^0.5.2"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/lenuxo/frame-study-ui/v0.1.0/public/r/theme.json"
+      ]
+    },
+    {
+      "name": "use-mobile",
+      "type": "registry:hook",
+      "files": [
+        {
+          "path": "src/hooks/use-mobile.ts",
+          "type": "registry:hook"
+        }
+      ]
+    }
+  ]
+}
