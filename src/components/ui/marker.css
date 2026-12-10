@@ -1,0 +1,14 @@
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-slot="marker-content"][data-shimmer] {
+    background-image: linear-gradient(105deg, currentColor 35%, var(--foreground) 50%, currentColor 65%);
+    background-size: 250% 100%;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: dolingo-marker-shimmer 2.4s linear infinite;
+  }
+}
+
+@keyframes dolingo-marker-shimmer {
+  from { background-position: 125% 0; }
+  to { background-position: -25% 0; }
+}

@@ -30,14 +30,7 @@ import {
   MenubarMenu,
   MenubarTrigger,
 } from "@/components/ui/menubar";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu";
+import { DemoNavigationMenu } from "./navigation-menu";
 import { DemoPagination } from "./pagination";
 import { useState } from "react";
 import {
@@ -125,26 +118,6 @@ function DemoMenubar() {
         </MenubarMenu>
       ))}
     </Menubar>
-  );
-}
-
-function DemoNavigationMenu() {
-  const t = useText();
-  return (
-    <NavigationMenu>
-      <NavigationMenuList>
-        <NavigationMenuItem>
-          <NavigationMenuTrigger>
-            {t("资源", "Resources")}
-          </NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <NavigationMenuLink href="https://github.com/lenuxo/dolingo-ui">
-              {t("GitHub 仓库", "GitHub repository")}{" "}
-            </NavigationMenuLink>
-          </NavigationMenuContent>
-        </NavigationMenuItem>
-      </NavigationMenuList>
-    </NavigationMenu>
   );
 }
 

@@ -14,7 +14,7 @@ function NativeSelect({
   return (
     <div
       className={cn(
-        "group/native-select relative w-fit has-[select:disabled]:opacity-50",
+        "relative w-fit min-w-0 max-w-full has-[select:disabled]:opacity-50",
         className
       )}
       data-slot="native-select-wrapper"
@@ -23,10 +23,14 @@ function NativeSelect({
       <select
         data-slot="native-select"
         data-size={size}
-        className="h-10 w-full min-w-0 appearance-none rounded-lg border border-input bg-background py-1 pr-8 pl-3 text-sm transition-colors outline-none select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 data-[size=sm]:h-8 dark:bg-background dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40"
+        className={cn(
+          "h-12 w-full min-w-0 cursor-pointer appearance-none truncate rounded-[var(--dolingo-button-radius,1rem)] border-2 border-input bg-muted py-1 ps-4 pe-8 text-base font-bold text-foreground shadow-[0_4px_0_var(--input)] outline-none transition-[border-color,background-color,box-shadow] md:text-[15px] motion-reduce:transition-none data-[size=sm]:h-11",
+          "enabled:hover:bg-muted/70 disabled:cursor-not-allowed focus-visible:ring-3 focus-visible:not-aria-invalid:border-ring focus-visible:not-aria-invalid:ring-ring/50",
+          "aria-invalid:border-destructive aria-invalid:shadow-[0_4px_0_var(--destructive)] aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 forced-colors:appearance-auto forced-colors:pe-2 forced-colors:focus-visible:outline forced-colors:aria-invalid:border-[Mark]"
+        )}
         {...props}
       />
-      <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted-foreground select-none" aria-hidden="true" data-slot="native-select-icon" />
+      <ChevronDownIcon className="pointer-events-none absolute end-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground forced-colors:hidden" aria-hidden="true" data-slot="native-select-icon" />
     </div>
   )
 }

@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Grass-green actions, sky-blue focus rings and cool gray surfaces carry through light and dark modes. Buttons have rounded corners and a raised edge. The registry contains 55 UI modules, a locale provider and mobile breakpoint hook and a shared theme.
+An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Grass-green actions, sky-blue focus rings and cool gray surfaces carry through light and dark modes. Buttons have rounded corners and a raised edge. The registry contains 56 UI modules, a locale provider and mobile breakpoint hook and a shared theme.
 
 [Interactive component gallery](https://lenuxo.github.io/dolingo-ui/)
 
@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.2/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.4.0/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.2/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.4.0/public/r/{name}.json"
   }
 }
 ```
@@ -86,7 +86,7 @@ Progress uses a 16px rounded track and fill by default. Pair `ProgressLabel` wit
 
 ## Supported components
 
-The v0.3.2 release includes the following 55 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.4.0 release includes the following 56 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
@@ -94,11 +94,18 @@ The v0.3.2 release includes the following 55 UI modules. Use each ID after `@dol
 | Forms and selection | `calendar`, `checkbox`, `combobox`, `field`, `input`, `input-group`, `input-otp`, `label`, `native-select`, `questionnaire`, `radio-group`, `select`, `slider`, `switch`, `textarea` |
 | Navigation and menus | `breadcrumb`, `command`, `context-menu`, `dropdown-menu`, `menubar`, `navigation-menu`, `pagination`, `sidebar`, `tabs` |
 | Dialogs and overlays | `alert-dialog`, `dialog`, `drawer`, `hover-card`, `popover`, `sheet`, `tooltip` |
-| Content and data | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `empty`, `item`, `kbd`, `table` |
+| Content and data | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `empty`, `item`, `kbd`, `marker`, `table` |
 | Layout and disclosure | `accordion`, `collapsible`, `resizable`, `scroll-area`, `separator` |
 | Status and feedback | `alert`, `progress`, `skeleton`, `sonner`, `spinner` |
 
 The registry also provides `@dolingo/theme` (shared design tokens) and `@dolingo/use-mobile` (mobile breakpoint hook). For toast notifications, install `@dolingo/sonner` and mount its `Toaster` once in your application.
+
+## Native Select, Navigation Menu, Marker, and Calendar
+
+- **Native Select** uses the system option picker. Use `NativeSelectOptGroup` for grouping, `size="sm"` for a 44px field, and `aria-invalid` with a linked error message for validation.
+- **Navigation Menu** supports triggers that open panels and links that navigate directly. Set `active` on the current link and `closeOnClick` on panel links that stay on the same page.
+- **Marker** provides `MarkerIcon` and `MarkerContent` for compact activity rows. Use `variant="border"` for a bottom divider or `variant="separator"` for an inline rule. Pass a link or button via `render` for interactive rows. Add `shimmer` to `MarkerContent` for a status in progress and `role="status"` to the row to announce updates. The effect follows reduced-motion preferences.
+- **Calendar** supports single dates, multiple dates, ranges, week numbers, and disabled dates. Use `captionLayout="dropdown"` for month and year controls, and pass `locale` or use `DolingoLocaleProvider` to localize it. Compose with `CalendarDayButton` when adding content such as a price to a date.
 
 ## Button
 

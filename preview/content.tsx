@@ -19,6 +19,7 @@ import { Bar, BarChart, XAxis } from "recharts";
 import { DemoEmpty } from "./empty";
 import { DemoItem } from "./item";
 import { Kbd } from "@/components/ui/kbd";
+import { DemoMarker } from "./marker";
 import { DemoTable } from "./table";
 
 function DemoAspectRatio() {
@@ -97,5 +98,6 @@ export default [
   { id: "empty", label: "空状态", Demo: DemoEmpty },
   { id: "item", label: "项目条目", Demo: DemoItem },
   { id: "kbd", label: "键帽", Demo: DemoKbd },
+  { id: "marker", label: "标记", Demo: DemoMarker },
   { id: "table", label: "表格", Demo: DemoTable },
 ];

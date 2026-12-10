@@ -1,6 +1,5 @@
 import { useText } from "@/hooks/use-dolingo-locale";
-import { Calendar } from "@/components/ui/calendar";
-import { useState } from "react";
+import { DemoCalendar } from "./calendar";
 import { DemoCheckbox } from "./checkbox";
 import {
   Combobox,
@@ -19,18 +18,13 @@ import { DemoInput } from "./input";
 import { DemoInputGroup } from "./input-group";
 import { DemoInputOtp } from "./input-otp";
 import { DemoLabel } from "./label";
-import { NativeSelect } from "@/components/ui/native-select";
+import { DemoNativeSelect } from "./native-select";
 import { DemoRadioGroup } from "./radio-group";
 import { DemoQuestionnaire } from "./questionnaire";
 import { DemoSelect } from "./select";
 import { DemoSwitch } from "./switch";
 import { DemoSlider } from "./slider";
 import { DemoTextarea } from "./textarea";
-
-function DemoCalendar() {
-  const [date, setDate] = useState<Date | undefined>(() => new Date());
-  return <Calendar mode="single" selected={date} onSelect={setDate} />;
-}
 
 function DemoCombobox() {
   const t = useText();
@@ -64,16 +58,6 @@ function DemoCombobox() {
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
-  );
-}
-
-function DemoNativeSelect() {
-  const t = useText();
-  return (
-    <NativeSelect aria-label={t("语言", "Language")}>
-      <option>{t("简体中文", "Simplified Chinese")}</option>
-      <option>English</option>
-    </NativeSelect>
   );
 }
 

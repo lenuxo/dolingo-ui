@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker",
+  "title": "Marker",
+  "description": "Compact activity and status rows with optional icons, dividers and a reduced-motion-aware shimmer.",
+  "dependencies": [
+    "@base-ui/react@^1.9.0",
+    "cn@^0.5.2"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.4.0/public/r/theme.json"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/marker.tsx",
+      "content": "\"use client\"\n\nimport { useRender } from \"@base-ui/react/use-render\"\nimport { cn } from \"cn\"\nimport type * as React from \"react\"\n\nimport \"./marker.css\"\n\ntype MarkerVariant = \"default\" | \"border\" | \"separator\"\n\nfunction Marker({\n  className,\n  variant = \"default\",\n  render,\n  ref,\n  ...props\n}: useRender.ComponentProps<\"div\", { variant: MarkerVariant }> & {\n  variant?: MarkerVariant\n}) {\n  return useRender({\n    defaultTagName: \"div\",\n    render,\n    ref,\n    state: { variant },\n    props: {\n      \"data-slot\": \"marker\",\n      className: cn(\n        \"flex w-full min-w-0 items-center gap-2 text-start text-sm leading-5 text-muted-foreground\",\n        \"[&:is(a,button)]:cursor-pointer [&:is(a,button)]:rounded-sm [&:is(a,button):hover]:text-foreground [&:is(a,button):focus-visible]:outline-2 [&:is(a,button):focus-visible]:outline-offset-2 [&:is(a,button):focus-visible]:outline-ring disabled:cursor-not-allowed disabled:opacity-50\",\n        variant === \"border\" && \"border-b border-border pb-2\",\n        variant === \"separator\" && \"after:ms-1 after:h-px after:min-w-6 after:flex-1 after:bg-border\",\n        className\n      ),\n      ...props,\n    },\n  })\n}\n\nfunction MarkerIcon({ className, ...props }: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"marker-icon\"\n      aria-hidden=\"true\"\n      className={cn(\"inline-flex size-4 shrink-0 items-center justify-center [&>svg]:size-full\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction MarkerContent({\n  className,\n  shimmer = false,\n  ...props\n}: React.ComponentProps<\"span\"> & { shimmer?: boolean }) {\n  return (\n    <span\n      data-slot=\"marker-content\"\n      data-shimmer={shimmer || undefined}\n      className={cn(\"min-w-0 font-medium wrap-break-word [&_a]:underline [&_a]:underline-offset-3 [&_strong]:font-bold\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Marker, MarkerContent, MarkerIcon }\n",
+      "type": "registry:ui"
+    },
+    {
+      "path": "src/components/ui/marker.css",
+      "content": "@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {\n  [data-slot=\"marker-content\"][data-shimmer] {\n    background-image: linear-gradient(105deg, currentColor 35%, var(--foreground) 50%, currentColor 65%);\n    background-size: 250% 100%;\n    background-clip: text;\n    -webkit-text-fill-color: transparent;\n    animation: dolingo-marker-shimmer 2.4s linear infinite;\n  }\n}\n\n@keyframes dolingo-marker-shimmer {\n  from { background-position: 125% 0; }\n  to { background-position: -25% 0; }\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
