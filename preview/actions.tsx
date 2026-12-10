@@ -3,7 +3,8 @@ import { useText } from "@/hooks/use-dolingo-locale";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { DemoButtonGroup } from "./button-group";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, Plus, Settings2Icon } from "lucide-react";
+import { useState } from "react";
 import { DemoToggle, DemoToggleGroup } from "./toggle";
 
 const variants = [
@@ -19,6 +20,7 @@ const iconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const;
 
 function DemoButton() {
   const t = useText();
+  const [expanded, setExpanded] = useState(false);
   const examples = [
     { id: "variants", title: t("变体与尺寸", "Variants & Sizes") },
     { id: "right", title: t("右侧图标", "Icon Right") },
@@ -45,6 +47,7 @@ function DemoButton() {
             {title}
           </TabsTrigger>
         ))}
+        <TabsTrigger value="examples">{t("应用示例", "Examples")}</TabsTrigger>
       </TabsList>
       {examples.map(({ id, title }) => {
         const sizes = id === "icon" ? iconSizes : textSizes;
@@ -114,6 +117,19 @@ function DemoButton() {
           </TabsContent>
         );
       })}
+      <TabsContent value="examples" className="grid gap-4 py-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Button variant="outline" onClick={() => toast(t("已取消", "Canceled"))}>{t("取消", "Cancel")}</Button>
+          <Button onClick={() => toast(t("已提交", "Submitted"))}>{t("提交", "Submit")}<ArrowRight data-icon="inline-end" aria-hidden="true" /></Button>
+          <Button variant="secondary" aria-expanded={expanded} aria-controls="button-example-options" onClick={() => setExpanded(!expanded)}>{t("选项", "Options")}</Button>
+          <Button variant="destructive" onClick={() => toast(t("预览删除操作", "Delete action preview"))}>{t("删除", "Delete")}</Button>
+          <Button variant="ghost" size="icon" aria-label={t("设置", "Settings")} onClick={() => toast(t("已打开设置", "Settings opened"))}><Settings2Icon aria-hidden="true" /></Button>
+          <Button variant="link" render={<a href="https://github.com/lenuxo/dolingo-ui#readme" />} nativeButton={false}>{t("文档", "Documentation")}</Button>
+        </div>
+        <div id="button-example-options" hidden={!expanded} className="justify-self-start rounded-lg bg-secondary px-3 py-2 text-sm text-secondary-foreground">
+          {t("次级信息使用 secondary 表面色。", "Secondary information uses the secondary surface color.")}
+        </div>
+      </TabsContent>
     </Tabs>
   );
 }

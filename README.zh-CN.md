@@ -4,7 +4,7 @@
 
 Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Base UI Maia，使用 Lucide 图标和系统字体。浅色与深色主题均以草绿色标记主要操作，以天蓝色标记焦点，正文和表面使用冷蓝灰。
 
-[在线体验全部 56 个组件](https://lenuxo.github.io/dolingo-ui/)
+[在线体验全部 57 个组件](https://lenuxo.github.io/dolingo-ui/)
 
 ## 安装
 
@@ -13,7 +13,7 @@ Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Bas
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.4.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.5.0/public/r/{name}.json"
   }
 }
 ```
@@ -27,7 +27,7 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 也可以直接使用固定版本的 URL。
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.4.0/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.5.0/public/r/input-group.json
 ```
 
 CLI 会把源码写入项目配置的组件和 hooks 目录。安装共享主题会更新全局 shadcn 颜色和圆角变量，项目中引用这些变量的已有界面也会随之变化。使用 Tooltip 时，在相应组件树外层挂载 `TooltipProvider`；使用通知时，安装 `@dolingo/sonner` 并在应用中挂载一次 `Toaster`。
@@ -88,7 +88,7 @@ Progress 默认采用 16 像素的圆角轨道和填充。使用 `ProgressLabel`
 
 ## 支持的组件
 
-v0.4.0 共提供 56 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
+v0.5.0 共提供 57 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
 
 | 类别 | 可安装的组件 ID |
 | --- | --- |
@@ -96,7 +96,7 @@ v0.4.0 共提供 56 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可
 | 表单与选择 | `calendar`, `checkbox`, `combobox`, `field`, `input`, `input-group`, `input-otp`, `label`, `native-select`, `questionnaire`, `radio-group`, `select`, `slider`, `switch`, `textarea` |
 | 导航与菜单 | `breadcrumb`, `command`, `context-menu`, `dropdown-menu`, `menubar`, `navigation-menu`, `pagination`, `sidebar`, `tabs` |
 | 弹层与提示 | `alert-dialog`, `dialog`, `drawer`, `hover-card`, `popover`, `sheet`, `tooltip` |
-| 内容与数据 | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `empty`, `item`, `kbd`, `marker`, `table` |
+| 内容与数据 | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `code-block`, `empty`, `item`, `kbd`, `marker`, `table` |
 | 布局与展开 | `accordion`, `collapsible`, `resizable`, `scroll-area`, `separator` |
 | 状态与反馈 | `alert`, `progress`, `skeleton`, `sonner`, `spinner` |
 
@@ -112,6 +112,27 @@ v0.4.0 共提供 56 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可
 ## 按钮
 
 用 `variant` 选择外观，用 `size` 控制高度。在前置或后置图标上标记 `data-icon="inline-start"` 或 `data-icon="inline-end"`。仅图标按钮用 `icon` 系列尺寸并提供 `aria-label`。设置 `aria-invalid={true}` 会显示错误边框和提示环。预览页可查看这些组合。
+
+### 颜色用途
+
+| 用途 | Token |
+| --- | --- |
+| 主要按钮 | `--primary`、`--primary-foreground`、`--dolingo-button-edge` |
+| 次级背景 | `--secondary`、`--secondary-foreground` |
+| 次要按钮 | `--dolingo-action-blue` 引用 `--spark-blue`，配合 `--dolingo-action-blue-foreground` 和 `--dolingo-blue-edge` |
+| 中性表面上的蓝色文字 | `--dolingo-link-blue` |
+| 结构分隔、控件边界、焦点 | `--border`、`--input`、`--ring` |
+| 错误与危险操作 | `--destructive` 用于文字和校验，`--dolingo-danger-fill` 与 `--dolingo-danger-ink` 用于实色按钮 |
+
+浅色与深色配色沿用参考色相。浅色主题的主绿、链接文字、控件边界、焦点和错误提示按对比度调整。Secondary 按钮在 Spark Blue 底色上使用深色文字。
+
+## 代码块
+
+通过 `pnpm dlx shadcn@latest add @dolingo/code-block` 安装。用 `code` 传入源码，用 `language` 启用语法高亮。`showLineNumbers` 和 `startLine` 控制行号，`lineStates` 按从 1 开始的源码行位置标注新增、删除或高亮。用 `wrapToggle`、`copy`、`downloadName` 添加标题栏操作。`collapsedHeight` 和 `maxHeight` 以像素为单位。传入 `ansi` 可显示基础 ANSI 颜色，复制或下载时会去掉转义序列。
+
+## 骨架屏
+
+Skeleton 使用 `--muted` 与 18px 圆角。可通过 `className` 设置尺寸和圆角，例如 `size-10 rounded-full`。骨架默认隐藏于辅助技术，系统启用减少动态效果时显示静态占位。在实际加载区域设置 `aria-busy`。
 
 ## 卡片
 

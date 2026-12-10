@@ -16,11 +16,14 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { Bar, BarChart, XAxis } from "recharts";
+import { lazy } from "react";
 import { DemoEmpty } from "./empty";
 import { DemoItem } from "./item";
 import { Kbd } from "@/components/ui/kbd";
 import { DemoMarker } from "./marker";
 import { DemoTable } from "./table";
+
+const DemoCodeBlock = lazy(async () => ({ default: (await import("./code-block")).DemoCodeBlock }));
 
 function DemoAspectRatio() {
   return (
@@ -95,6 +98,7 @@ export default [
   { id: "card", label: "卡片", Demo: DemoCard },
   { id: "carousel", label: "轮播", Demo: DemoCarousel },
   { id: "chart", label: "图表", Demo: DemoChart },
+  { id: "code-block", label: "代码块", Demo: DemoCodeBlock },
   { id: "empty", label: "空状态", Demo: DemoEmpty },
   { id: "item", label: "项目条目", Demo: DemoItem },
   { id: "kbd", label: "键帽", Demo: DemoKbd },

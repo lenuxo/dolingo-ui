@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Grass-green actions, sky-blue focus rings and cool gray surfaces carry through light and dark modes. Buttons have rounded corners and a raised edge. The registry contains 56 UI modules, a locale provider and mobile breakpoint hook and a shared theme.
+An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Grass-green actions, sky-blue focus rings and cool gray surfaces carry through light and dark modes. Buttons have rounded corners and a raised edge. The registry contains 57 UI modules, a locale provider and mobile breakpoint hook and a shared theme.
 
 [Interactive component gallery](https://lenuxo.github.io/dolingo-ui/)
 
@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.4.0/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.5.0/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.4.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.5.0/public/r/{name}.json"
   }
 }
 ```
@@ -86,7 +86,7 @@ Progress uses a 16px rounded track and fill by default. Pair `ProgressLabel` wit
 
 ## Supported components
 
-The v0.4.0 release includes the following 56 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.5.0 release includes the following 57 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
@@ -94,7 +94,7 @@ The v0.4.0 release includes the following 56 UI modules. Use each ID after `@dol
 | Forms and selection | `calendar`, `checkbox`, `combobox`, `field`, `input`, `input-group`, `input-otp`, `label`, `native-select`, `questionnaire`, `radio-group`, `select`, `slider`, `switch`, `textarea` |
 | Navigation and menus | `breadcrumb`, `command`, `context-menu`, `dropdown-menu`, `menubar`, `navigation-menu`, `pagination`, `sidebar`, `tabs` |
 | Dialogs and overlays | `alert-dialog`, `dialog`, `drawer`, `hover-card`, `popover`, `sheet`, `tooltip` |
-| Content and data | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `empty`, `item`, `kbd`, `marker`, `table` |
+| Content and data | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `code-block`, `empty`, `item`, `kbd`, `marker`, `table` |
 | Layout and disclosure | `accordion`, `collapsible`, `resizable`, `scroll-area`, `separator` |
 | Status and feedback | `alert`, `progress`, `skeleton`, `sonner`, `spinner` |
 
@@ -110,6 +110,27 @@ The registry also provides `@dolingo/theme` (shared design tokens) and `@dolingo
 ## Button
 
 Use `variant` to choose a treatment and `size` to set its height. Mark leading or trailing SVGs with `data-icon="inline-start"` or `data-icon="inline-end"`. For icon-only actions, use an `icon` size and provide an `aria-label`. Set `aria-invalid={true}` to show the invalid border and ring. The gallery shows all combinations.
+
+### Color roles
+
+| Role | Tokens |
+| --- | --- |
+| Primary actions | `--primary`, `--primary-foreground`, `--dolingo-button-edge` |
+| Secondary surfaces | `--secondary`, `--secondary-foreground` |
+| Secondary buttons | `--spark-blue` through `--dolingo-action-blue`, with `--dolingo-action-blue-foreground` and `--dolingo-blue-edge` |
+| Blue text on a neutral surface | `--dolingo-link-blue` |
+| Structural dividers, control boundaries, focus | `--border`, `--input`, `--ring` |
+| Errors and destructive buttons | `--destructive` for text and validation, `--dolingo-danger-fill` and `--dolingo-danger-ink` for the filled button |
+
+The light and dark palettes follow the reference hues. Primary green in light mode, blue link text, control boundaries, focus and light-mode error text are adjusted for contrast. The Secondary button uses dark text on Spark Blue.
+
+## Code Block
+
+Install with `pnpm dlx shadcn@latest add @dolingo/code-block`. Pass source as `code` and optionally set `language` for syntax highlighting. Use `showLineNumbers` and `startLine` to label lines. `lineStates` marks added, removed, or highlighted lines using one-based source positions. Use `wrapToggle`, `copy`, or `downloadName` to add header actions. `collapsedHeight` and `maxHeight` are in pixels. Pass `ansi` to display basic ANSI colors and copy or download the text with escape sequences removed.
+
+## Skeleton
+
+Skeleton uses the muted surface color and an 18px radius. Set dimensions and override the radius through `className`, such as `size-10 rounded-full` for an avatar. Skeleton is hidden from assistive technology and uses a static fill when reduced motion is requested. Use `aria-busy` on the region that is loading.
 
 ## Card
 

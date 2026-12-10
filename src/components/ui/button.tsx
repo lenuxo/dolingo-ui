@@ -2,21 +2,20 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+const raisedButton = "active:not-aria-[haspopup]:translate-y-1 active:not-aria-[haspopup]:shadow-none motion-reduce:active:not-aria-[haspopup]:translate-y-0"
+
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-[var(--dolingo-button-radius,1rem)] text-[15px] font-extrabold whitespace-nowrap uppercase tracking-wide transition-[background-color,border-color,box-shadow,translate] duration-100 motion-reduce:transition-none outline-none select-none focus-visible:not-aria-invalid:border-ring focus-visible:ring-3 focus-visible:not-aria-invalid:ring-ring/50 active:not-aria-[haspopup]:translate-y-px active:shadow-none motion-reduce:active:not-aria-[haspopup]:translate-y-0 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-[var(--dolingo-button-radius,1rem)] text-[15px] font-extrabold whitespace-nowrap uppercase tracking-wide transition-[background-color,border-color,box-shadow,translate] duration-100 motion-reduce:transition-none outline-none select-none focus-visible:not-aria-invalid:border-ring focus-visible:ring-3 focus-visible:not-aria-invalid:ring-ring forced-colors:focus-visible:outline-2 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default:
-          "border-2 border-primary bg-primary text-primary-foreground shadow-[0_4px_0_var(--dolingo-button-edge)] hover:brightness-105",
-        secondary:
-          "border-2 border-[color:var(--dolingo-action-blue)] bg-[var(--dolingo-action-blue)] text-white shadow-[0_4px_0_var(--dolingo-blue-edge)] hover:brightness-105 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-        outline:
-          "border-2 border-input bg-background text-[color:var(--dolingo-link-blue)] shadow-[0_4px_0_var(--input)] hover:bg-muted/60 aria-expanded:bg-muted aria-expanded:text-foreground",
+        default: [raisedButton, "border-2 border-primary bg-primary text-primary-foreground shadow-[0_4px_0_var(--dolingo-button-edge)] hover:bg-[color-mix(in_oklch,var(--primary),var(--primary-foreground)_2%)]"],
+        secondary: [raisedButton, "[--button-hover:color-mix(in_oklch,var(--dolingo-action-blue),var(--dolingo-action-blue-foreground)_5%)] border-2 border-[color:var(--dolingo-action-blue)] bg-(--dolingo-action-blue) text-[color:var(--dolingo-action-blue-foreground)] shadow-[0_4px_0_var(--dolingo-blue-edge)] hover:bg-(--button-hover) aria-expanded:bg-(--button-hover)"],
+        outline: [raisedButton, "border-2 border-input bg-background text-[color:var(--dolingo-link-blue)] shadow-[0_4px_0_var(--input)] hover:bg-muted/60 aria-expanded:bg-muted aria-expanded:text-foreground"],
         ghost:
           "border border-transparent text-foreground shadow-none hover:bg-muted aria-expanded:bg-muted dark:hover:bg-muted/50",
         destructive:
-          "border-2 border-destructive bg-destructive text-[var(--dolingo-danger-ink)] hover:brightness-105",
+          "border-2 border-[color:var(--dolingo-danger-fill)] bg-(--dolingo-danger-fill) text-[color:var(--dolingo-danger-ink)] hover:bg-[color-mix(in_oklch,var(--dolingo-danger-fill),white_6%)]",
         link:
           "border border-transparent text-[color:var(--dolingo-link-blue)] normal-case underline-offset-4 shadow-none hover:underline",
       },
