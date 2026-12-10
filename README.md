@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.9/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.10/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.9/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.10/public/r/{name}.json"
   }
 }
 ```
@@ -44,7 +44,7 @@ import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
 
 ## Supported components
 
-The v0.2.9 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.10 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
@@ -89,6 +89,14 @@ Use `DialogTitle` and `DialogDescription` to label the panel. Place `DialogBody`
 ## Drawer
 
 Use `swipeDirection` for the opening edge and `showSwipeHandle` to expose a drag handle. Give the drawer a `DrawerTitle` and a visible `DrawerClose` action. Place `DrawerBody` between the header and footer for independent scrolling. Use `p-0` on the body for edge-to-edge content. Set the width or height with a class on `DrawerContent`. For vertical drawers with `snapPoints`, keep essential actions in the visible area of the smallest snap point. Use `modal={false}` when the page should stay interactive.
+
+## Input, Input Group, and Input OTP
+
+Use the native input `type`, associate a label, and use `aria-describedby` for help or error text. Set `aria-invalid` on the field to apply the error border and ring.
+
+Use `InputGroupAddon` with `inline-start`, `inline-end`, `block-start`, or `block-end`. Place `InputGroupInput` or `InputGroupTextarea` inside the group so its focus and disabled states style the outer frame. Pass `disabled` to any addon button that should be unavailable.
+
+In `InputOTP`, match the number of slots to `maxLength`, and set `aria-invalid` on the single input to mark all groups. Use `pattern` to restrict accepted characters and `pasteTransformer` to normalize copied codes, such as removing spaces or hyphens.
 
 ## Development
 

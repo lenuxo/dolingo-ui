@@ -6,8 +6,8 @@
     "lucide-react@^1.89.0"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.9/public/r/theme.json",
-    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.9/public/r/use-dolingo-locale.json"
+    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.10/public/r/theme.json",
+    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.10/public/r/use-dolingo-locale.json"
   ],
   "files": [
     {

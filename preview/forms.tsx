@@ -16,17 +16,9 @@ import {
 } from "@/components/ui/combobox";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
-import { Search } from "lucide-react";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
+import { DemoInput } from "./input";
+import { DemoInputGroup } from "./input-group";
+import { DemoInputOtp } from "./input-otp";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { DemoRadioGroup } from "./radio-group";
@@ -93,44 +85,6 @@ function DemoField() {
         {t("显示在工作区顶部。", "Shown at the top of your workspace.")}
       </FieldDescription>
     </Field>
-  );
-}
-
-function DemoInput() {
-  const t = useText();
-  return (
-    <Input
-      aria-label={t("显示名称", "Display name")}
-      placeholder={t("输入显示名称", "Enter a display name")}
-    />
-  );
-}
-
-function DemoInputGroup() {
-  const t = useText();
-  return (
-    <InputGroup>
-      <InputGroupAddon>
-        <Search />
-      </InputGroupAddon>
-      <InputGroupInput
-        aria-label={t("搜索文件", "Search files")}
-        placeholder={t("搜索文件", "Search files")}
-      />
-    </InputGroup>
-  );
-}
-
-function DemoInputOtp() {
-  const t = useText();
-  return (
-    <InputOTP aria-label={t("四位验证码", "Four-digit code")} maxLength={4}>
-      <InputOTPGroup>
-        {[0, 1, 2, 3].map((i) => (
-          <InputOTPSlot key={i} index={i} />
-        ))}
-      </InputOTPGroup>
-    </InputOTP>
   );
 }
 
