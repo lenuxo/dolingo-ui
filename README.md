@@ -1,5 +1,7 @@
 # Dolingo UI
 
+English · [简体中文](README.zh-CN.md)
+
 An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Its ink-and-amber palette includes light and dark modes, compact corners, bordered cards and system typography. The registry contains 54 UI modules, one mobile breakpoint hook and a shared theme.
 
 ## Install
@@ -25,6 +27,22 @@ pnpm dlx shadcn@latest add @dolingo/button
 ```
 
 Each UI item installs the shared theme, which sets global shadcn color variables and radius for light and dark modes. Existing components using these variables also change appearance. The CLI writes source into your configured UI and hooks directories; review its prompts for existing files. Use the standard shadcn base stylesheet and dark-mode class in the consuming app. Tooltip and toast consumers mount TooltipProvider and Toaster where needed.
+
+## Supported components
+
+The v0.1.1 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+
+| Category | Installable component IDs |
+| --- | --- |
+| Actions | `button`, `button-group`, `toggle`, `toggle-group` |
+| Forms and selection | `calendar`, `checkbox`, `combobox`, `field`, `input`, `input-group`, `input-otp`, `label`, `native-select`, `radio-group`, `select`, `slider`, `switch`, `textarea` |
+| Navigation and menus | `breadcrumb`, `command`, `context-menu`, `dropdown-menu`, `menubar`, `navigation-menu`, `pagination`, `sidebar`, `tabs` |
+| Dialogs and overlays | `alert-dialog`, `dialog`, `drawer`, `hover-card`, `popover`, `sheet`, `tooltip` |
+| Content and data | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `empty`, `item`, `kbd`, `table` |
+| Layout and disclosure | `accordion`, `collapsible`, `resizable`, `scroll-area`, `separator` |
+| Status and feedback | `alert`, `progress`, `skeleton`, `sonner`, `spinner` |
+
+The registry also provides `@dolingo/theme` (shared design tokens) and `@dolingo/use-mobile` (mobile breakpoint hook). For toast notifications, install `@dolingo/sonner` and mount its `Toaster` once in your application.
 
 ## Development
 

@@ -1,0 +1,59 @@
+# Dolingo UI
+
+[English](README.md) · 简体中文
+
+Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Base UI Maia，使用 Lucide 图标、系统字体和墨蓝／琥珀色主题，支持浅色与深色模式。
+
+## 安装
+
+在已经初始化 shadcn/ui、使用 Tailwind CSS v4 的 React 项目中，将以下映射合并到 `components.json` 的 `registries` 字段。
+
+```json
+{
+  "registries": {
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.1.1/public/r/{name}.json"
+  }
+}
+```
+
+安装一个组件，例如组合输入框。CLI 会一并安装它依赖的 Button、Input、Textarea 和共享主题。
+
+```sh
+pnpm dlx shadcn@latest add @dolingo/input-group
+```
+
+也可以直接使用固定版本的 URL。
+
+```sh
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.1.1/public/r/input-group.json
+```
+
+CLI 会把源码写入项目配置的组件和 hooks 目录。安装共享主题会更新全局 shadcn 颜色和圆角变量，项目中引用这些变量的已有界面也会随之变化。使用 Tooltip 时，在相应组件树外层挂载 `TooltipProvider`；使用通知时，安装 `@dolingo/sonner` 并在应用中挂载一次 `Toaster`。
+
+## 支持的组件
+
+v0.1.1 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
+
+| 类别 | 可安装的组件 ID |
+| --- | --- |
+| 操作 | `button`, `button-group`, `toggle`, `toggle-group` |
+| 表单与选择 | `calendar`, `checkbox`, `combobox`, `field`, `input`, `input-group`, `input-otp`, `label`, `native-select`, `radio-group`, `select`, `slider`, `switch`, `textarea` |
+| 导航与菜单 | `breadcrumb`, `command`, `context-menu`, `dropdown-menu`, `menubar`, `navigation-menu`, `pagination`, `sidebar`, `tabs` |
+| 弹层与提示 | `alert-dialog`, `dialog`, `drawer`, `hover-card`, `popover`, `sheet`, `tooltip` |
+| 内容与数据 | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `empty`, `item`, `kbd`, `table` |
+| 布局与展开 | `accordion`, `collapsible`, `resizable`, `scroll-area`, `separator` |
+| 状态与反馈 | `alert`, `progress`, `skeleton`, `sonner`, `spinner` |
+
+此外，`@dolingo/theme` 提供共享主题，`@dolingo/use-mobile` 提供移动端断点 hook，两者单独计数。
+
+## 本地开发
+
+```sh
+npm ci
+npm run typecheck
+npm run build
+```
+
+组件源码位于 `src/components/ui`，主题和条目依赖在 `registry.json` 中维护。构建会在 `public/r` 生成供 CLI 安装的 JSON。发布新版本时，将条目依赖和安装示例中的 URL 更新到新标签，重新构建并提交生成文件。
+
+[Registry 清单](registry.json) · [MIT 许可证](LICENSE) · [上游来源与署名](NOTICE.md)
