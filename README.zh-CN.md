@@ -13,7 +13,7 @@ Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Bas
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.13/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.14/public/r/{name}.json"
   }
 }
 ```
@@ -27,7 +27,7 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 也可以直接使用固定版本的 URL。
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.13/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.14/public/r/input-group.json
 ```
 
 CLI 会把源码写入项目配置的组件和 hooks 目录。安装共享主题会更新全局 shadcn 颜色和圆角变量，项目中引用这些变量的已有界面也会随之变化。使用 Tooltip 时，在相应组件树外层挂载 `TooltipProvider`；使用通知时，安装 `@dolingo/sonner` 并在应用中挂载一次 `Toaster`。
@@ -44,9 +44,13 @@ import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
 </DolingoLocaleProvider>
 ```
 
+## 徽标与折叠示例
+
+双语预览提供 Badge 的变体、图标位置、加载状态、自定义色和长文本。使用 `render={<a href="…" />}` 渲染为链接，用 `data-icon="inline-start"` 或 `data-icon="inline-end"` 为对应侧的图标调整间距。Accordion 展示单项展开、多项展开、独立边框、卡片嵌套及禁用项。Collapsible 展示嵌套文件树和保留表单状态的设置面板。将内边距放在 `CollapsibleContent` 的子元素上，面板即可收起至零高度。
+
 ## 支持的组件
 
-v0.2.13 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
+v0.2.14 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
 
 | 类别 | 可安装的组件 ID |
 | --- | --- |

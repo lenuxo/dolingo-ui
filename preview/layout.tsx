@@ -1,16 +1,5 @@
 import { useText } from "@/hooks/use-dolingo-locale";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import { Button } from "@/components/ui/button";
+import { DemoAccordion, DemoCollapsible } from "./disclosure";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -18,39 +7,6 @@ import {
 } from "@/components/ui/resizable";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-
-function DemoAccordion() {
-  const t = useText();
-  return (
-    <Accordion>
-      <AccordionItem value="theme">
-        <AccordionTrigger>
-          {t("支持深色模式吗？", "Does it support dark mode?")}
-        </AccordionTrigger>
-        <AccordionContent>
-          {t(
-            "支持。可用页面顶部的按钮切换主题。",
-            "Yes. Use the theme switch in the header.",
-          )}
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
-  );
-}
-
-function DemoCollapsible() {
-  const t = useText();
-  return (
-    <Collapsible>
-      <CollapsibleTrigger render={<Button variant="outline" />}>
-        {t("显示或隐藏备注", "Show or hide notes")}{" "}
-      </CollapsibleTrigger>
-      <CollapsibleContent className="p-3">
-        {t("上次保存于昨天。", "Last saved yesterday.")}
-      </CollapsibleContent>
-    </Collapsible>
-  );
-}
 
 function DemoResizable() {
   const t = useText();

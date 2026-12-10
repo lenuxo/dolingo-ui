@@ -1,7 +1,7 @@
 import { useText } from "@/hooks/use-dolingo-locale";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { DemoBadge } from "./badge";
 import { DemoCard } from "./card";
 import {
   Carousel,
@@ -43,17 +43,6 @@ function DemoAvatar() {
     <Avatar size="lg">
       <AvatarFallback>DL</AvatarFallback>
     </Avatar>
-  );
-}
-
-function DemoBadge() {
-  const t = useText();
-  return (
-    <>
-      <Badge>{t("已发布", "Published")}</Badge>
-      <Badge variant="secondary">{t("草稿", "Draft")}</Badge>
-      <Badge variant="outline">{t("归档", "Archived")}</Badge>
-    </>
   );
 }
 
