@@ -13,7 +13,7 @@ Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Bas
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.1/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.2/public/r/{name}.json"
   }
 }
 ```
@@ -27,7 +27,7 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 也可以直接使用固定版本的 URL。
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.1/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.2/public/r/input-group.json
 ```
 
 CLI 会把源码写入项目配置的组件和 hooks 目录。安装共享主题会更新全局 shadcn 颜色和圆角变量，项目中引用这些变量的已有界面也会随之变化。使用 Tooltip 时，在相应组件树外层挂载 `TooltipProvider`；使用通知时，安装 `@dolingo/sonner` 并在应用中挂载一次 `Toaster`。
@@ -82,9 +82,13 @@ pnpm dlx shadcn@latest add @dolingo/questionnaire
 
 使用 `variant="card"` 可显示为卡片，也可以放入 Dialog。字母或数字快捷键仅在焦点位于选项内时生效。用 `shortcutKeys="none"` 可隐藏快捷键。预览包含独立、卡片、弹窗、无说明和禁用选项五种示例。
 
+## 进度条
+
+Progress 默认采用 16 像素的圆角轨道和填充。使用 `ProgressLabel` 和 `ProgressValue` 可显示标签及数值。用 `max` 设置自定义上限，显示单位时也应提供对应的可访问数值。总量未知时传入 `value={null}`，填充会遵循减少动态效果偏好。双语预览包含可拖动滑块控制的进度条，以及可暂停的模拟上传。
+
 ## 支持的组件
 
-v0.3.1 共提供 55 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
+v0.3.2 共提供 55 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
 
 | 类别 | 可安装的组件 ID |
 | --- | --- |

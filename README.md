@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.1/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.2/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.1/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.2/public/r/{name}.json"
   }
 }
 ```
@@ -80,9 +80,13 @@ Pass a list of questions with stable IDs and options with unique values for each
 
 Use `variant="card"` for the card layout or render the component inside a Dialog. Letter or number shortcuts work while focus is inside the choices. Use `shortcutKeys="none"` to hide them. The gallery includes both layouts, a dialog, a question without description, and a disabled option.
 
+## Progress
+
+Progress uses a 16px rounded track and fill by default. Pair `ProgressLabel` with `ProgressValue` for a visible label and value. Pass `max` for a custom range and provide matching accessible value text when displaying units. Pass `value={null}` for progress without a known total. The fill respects reduced-motion preferences. The bilingual gallery includes a slider-driven bar and a pausable upload simulation.
+
 ## Supported components
 
-The v0.3.1 release includes the following 55 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.3.2 release includes the following 55 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |

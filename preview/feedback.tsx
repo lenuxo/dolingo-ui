@@ -1,9 +1,7 @@
 import { useText } from "@/hooks/use-dolingo-locale";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Info } from "lucide-react";
-import { Progress } from "@/components/ui/progress";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { DemoProgress } from "./progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DemoSonner } from "./toast";
 import { DemoSpinner } from "./spinner";
@@ -18,22 +16,6 @@ function DemoAlert() {
         {t("当前文件已保存到工作区。", "This file is saved to your workspace.")}
       </AlertDescription>
     </Alert>
-  );
-}
-
-function DemoProgress() {
-  const t = useText();
-  const [n, setN] = useState(40);
-  return (
-    <div className="stack">
-      <Progress value={n} aria-label={t("完成进度", "Completion")} />
-      <Button
-        variant="outline"
-        onClick={() => setN(n >= 100 ? 0 : Math.min(100, n + 20))}
-      >
-        {n}% · {n >= 100 ? t("重置", "Reset") : t("推进", "Advance")}
-      </Button>
-    </div>
   );
 }
 
