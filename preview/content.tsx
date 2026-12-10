@@ -24,13 +24,7 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Folder } from "lucide-react";
-import {
-  Item,
-  ItemContent,
-  ItemDescription,
-  ItemMedia,
-  ItemTitle,
-} from "@/components/ui/item";
+import { DemoItem } from "./item";
 import { Kbd } from "@/components/ui/kbd";
 import {
   Table,
@@ -126,21 +120,6 @@ function DemoEmpty() {
         </EmptyDescription>
       </EmptyHeader>
     </Empty>
-  );
-}
-
-function DemoItem() {
-  const t = useText();
-  return (
-    <Item variant="outline">
-      <ItemMedia>
-        <Folder />
-      </ItemMedia>
-      <ItemContent>
-        <ItemTitle>{t("设计资源", "Design resources")}</ItemTitle>
-        <ItemDescription>{t("共享文件夹", "Shared folder")}</ItemDescription>
-      </ItemContent>
-    </Item>
   );
 }
 

@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { DemoInput } from "./input";
 import { DemoInputGroup } from "./input-group";
 import { DemoInputOtp } from "./input-otp";
-import { Label } from "@/components/ui/label";
+import { DemoLabel } from "./label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { DemoRadioGroup } from "./radio-group";
 import { DemoSelect } from "./select";
@@ -79,16 +79,6 @@ function DemoField() {
         {t("显示在工作区顶部。", "Shown at the top of your workspace.")}
       </FieldDescription>
     </Field>
-  );
-}
-
-function DemoLabel() {
-  const t = useText();
-  return (
-    <div className="stack">
-      <Label htmlFor="demo-email">{t("邮箱地址", "Email address")}</Label>
-      <Input id="demo-email" type="email" placeholder="name@example.com" />
-    </div>
   );
 }
 
