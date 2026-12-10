@@ -1,3 +1,6 @@
+"use client"
+
+import { useText } from "@/hooks/use-dolingo-locale"
 import * as React from "react"
 import { cn } from "cn"
 import useEmblaCarousel, {
@@ -49,6 +52,7 @@ function Carousel({
   children,
   ...props
 }: React.ComponentProps<"div"> & CarouselProps) {
+  const t = useText()
   const [carouselRef, api] = useEmblaCarousel(
     {
       ...opts,
@@ -120,7 +124,7 @@ function Carousel({
         onKeyDownCapture={handleKeyDown}
         className={cn("relative", className)}
         role="region"
-        aria-roledescription="carousel"
+        aria-roledescription={t("轮播", "carousel")}
         data-slot="carousel"
         {...props}
       >
@@ -152,12 +156,13 @@ function CarouselContent({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
+  const t = useText()
   const { orientation } = useCarousel()
 
   return (
     <div
       role="group"
-      aria-roledescription="slide"
+      aria-roledescription={t("幻灯片", "slide")}
       data-slot="carousel-item"
       className={cn(
         "min-w-0 shrink-0 grow-0 basis-full",
@@ -175,6 +180,7 @@ function CarouselPrevious({
   size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
+  const t = useText()
   const { orientation, scrollPrev, canScrollPrev } = useCarousel()
 
   return (
@@ -194,7 +200,7 @@ function CarouselPrevious({
       {...props}
     >
       <ChevronLeftIcon />
-      <span className="sr-only">Previous slide</span>
+      <span className="sr-only">{t("上一张", "Previous slide")}</span>
     </Button>
   )
 }
@@ -205,6 +211,7 @@ function CarouselNext({
   size = "icon-sm",
   ...props
 }: React.ComponentProps<typeof Button>) {
+  const t = useText()
   const { orientation, scrollNext, canScrollNext } = useCarousel()
 
   return (
@@ -224,7 +231,7 @@ function CarouselNext({
       {...props}
     >
       <ChevronRightIcon />
-      <span className="sr-only">Next slide</span>
+      <span className="sr-only">{t("下一张", "Next slide")}</span>
     </Button>
   )
 }

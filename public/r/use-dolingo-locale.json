@@ -1,0 +1,12 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-dolingo-locale",
+  "files": [
+    {
+      "path": "src/hooks/use-dolingo-locale.ts",
+      "content": "\"use client\"\n\nimport { createContext, useContext } from \"react\"\n\nexport type DolingoLocale = \"en\" | \"zh-CN\"\n\nconst LocaleContext = createContext<DolingoLocale>(\"en\")\nexport const DolingoLocaleProvider = LocaleContext.Provider\n\nexport function useDolingoLocale() {\n  return useContext(LocaleContext)\n}\n\nexport function useText() {\n  return useDolingoLocale() === \"zh-CN\"\n    ? (zh: string, _en: string) => zh\n    : (_zh: string, en: string) => en\n}\n",
+      "type": "registry:hook"
+    }
+  ],
+  "type": "registry:hook"
+}

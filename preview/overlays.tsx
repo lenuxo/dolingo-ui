@@ -1,3 +1,4 @@
+import { useText } from "@/hooks/use-dolingo-locale";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -57,22 +58,28 @@ import {
 import { Star } from "lucide-react";
 
 function DemoAlertDialog() {
+  const t = useText();
   return (
     <AlertDialog>
       <AlertDialogTrigger render={<Button variant="outline" />}>
-        归档文件
+        {t("归档文件", "Archive file")}{" "}
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>归档文件</AlertDialogTitle>
+          <AlertDialogTitle>{t("归档文件", "Archive file")}</AlertDialogTitle>
           <AlertDialogDescription>
-            设计稿 · 最近更新于昨天
+            {t(
+              "设计稿 · 最近更新于昨天",
+              "Design file \u00b7 Updated yesterday",
+            )}{" "}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>取消</AlertDialogCancel>
-          <AlertDialogAction onClick={() => toast("文件已归档")}>
-            确认
+          <AlertDialogCancel>{t("取消", "Cancel")}</AlertDialogCancel>
+          <AlertDialogAction
+            onClick={() => toast(t("文件已归档", "File archived"))}
+          >
+            {t("确认", "Confirm")}{" "}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
@@ -81,57 +88,82 @@ function DemoAlertDialog() {
 }
 
 function DemoDialog() {
+  const t = useText();
   return (
     <Dialog>
       <DialogTrigger render={<Button variant="outline" />}>
-        查看详情
+        {t("查看详情", "View details")}{" "}
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>查看详情</DialogTitle>
-          <DialogDescription>设计稿 · 最近更新于昨天</DialogDescription>
+          <DialogTitle>{t("查看详情", "View details")}</DialogTitle>
+          <DialogDescription>
+            {t(
+              "设计稿 · 最近更新于昨天",
+              "Design file \u00b7 Updated yesterday",
+            )}
+          </DialogDescription>
         </DialogHeader>
-        <DialogClose render={<Button variant="outline" />}>关闭</DialogClose>
+        <DialogClose render={<Button variant="outline" />}>
+          {t("关闭", "Close")}
+        </DialogClose>
       </DialogContent>
     </Dialog>
   );
 }
 
 function DemoDrawer() {
+  const t = useText();
   return (
     <Drawer>
       <DrawerTrigger render={<Button variant="outline" />}>
-        打开抽屉
+        {t("打开抽屉", "Open drawer")}{" "}
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
-          <DrawerTitle>打开抽屉</DrawerTitle>
-          <DrawerDescription>设计稿 · 最近更新于昨天</DrawerDescription>
+          <DrawerTitle>{t("打开抽屉", "Open drawer")}</DrawerTitle>
+          <DrawerDescription>
+            {t(
+              "设计稿 · 最近更新于昨天",
+              "Design file \u00b7 Updated yesterday",
+            )}
+          </DrawerDescription>
         </DrawerHeader>
-        <DrawerClose render={<Button variant="outline" />}>关闭</DrawerClose>
+        <DrawerClose render={<Button variant="outline" />}>
+          {t("关闭", "Close")}
+        </DrawerClose>
       </DrawerContent>
     </Drawer>
   );
 }
 
 function DemoSheet() {
+  const t = useText();
   return (
     <Sheet>
       <SheetTrigger render={<Button variant="outline" />}>
-        打开面板
+        {t("打开面板", "Open panel")}{" "}
       </SheetTrigger>
       <SheetContent>
         <SheetHeader>
-          <SheetTitle>打开面板</SheetTitle>
-          <SheetDescription>设计稿 · 最近更新于昨天</SheetDescription>
+          <SheetTitle>{t("打开面板", "Open panel")}</SheetTitle>
+          <SheetDescription>
+            {t(
+              "设计稿 · 最近更新于昨天",
+              "Design file \u00b7 Updated yesterday",
+            )}
+          </SheetDescription>
         </SheetHeader>
-        <SheetClose render={<Button variant="outline" />}>关闭</SheetClose>
+        <SheetClose render={<Button variant="outline" />}>
+          {t("关闭", "Close")}
+        </SheetClose>
       </SheetContent>
     </Sheet>
   );
 }
 
 function DemoHoverCard() {
+  const t = useText();
   return (
     <HoverCard>
       <HoverCardTrigger
@@ -140,20 +172,26 @@ function DemoHoverCard() {
       >
         @dolingo
       </HoverCardTrigger>
-      <HoverCardContent>Dolingo UI · MIT 组件库</HoverCardContent>
+      <HoverCardContent>
+        {t(
+          "Dolingo UI · MIT 组件库",
+          "Dolingo UI \u00b7 MIT component library",
+        )}
+      </HoverCardContent>
     </HoverCard>
   );
 }
 
 function DemoPopover() {
+  const t = useText();
   return (
     <Popover>
       <PopoverTrigger render={<Button variant="outline" />}>
-        显示设置
+        {t("显示设置", "Display settings")}{" "}
       </PopoverTrigger>
       <PopoverContent>
         <label>
-          <Switch /> 紧凑模式
+          <Switch /> {t("紧凑模式", "Compact mode")}{" "}
         </label>
       </PopoverContent>
     </Popover>
@@ -161,12 +199,17 @@ function DemoPopover() {
 }
 
 function DemoTooltip() {
+  const t = useText();
   return (
     <Tooltip>
-      <TooltipTrigger render={<Button variant="outline" aria-label="收藏" />}>
+      <TooltipTrigger
+        render={
+          <Button variant="outline" aria-label={t("收藏", "Favorites")} />
+        }
+      >
         <Star />
       </TooltipTrigger>
-      <TooltipContent>收藏项目</TooltipContent>
+      <TooltipContent>{t("收藏项目", "Add to favorites")}</TooltipContent>
     </Tooltip>
   );
 }

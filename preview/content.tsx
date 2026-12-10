@@ -1,3 +1,4 @@
+import { useText } from "@/hooks/use-dolingo-locale";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -65,36 +66,43 @@ function DemoAvatar() {
 }
 
 function DemoBadge() {
+  const t = useText();
   return (
     <>
-      <Badge>已发布</Badge>
-      <Badge variant="secondary">草稿</Badge>
-      <Badge variant="outline">归档</Badge>
+      <Badge>{t("已发布", "Published")}</Badge>
+      <Badge variant="secondary">{t("草稿", "Draft")}</Badge>
+      <Badge variant="outline">{t("归档", "Archived")}</Badge>
     </>
   );
 }
 
 function DemoCard() {
+  const t = useText();
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle>周末计划</CardTitle>
-        <CardDescription>周六 · 10:00</CardDescription>
+        <CardTitle>{t("周末计划", "Weekend plans")}</CardTitle>
+        <CardDescription>
+          {t("周六 · 10:00", "Saturday \u00b7 10:00")}
+        </CardDescription>
       </CardHeader>
-      <CardContent>工作室设计评审</CardContent>
+      <CardContent>{t("工作室设计评审", "Studio design review")}</CardContent>
     </Card>
   );
 }
 
 function DemoCarousel() {
+  const t = useText();
   return (
     <Carousel className="w-3/5">
       <CarouselContent>
-        {["杏黄", "青灰", "墨蓝"].map((v, i) => (
-          <CarouselItem key={v}>
-            <div className={"swatch tone" + i}>{v}</div>
-          </CarouselItem>
-        ))}
+        {[t("浅叶绿", "Pale leaf"), t("青灰", "Slate"), t("墨蓝", "Ink")].map(
+          (v, i) => (
+            <CarouselItem key={v}>
+              <div className={"swatch tone" + i}>{v}</div>
+            </CarouselItem>
+          ),
+        )}
       </CarouselContent>
       <CarouselPrevious />
       <CarouselNext />
@@ -103,9 +111,12 @@ function DemoCarousel() {
 }
 
 function DemoChart() {
+  const t = useText();
   return (
     <ChartContainer
-      config={{ views: { label: "访问量", color: "var(--primary)" } }}
+      config={{
+        views: { label: t("访问量", "Views"), color: "var(--primary)" },
+      }}
       className="h-36 w-full"
     >
       <BarChart
@@ -120,28 +131,35 @@ function DemoChart() {
 }
 
 function DemoEmpty() {
+  const t = useText();
   return (
     <Empty>
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <Folder />
         </EmptyMedia>
-        <EmptyTitle>暂无收藏</EmptyTitle>
-        <EmptyDescription>收藏的文件会显示在这里。</EmptyDescription>
+        <EmptyTitle>{t("暂无收藏", "No favorites yet")}</EmptyTitle>
+        <EmptyDescription>
+          {t(
+            "收藏的文件会显示在这里。",
+            "Your favorite files will appear here.",
+          )}
+        </EmptyDescription>
       </EmptyHeader>
     </Empty>
   );
 }
 
 function DemoItem() {
+  const t = useText();
   return (
     <Item variant="outline">
       <ItemMedia>
         <Folder />
       </ItemMedia>
       <ItemContent>
-        <ItemTitle>设计资源</ItemTitle>
-        <ItemDescription>共享文件夹</ItemDescription>
+        <ItemTitle>{t("设计资源", "Design resources")}</ItemTitle>
+        <ItemDescription>{t("共享文件夹", "Shared folder")}</ItemDescription>
       </ItemContent>
     </Item>
   );
@@ -157,16 +175,17 @@ function DemoKbd() {
 }
 
 function DemoTable() {
+  const t = useText();
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>文件</TableHead>
-          <TableHead>格式</TableHead>
+          <TableHead>{t("文件", "File")}</TableHead>
+          <TableHead>{t("格式", "Format")}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {["封面", "图标"].map((v, i) => (
+        {[t("封面", "Cover"), t("图标", "Icon")].map((v, i) => (
           <TableRow key={v}>
             <TableCell>{v}</TableCell>
             <TableCell>{i ? "SVG" : "PNG"}</TableCell>

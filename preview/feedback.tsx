@@ -1,3 +1,4 @@
+import { useText } from "@/hooks/use-dolingo-locale";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Info } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
@@ -8,25 +9,29 @@ import { toast } from "sonner";
 import { Spinner } from "@/components/ui/spinner";
 
 function DemoAlert() {
+  const t = useText();
   return (
     <Alert>
       <Info />
-      <AlertTitle>已同步</AlertTitle>
-      <AlertDescription>当前文件已保存到工作区。</AlertDescription>
+      <AlertTitle>{t("已同步", "Up to date")}</AlertTitle>
+      <AlertDescription>
+        {t("当前文件已保存到工作区。", "This file is saved to your workspace.")}
+      </AlertDescription>
     </Alert>
   );
 }
 
 function DemoProgress() {
+  const t = useText();
   const [n, setN] = useState(40);
   return (
     <div className="stack">
-      <Progress value={n} aria-label="完成进度" />
+      <Progress value={n} aria-label={t("完成进度", "Completion")} />
       <Button
         variant="outline"
         onClick={() => setN(n >= 100 ? 0 : Math.min(100, n + 20))}
       >
-        {n}% · {n >= 100 ? "重置" : "推进"}
+        {n}% · {n >= 100 ? t("重置", "Reset") : t("推进", "Advance")}
       </Button>
     </div>
   );
@@ -43,17 +48,22 @@ function DemoSkeleton() {
 }
 
 function DemoSonner() {
+  const t = useText();
   return (
-    <Button variant="outline" onClick={() => toast.success("更改已保存")}>
-      发送通知
+    <Button
+      variant="outline"
+      onClick={() => toast.success(t("更改已保存", "Changes saved"))}
+    >
+      {t("发送通知", "Send notification")}{" "}
     </Button>
   );
 }
 
 function DemoSpinner() {
+  const t = useText();
   return (
     <>
-      <Spinner /> 正在加载
+      <Spinner /> {t("正在加载", "Loading")}{" "}
     </>
   );
 }

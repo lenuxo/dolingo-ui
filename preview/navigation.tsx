@@ -1,3 +1,4 @@
+import { useText } from "@/hooks/use-dolingo-locale";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -60,15 +61,18 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 function DemoBreadcrumb() {
+  const t = useText();
   return (
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#catalog">目录</BreadcrumbLink>
+          <BreadcrumbLink href="#catalog">
+            {t("目录", "Contents")}
+          </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>导航</BreadcrumbPage>
+          <BreadcrumbPage>{t("导航", "Navigation")}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
@@ -76,28 +80,34 @@ function DemoBreadcrumb() {
 }
 
 function DemoCommand() {
+  const t = useText();
   return (
     <Command className="border">
-      <CommandInput placeholder="搜索操作" />
+      <CommandInput placeholder={t("搜索操作", "Search actions")} />
       <CommandList>
-        <CommandEmpty>无匹配操作</CommandEmpty>
-        {["创建文档", "导出文件"].map((v) => (
-          <CommandItem key={v} onSelect={() => toast(v)}>
-            {v}
-          </CommandItem>
-        ))}
+        <CommandEmpty>{t("无匹配操作", "No matching actions")}</CommandEmpty>
+        {[t("创建文档", "Create document"), t("导出文件", "Export file")].map(
+          (v) => (
+            <CommandItem key={v} onSelect={() => toast(v)}>
+              {v}
+            </CommandItem>
+          ),
+        )}
       </CommandList>
     </Command>
   );
 }
 
 function DemoContextMenu() {
+  const t = useText();
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="zone">右键或长按此处</ContextMenuTrigger>
+      <ContextMenuTrigger className="zone">
+        {t("右键或长按此处", "Right-click or press and hold")}
+      </ContextMenuTrigger>
       <ContextMenuContent>
-        <ContextMenuItem onClick={() => toast("已复制副本")}>
-          创建副本
+        <ContextMenuItem onClick={() => toast(t("已复制副本", "Copy created"))}>
+          {t("创建副本", "Make a copy")}{" "}
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
@@ -105,13 +115,14 @@ function DemoContextMenu() {
 }
 
 function DemoDropdownMenu() {
+  const t = useText();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        文件操作 <ChevronDown />
+        {t("文件操作", "File actions")} <ChevronDown />
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        {["重命名", "创建副本"].map((v) => (
+        {[t("重命名", "Rename"), t("创建副本", "Make a copy")].map((v) => (
           <DropdownMenuItem key={v} onClick={() => toast(v)}>
             {v}
           </DropdownMenuItem>
@@ -122,14 +133,23 @@ function DemoDropdownMenu() {
 }
 
 function DemoMenubar() {
+  const t = useText();
   return (
     <Menubar>
-      {["文件", "编辑"].map((v, i) => (
+      {[t("文件", "File"), t("编辑", "Edit")].map((v, i) => (
         <MenubarMenu key={v}>
           <MenubarTrigger>{v}</MenubarTrigger>
           <MenubarContent>
-            <MenubarItem onClick={() => toast(i ? "已撤销" : "已新建")}>
-              {i ? "撤销" : "新建"}
+            <MenubarItem
+              onClick={() =>
+                toast(
+                  i
+                    ? t("已撤销", "Change undone")
+                    : t("已新建", "File created"),
+                )
+              }
+            >
+              {i ? t("撤销", "Undo") : t("新建", "New file")}
             </MenubarItem>
           </MenubarContent>
         </MenubarMenu>
@@ -139,14 +159,17 @@ function DemoMenubar() {
 }
 
 function DemoNavigationMenu() {
+  const t = useText();
   return (
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>资源</NavigationMenuTrigger>
+          <NavigationMenuTrigger>
+            {t("资源", "Resources")}
+          </NavigationMenuTrigger>
           <NavigationMenuContent>
             <NavigationMenuLink href="https://github.com/lenuxo/dolingo-ui">
-              GitHub 仓库
+              {t("GitHub 仓库", "GitHub repository")}{" "}
             </NavigationMenuLink>
           </NavigationMenuContent>
         </NavigationMenuItem>
@@ -180,12 +203,13 @@ function DemoPagination() {
 }
 
 function DemoSidebar() {
-  const [n, setN] = useState("收件箱");
+  const t = useText();
+  const [n, setN] = useState(t("收件箱", "Inbox"));
   return (
     <SidebarProvider className="min-h-0">
       <Sidebar collapsible="none" className="w-full rounded-lg border p-2">
         <SidebarMenu>
-          {["收件箱", "收藏"].map((v) => (
+          {[t("收件箱", "Inbox"), t("收藏", "Favorites")].map((v) => (
             <SidebarMenuItem key={v}>
               <SidebarMenuButton isActive={n === v} onClick={() => setN(v)}>
                 {v}
@@ -199,14 +223,19 @@ function DemoSidebar() {
 }
 
 function DemoTabs() {
+  const t = useText();
   return (
     <Tabs defaultValue="details">
       <TabsList>
-        <TabsTrigger value="details">详情</TabsTrigger>
-        <TabsTrigger value="history">历史</TabsTrigger>
+        <TabsTrigger value="details">{t("详情", "Details")}</TabsTrigger>
+        <TabsTrigger value="history">{t("历史", "History")}</TabsTrigger>
       </TabsList>
-      <TabsContent value="details">设计文件 · 2.4 MB</TabsContent>
-      <TabsContent value="history">昨天更新了文件</TabsContent>
+      <TabsContent value="details">
+        {t("设计文件 · 2.4 MB", "Design file \u00b7 2.4 MB")}
+      </TabsContent>
+      <TabsContent value="history">
+        {t("昨天更新了文件", "File updated yesterday")}
+      </TabsContent>
     </Tabs>
   );
 }

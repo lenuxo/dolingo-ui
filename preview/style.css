@@ -100,8 +100,8 @@ footer {
   place-items: center;
 }
 .mark {
-  background: #ffc879;
-  color: #241707;
+  background: var(--primary);
+  color: var(--primary-foreground);
   width: 32px;
   height: 32px;
   border-radius: 8px;
@@ -125,7 +125,7 @@ footer {
   margin: 15px 0;
 }
 .hero h1 em {
-  color: var(--primary);
+  color: var(--accent-foreground);
   font-style: normal;
 }
 .hero p {
@@ -158,17 +158,14 @@ footer {
   font-size: 14px;
   font-weight: 650;
 }
-.primary-link {
-  padding: 10px 16px;
-  background: var(--foreground);
-  color: var(--background);
-  border-radius: var(--radius);
-}
 .panel-stage {
   border-radius: 16px;
-  background: #e8be80;
+  background: var(--accent);
   padding: 30px 14%;
-  background-image: radial-gradient(#aa793e 0.7px, transparent 0.8px);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--ring) 35%, transparent) 0.7px,
+    transparent 0.8px
+  );
   background-size: 9px 9px;
 }
 .hero-panel {
@@ -176,7 +173,7 @@ footer {
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  box-shadow: 5px 6px 0 #80581f45;
+  box-shadow: 5px 6px 0 color-mix(in srgb, var(--ring) 20%, transparent);
 }
 .panel-head {
   gap: 10px;
@@ -187,7 +184,7 @@ footer {
   flex: 1;
 }
 .chip-icon {
-  color: var(--primary);
+  color: var(--accent-foreground);
 }
 .setting {
   margin: 12px 0;
@@ -308,8 +305,8 @@ footer {
 .ratio-art,
 .swatch {
   height: 100%;
-  background: #e8be80;
-  color: #39250c;
+  background: var(--accent);
+  color: var(--accent-foreground);
   font-weight: 650;
 }
 .tone1 {
@@ -361,5 +358,21 @@ footer {
   }
   .hero p {
     font-size: 15px;
+  }
+}
+
+.language {
+  font-weight: 650;
+  color: var(--accent-foreground);
+}
+@media (max-width: 480px) {
+  .mast nav a[href="#catalog"] {
+    display: none;
+  }
+  .mast nav {
+    gap: 12px;
+  }
+  .panel-head {
+    flex-wrap: wrap;
   }
 }

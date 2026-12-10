@@ -1,5 +1,7 @@
 "use client"
 
+import { useDolingoLocale } from "@/hooks/use-dolingo-locale"
+import { zhCN } from "react-day-picker/locale"
 import * as React from "react"
 import { cn } from "cn"
 import {
@@ -18,13 +20,15 @@ function Calendar({
   showOutsideDays = true,
   captionLayout = "label",
   buttonVariant = "ghost",
-  locale,
+  locale: requestedLocale,
   formatters,
   components,
   ...props
 }: React.ComponentProps<typeof DayPicker> & {
   buttonVariant?: React.ComponentProps<typeof Button>["variant"]
 }) {
+  const language = useDolingoLocale()
+  const locale = requestedLocale ?? (language === "zh-CN" ? zhCN : undefined)
   const defaultClassNames = getDefaultClassNames()
 
   return (

@@ -2,7 +2,7 @@
 
 [English](README.md) · 简体中文
 
-Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Base UI Maia，使用 Lucide 图标、系统字体和墨蓝／琥珀色主题，支持浅色与深色模式。
+Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Base UI Maia，使用 Lucide 图标、系统字体和叶绿色主题与圆角立体按钮，支持浅色与深色模式。
 
 [在线体验全部 54 个组件](https://lenuxo.github.io/dolingo-ui/)
 
@@ -13,7 +13,7 @@ Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Bas
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.1.1/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/{name}.json"
   }
 }
 ```
@@ -27,14 +27,26 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 也可以直接使用固定版本的 URL。
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.1.1/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/input-group.json
 ```
 
 CLI 会把源码写入项目配置的组件和 hooks 目录。安装共享主题会更新全局 shadcn 颜色和圆角变量，项目中引用这些变量的已有界面也会随之变化。使用 Tooltip 时，在相应组件树外层挂载 `TooltipProvider`；使用通知时，安装 `@dolingo/sonner` 并在应用中挂载一次 `Toaster`。
 
+## 语言
+
+预览页支持简体中文和英语，并记住上次选择。安装 `@dolingo/use-dolingo-locale`，可统一设置组件内置标签和日历的语言。Provider 接受 `en`（默认）或 `zh-CN`，业务文案由应用传入。
+
+```tsx
+import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
+
+<DolingoLocaleProvider value="zh-CN">
+  <App />
+</DolingoLocaleProvider>
+```
+
 ## 支持的组件
 
-v0.1.1 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
+v0.2.0 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
 
 | 类别 | 可安装的组件 ID |
 | --- | --- |

@@ -1,4 +1,10 @@
-import { lazy, Suspense, useState } from "react";
+import {
+  DolingoLocaleProvider,
+  useDolingoLocale,
+  useText,
+  type DolingoLocale,
+} from "@/hooks/use-dolingo-locale";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDown,
@@ -12,7 +18,7 @@ import {
   Sun,
   Terminal,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
@@ -26,37 +32,37 @@ import "./style.css";
 const source = "https://github.com/lenuxo/dolingo-ui";
 const groups = [
   {
-    label: "操作",
+    label: ["操作", "Actions"],
     count: 4,
     Gallery: lazy(async () => gallery(await import("./actions"))),
   },
   {
-    label: "表单与选择",
+    label: ["表单与选择", "Forms & selection"],
     count: 14,
     Gallery: lazy(async () => gallery(await import("./forms"))),
   },
   {
-    label: "导航与菜单",
+    label: ["导航与菜单", "Navigation & menus"],
     count: 9,
     Gallery: lazy(async () => gallery(await import("./navigation"))),
   },
   {
-    label: "弹层与提示",
+    label: ["弹层与提示", "Overlays"],
     count: 7,
     Gallery: lazy(async () => gallery(await import("./overlays"))),
   },
   {
-    label: "内容与数据",
+    label: ["内容与数据", "Content & data"],
     count: 10,
     Gallery: lazy(async () => gallery(await import("./content"))),
   },
   {
-    label: "布局与展开",
+    label: ["布局与展开", "Layout"],
     count: 5,
     Gallery: lazy(async () => gallery(await import("./layout"))),
   },
   {
-    label: "状态与反馈",
+    label: ["状态与反馈", "Feedback"],
     count: 5,
     Gallery: lazy(async () => gallery(await import("./feedback"))),
   },
@@ -73,6 +79,7 @@ for (const mode of ["light", "dark"] as const) {
   document.head.append(style);
 }
 function Install({ id }: { id: string }) {
+  const t = useText();
   const cmd = "pnpm dlx shadcn@latest add @dolingo/" + id;
   const [copied, setCopied] = useState(false);
   async function copy() {
@@ -81,7 +88,12 @@ function Install({ id }: { id: string }) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     } catch {
-      toast.error("请选中下方命令，手动复制。");
+      toast.error(
+        t(
+          "请选中下方命令，手动复制。",
+          "Select the command and copy it manually.",
+        ),
+      );
     }
   }
   return (
@@ -90,8 +102,12 @@ function Install({ id }: { id: string }) {
       <code>{cmd}</code>
       <button
         onClick={copy}
-        aria-label={"复制 " + id + " 安装命令"}
-        title={copied ? "已复制" : "复制安装命令"}
+        aria-label={t(`复制 ${id} 安装命令`, `Copy ${id} install command`)}
+        title={
+          copied
+            ? t("已复制", "Copied")
+            : t("复制安装命令", "Copy install command")
+        }
       >
         {copied ? <Check /> : <Copy />}
       </button>
@@ -99,6 +115,7 @@ function Install({ id }: { id: string }) {
   );
 }
 function ThemePanel() {
+  const t = useText();
   const [auto, setAuto] = useState(true);
   const [intensity, setIntensity] = useState(68);
   return (
@@ -107,36 +124,34 @@ function ThemePanel() {
         <div className="chip-icon">
           <SlidersHorizontal size={19} />
         </div>
-        <strong>工作区偏好</strong>
-        <Badge variant="secondary">交互预览</Badge>
+        <strong>{t("工作区偏好", "Workspace preferences")}</strong>
+        <Badge variant="secondary">{t("交互预览", "Live demo")}</Badge>
       </div>
       <label className="setting">
-        自动保存
+        {t("自动保存", "Autosave")}{" "}
         <Switch checked={auto} onCheckedChange={setAuto} />
       </label>
       <div className="setting">
-        <span>预览缩放</span>
+        <span>{t("预览缩放", "Preview zoom")}</span>
         <b>{intensity}%</b>
       </div>
       <Slider
-        aria-label="预览缩放"
+        aria-label={t("预览缩放", "Preview zoom")}
         value={[intensity]}
         onValueChange={(v) => setIntensity(Array.isArray(v) ? v[0] : v)}
       />
       <Button
         className="mt-5 w-full"
         onClick={() =>
-          toast.success("偏好已应用", {
-            description:
-              "自动保存" +
-              (auto ? "开启" : "关闭") +
-              " · 缩放 " +
-              intensity +
-              "%",
+          toast.success(t("偏好已应用", "Preferences applied"), {
+            description: t(
+              `自动保存${auto ? "开启" : "关闭"} · 缩放 ${intensity}%`,
+              `Autosave ${auto ? "on" : "off"} · Zoom ${intensity}%`,
+            ),
           })
         }
       >
-        应用偏好
+        {t("应用偏好", "Apply preferences")}{" "}
       </Button>
     </div>
   );
@@ -147,34 +162,39 @@ function gallery({
   default: { id: string; label: string; Demo: React.ComponentType }[];
 }) {
   return {
-    default: () => (
-      <div className="gallery">
-        {items.map(({ id, label, Demo }) => (
-          <article key={id} id={"demo-" + id}>
-            <div className="tile-head">
-              <h3>
-                {id
-                  .split("-")
-                  .map((w) =>
-                    w === "otp"
-                      ? "OTP"
-                      : w.charAt(0).toUpperCase() + w.slice(1),
-                  )
-                  .join(" ")}
-              </h3>
-              <span>{label}</span>
-            </div>
-            <div className="stage">
-              <Demo />
-            </div>
-            <Install id={id} />
-          </article>
-        ))}
-      </div>
-    ),
+    default: function Gallery() {
+      const locale = useDolingoLocale();
+      return (
+        <div className="gallery">
+          {items.map(({ id, label, Demo }) => (
+            <article key={id} id={"demo-" + id}>
+              <div className="tile-head">
+                <h3>
+                  {id
+                    .split("-")
+                    .map((w) =>
+                      w === "otp"
+                        ? "OTP"
+                        : w.charAt(0).toUpperCase() + w.slice(1),
+                    )
+                    .join(" ")}
+                </h3>
+                {locale === "zh-CN" && <span>{label}</span>}
+              </div>
+              <div className="stage">
+                <Demo key={locale} />
+              </div>
+              <Install id={id} />
+            </article>
+          ))}
+        </div>
+      );
+    },
   };
 }
-function App() {
+function App({ changeLanguage }: { changeLanguage: () => void }) {
+  const locale = useDolingoLocale();
+  const t = useText();
   const [active, setActive] = useState(0);
   const [dark, setDark] = useState(false);
   const group = groups[active];
@@ -189,12 +209,24 @@ function App() {
             Dolingo UI
           </a>
           <nav>
-            <a href="#catalog">组件目录</a>
-            <a href={source} aria-label="GitHub 仓库">
+            <button
+              className="language"
+              onClick={changeLanguage}
+              lang={locale === "en" ? "zh-CN" : "en"}
+              aria-label={t("Switch to English", "切换到简体中文")}
+            >
+              {locale === "en" ? "中文" : "English"}
+            </button>
+            <a href="#catalog">{t("组件目录", "Components")}</a>
+            <a href={source} aria-label={t("GitHub 仓库", "GitHub repository")}>
               <Code2 size={19} />
             </a>
             <button
-              aria-label={dark ? "切换到浅色" : "切换到深色"}
+              aria-label={
+                dark
+                  ? t("切换到浅色", "Switch to light mode")
+                  : t("切换到深色", "Switch to dark mode")
+              }
               onClick={() => {
                 document.documentElement.classList.toggle("dark", !dark);
                 setDark(!dark);
@@ -209,21 +241,31 @@ function App() {
         <section className="hero">
           <div>
             <div className="release">
-              <i /> React 组件库 <span>/</span> v0.1.1
+              <i /> {t("React 组件库", "React component library")}{" "}
+              <span>/</span> v0.2.0
             </div>
             <h1>
               Dolingo <em>UI.</em>
             </h1>
             <p>
-              54 个开源 React
-              组件。切换状态、试用交互，把需要的组件装进你的项目。
+              {t(
+                "54 个开源 React 组件。切换状态、试用交互，把需要的组件装进你的项目。",
+                "Explore 54 open-source React components. Try the interactions and install just what you need.",
+              )}{" "}
             </p>
             <div className="hero-links">
-              <a className="primary-link" href="#catalog">
-                浏览组件 <ArrowDown size={16} />
+              <a className={buttonVariants()} href="#catalog">
+                {t("浏览组件", "Browse components")} <ArrowDown size={16} />
               </a>
-              <a href={source + "/blob/main/README.zh-CN.md#安装"}>
-                安装指南 <ArrowUpRight size={16} />
+              <a
+                href={
+                  source +
+                  (locale === "en"
+                    ? "/blob/main/README.md#install"
+                    : "/blob/main/README.zh-CN.md#%E5%AE%89%E8%A3%85")
+                }
+              >
+                {t("安装指南", "Installation guide")} <ArrowUpRight size={16} />
               </a>
             </div>
           </div>
@@ -233,22 +275,33 @@ function App() {
         </section>
         <section id="catalog">
           <div className="catalog-head">
-            <h2>组件目录</h2>
-            <span>54 个组件 · 7 个分类</span>
+            <h2>{t("组件目录", "Components")}</h2>
+            <span>
+              {t("54 个组件 · 7 个分类", "54 components \u00b7 7 categories")}
+            </span>
           </div>
-          <div className="categories" aria-label="组件分类">
+          <div
+            className="categories"
+            aria-label={t("组件分类", "Component categories")}
+          >
             {groups.map((g, i) => (
               <button
-                key={g.label}
+                key={g.label[1]}
                 aria-pressed={active === i}
                 onClick={() => setActive(i)}
               >
-                {g.label}
+                {t(g.label[0], g.label[1])}
                 <small>{g.count}</small>
               </button>
             ))}
           </div>
-          <Suspense fallback={<p role="status">正在加载组件…</p>}>
+          <Suspense
+            fallback={
+              <p role="status">
+                {t("正在加载组件…", "Loading components\u2026")}
+              </p>
+            }
+          >
             <group.Gallery />
           </Suspense>
         </section>
@@ -261,4 +314,41 @@ function App() {
     </TooltipProvider>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+function Preview() {
+  const [locale, setLocale] = useState<DolingoLocale>(() => {
+    try {
+      const saved = localStorage.getItem("dolingo-locale");
+      if (saved === "en" || saved === "zh-CN") return saved;
+    } catch {}
+    return navigator.language.toLowerCase().startsWith("zh") ? "zh-CN" : "en";
+  });
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title =
+      locale === "en"
+        ? "Dolingo UI · Component gallery"
+        : "Dolingo UI · 组件预览";
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        "content",
+        locale === "en"
+          ? "Explore 54 interactive React components and copy their install commands."
+          : "浏览 54 个 React 组件，试用交互并复制安装命令。",
+      );
+    try {
+      localStorage.setItem("dolingo-locale", locale);
+    } catch {}
+  }, [locale]);
+  return (
+    <DolingoLocaleProvider value={locale}>
+      <App
+        changeLanguage={() => {
+          toast.dismiss();
+          setLocale(locale === "en" ? "zh-CN" : "en");
+        }}
+      />
+    </DolingoLocaleProvider>
+  );
+}
+createRoot(document.getElementById("root")!).render(<Preview />);

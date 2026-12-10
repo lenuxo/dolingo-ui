@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Its ink-and-amber palette includes light and dark modes, compact corners, bordered cards and system typography. The registry contains 54 UI modules, one mobile breakpoint hook and a shared theme.
+An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Its leaf-green palette includes light and dark modes, rounded raised buttons, bordered cards and system typography. The registry contains 54 UI modules, a locale provider and mobile breakpoint hook and a shared theme.
 
 [Interactive component gallery](https://lenuxo.github.io/dolingo-ui/)
 
@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.1.1/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.1.1/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.0/public/r/{name}.json"
   }
 }
 ```
@@ -30,9 +30,21 @@ pnpm dlx shadcn@latest add @dolingo/button
 
 Each UI item installs the shared theme, which sets global shadcn color variables and radius for light and dark modes. Existing components using these variables also change appearance. The CLI writes source into your configured UI and hooks directories; review its prompts for existing files. Use the standard shadcn base stylesheet and dark-mode class in the consuming app. Tooltip and toast consumers mount TooltipProvider and Toaster where needed.
 
+## Language
+
+The gallery switches between English and Simplified Chinese and remembers your choice. Install `@dolingo/use-dolingo-locale` to set the language of built-in control labels and the calendar. The provider accepts `en` (default) or `zh-CN`. Your application supplies its own content.
+
+```tsx
+import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
+
+<DolingoLocaleProvider value="zh-CN">
+  <App />
+</DolingoLocaleProvider>
+```
+
 ## Supported components
 
-The v0.1.1 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.0 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
