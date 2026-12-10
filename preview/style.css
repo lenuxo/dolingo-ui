@@ -150,13 +150,9 @@ footer {
   background: var(--primary);
 }
 .hero-links {
-  gap: 22px;
-  margin-top: 24px;
-}
-.hero-links a {
+  flex-wrap: wrap;
   gap: 8px;
-  font-size: 14px;
-  font-weight: 650;
+  margin-top: 24px;
 }
 .panel-stage {
   border-radius: 16px;
@@ -375,4 +371,34 @@ footer {
   .panel-head {
     flex-wrap: wrap;
   }
+}
+
+.gallery #demo-button {
+  grid-column: 1 / -1;
+}
+#demo-button .stage {
+  display: block;
+}
+.button-matrix {
+  overflow-x: auto;
+  padding: 4px;
+}
+.button-matrix table {
+  width: max-content;
+  min-width: 100%;
+  border-spacing: 0;
+}
+.button-matrix th,
+.button-matrix td {
+  padding: 8px 10px;
+  text-align: start;
+  white-space: nowrap;
+}
+.button-matrix thead th {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.button-matrix tbody th {
+  color: var(--foreground);
+  font-weight: 600;
 }

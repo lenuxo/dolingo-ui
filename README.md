@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.2/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.1/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.2/public/r/{name}.json"
   }
 }
 ```
@@ -44,7 +44,7 @@ import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
 
 ## Supported components
 
-The v0.2.1 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.2 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
@@ -57,6 +57,10 @@ The v0.2.1 release includes the following 54 UI modules. Use each ID after `@dol
 | Status and feedback | `alert`, `progress`, `skeleton`, `sonner`, `spinner` |
 
 The registry also provides `@dolingo/theme` (shared design tokens) and `@dolingo/use-mobile` (mobile breakpoint hook). For toast notifications, install `@dolingo/sonner` and mount its `Toaster` once in your application.
+
+## Button
+
+Use `variant` to choose a treatment and `size` to set its height. Mark leading or trailing SVGs with `data-icon="inline-start"` or `data-icon="inline-end"`. For icon-only actions, use an `icon` size and provide an `aria-label`. Set `aria-invalid={true}` to show the invalid border and ring. The gallery shows all combinations.
 
 ## Development
 

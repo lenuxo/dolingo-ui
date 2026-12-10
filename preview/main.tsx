@@ -242,7 +242,7 @@ function App({ changeLanguage }: { changeLanguage: () => void }) {
           <div>
             <div className="release">
               <i /> {t("React 组件库", "React component library")}{" "}
-              <span>/</span> v0.2.1
+              <span>/</span> v0.2.2
             </div>
             <h1>
               Dolingo <em>UI.</em>
@@ -255,9 +255,11 @@ function App({ changeLanguage }: { changeLanguage: () => void }) {
             </p>
             <div className="hero-links">
               <a className={buttonVariants()} href="#catalog">
-                {t("浏览组件", "Browse components")} <ArrowDown size={16} />
+                {t("浏览组件", "Browse components")}{" "}
+                <ArrowDown data-icon="inline-end" aria-hidden="true" />
               </a>
               <a
+                className={buttonVariants({ variant: "ghost" })}
                 href={
                   source +
                   (locale === "en"
@@ -265,7 +267,8 @@ function App({ changeLanguage }: { changeLanguage: () => void }) {
                     : "/blob/main/README.zh-CN.md#%E5%AE%89%E8%A3%85")
                 }
               >
-                {t("安装指南", "Installation guide")} <ArrowUpRight size={16} />
+                {t("安装指南", "Installation guide")}{" "}
+                <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
               </a>
             </div>
           </div>
