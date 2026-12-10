@@ -242,7 +242,7 @@ function App({ changeLanguage }: { changeLanguage: () => void }) {
           <div>
             <div className="release">
               <i /> {t("React 组件库", "React component library")}{" "}
-              <span>/</span> v0.2.8
+              <span>/</span> v0.2.9
             </div>
             <h1>
               Dolingo <em>UI.</em>

@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.8/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.9/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.8/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.9/public/r/{name}.json"
   }
 }
 ```
@@ -44,7 +44,7 @@ import { DolingoLocaleProvider } from "@/hooks/use-dolingo-locale"
 
 ## Supported components
 
-The v0.2.8 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.2.9 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
@@ -85,6 +85,10 @@ Use `Command` inline or put it inside `CommandDialog`. Pass a button through `tr
 ## Dialog
 
 Use `DialogTitle` and `DialogDescription` to label the panel. Place `DialogBody` directly between `DialogHeader` and `DialogFooter` so long content scrolls while the actions stay visible. Give text-only scrolling regions a label and `tabIndex={0}` for keyboard scrolling. Use `showCloseButton={false}` on `DialogContent` to hide the corner icon, and add a closing action with `DialogClose` or `<DialogFooter showCloseButton />`.
+
+## Drawer
+
+Use `swipeDirection` for the opening edge and `showSwipeHandle` to expose a drag handle. Give the drawer a `DrawerTitle` and a visible `DrawerClose` action. Place `DrawerBody` between the header and footer for independent scrolling. Use `p-0` on the body for edge-to-edge content. Set the width or height with a class on `DrawerContent`. For vertical drawers with `snapPoints`, keep essential actions in the visible area of the smallest snap point. Use `modal={false}` when the page should stay interactive.
 
 ## Development
 

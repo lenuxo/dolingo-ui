@@ -13,15 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { DemoDialog } from "./dialog";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer";
+import { DemoDrawer } from "./drawer";
 import {
   Sheet,
   SheetClose,
@@ -76,31 +68,6 @@ function DemoAlertDialog() {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  );
-}
-
-function DemoDrawer() {
-  const t = useText();
-  return (
-    <Drawer>
-      <DrawerTrigger render={<Button variant="outline" />}>
-        {t("打开抽屉", "Open drawer")}{" "}
-      </DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>{t("打开抽屉", "Open drawer")}</DrawerTitle>
-          <DrawerDescription>
-            {t(
-              "设计稿 · 最近更新于昨天",
-              "Design file \u00b7 Updated yesterday",
-            )}
-          </DrawerDescription>
-        </DrawerHeader>
-        <DrawerClose render={<Button variant="outline" />}>
-          {t("关闭", "Close")}
-        </DrawerClose>
-      </DrawerContent>
-    </Drawer>
   );
 }
 
