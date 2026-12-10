@@ -2,8 +2,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useText } from "@/hooks/use-dolingo-locale";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { ButtonGroup, ButtonGroupText } from "@/components/ui/button-group";
-import { useState } from "react";
+import { DemoButtonGroup } from "./button-group";
 import { Toggle } from "@/components/ui/toggle";
 import {
   AlignCenter,
@@ -124,30 +123,6 @@ function DemoButton() {
         );
       })}
     </Tabs>
-  );
-}
-
-function DemoButtonGroup() {
-  const t = useText();
-  const [n, setN] = useState(100);
-  return (
-    <ButtonGroup>
-      <Button
-        variant="outline"
-        aria-label={t("缩小", "Zoom out")}
-        onClick={() => setN(Math.max(25, n - 25))}
-      >
-        −
-      </Button>
-      <ButtonGroupText>{n}%</ButtonGroupText>
-      <Button
-        variant="outline"
-        aria-label={t("放大", "Zoom in")}
-        onClick={() => setN(Math.min(200, n + 25))}
-      >
-        ＋
-      </Button>
-    </ButtonGroup>
   );
 }
 

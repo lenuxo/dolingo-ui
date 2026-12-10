@@ -373,10 +373,10 @@ footer {
   }
 }
 
-.gallery :is(#demo-button, #demo-card) {
+.gallery :is(#demo-button, #demo-button-group, #demo-card) {
   grid-column: 1 / -1;
 }
-:is(#demo-button, #demo-card) .stage {
+:is(#demo-button, #demo-button-group, #demo-card) .stage {
   display: block;
 }
 .button-matrix {

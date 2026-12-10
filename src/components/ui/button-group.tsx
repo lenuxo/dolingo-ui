@@ -6,14 +6,28 @@ import { cn } from "cn"
 import { Separator } from "@/components/ui/separator"
 
 const buttonGroupVariants = cva(
-  "flex w-fit items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-r-[var(--dolingo-button-radius,1rem)] [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
+  [
+    "flex w-fit min-w-0 max-w-full items-stretch *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2",
+    "*:data-[slot=select-trigger]:border-2 *:data-[slot=select-trigger]:shadow-[0_4px_0_var(--input)]",
+    "*:data-[slot=select-trigger]:data-[size=default]:h-12 *:data-[slot=select-trigger]:data-[size=sm]:h-10",
+    "[&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit",
+    "not-has-[>[data-slot=button-group]]:[&>[data-slot]:not([hidden],[data-slot=button-group-separator])]:rounded-none",
+  ],
   {
     variants: {
       orientation: {
-        horizontal:
-          "*:data-slot:rounded-r-none [&>[data-slot]:first-child]:rounded-l-[var(--dolingo-button-radius,1rem)]! [&>[data-slot]:not(:has(~[data-slot]))]:rounded-r-[var(--dolingo-button-radius,1rem)]! [&>[data-slot]~[data-slot]]:rounded-l-none [&>[data-slot]~[data-slot]]:border-l-0",
-        vertical:
-          "flex-col *:data-slot:rounded-b-none [&>[data-slot]:first-child]:rounded-t-[var(--dolingo-button-radius,1rem)]! [&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-[var(--dolingo-button-radius,1rem)]! [&>[data-slot]~[data-slot]]:rounded-t-none [&>[data-slot]~[data-slot]]:border-t-0",
+        horizontal: [
+          "[&>input:not([aria-hidden=true],[type=hidden])]:min-w-0 [&>input:not([aria-hidden=true],[type=hidden])]:flex-1",
+          "not-has-[>[data-slot=button-group]]:[&>:nth-child(1_of_[data-slot]:not([hidden],[data-slot=button-group-separator]))]:rounded-s-[var(--dolingo-button-radius,1rem)]!",
+          "not-has-[>[data-slot=button-group]]:[&>:nth-last-child(1_of_[data-slot]:not([hidden],[data-slot=button-group-separator]))]:rounded-e-[var(--dolingo-button-radius,1rem)]!",
+          "not-has-[>[data-slot=button-group]]:[&>:nth-child(n+2_of_[data-slot]:not([hidden],[data-slot=button-group-separator]))]:border-s-0",
+        ],
+        vertical: [
+          "flex-col",
+          "not-has-[>[data-slot=button-group]]:[&>:nth-child(1_of_[data-slot]:not([hidden],[data-slot=button-group-separator]))]:rounded-t-[var(--dolingo-button-radius,1rem)]!",
+          "not-has-[>[data-slot=button-group]]:[&>:nth-last-child(1_of_[data-slot]:not([hidden],[data-slot=button-group-separator]))]:rounded-b-[var(--dolingo-button-radius,1rem)]!",
+          "not-has-[>[data-slot=button-group]]:[&>:nth-child(n+2_of_[data-slot]:not([hidden],[data-slot=button-group-separator]))]:border-t-0",
+        ],
       },
     },
     defaultVariants: {
@@ -24,7 +38,7 @@ const buttonGroupVariants = cva(
 
 function ButtonGroup({
   className,
-  orientation,
+  orientation = "horizontal",
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof buttonGroupVariants>) {
   return (
@@ -48,7 +62,7 @@ function ButtonGroupText({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex items-center gap-2 rounded-[var(--dolingo-button-radius,1rem)] border-2 border-input shadow-[0_4px_0_var(--input)] bg-muted px-2.5 text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+          "flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--dolingo-button-radius,1rem)] border-2 border-input shadow-[0_4px_0_var(--input)] bg-muted px-2.5 text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
           className
         ),
       },
