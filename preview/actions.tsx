@@ -124,7 +124,7 @@ function DemoButton() {
           <Button variant="secondary" aria-expanded={expanded} aria-controls="button-example-options" onClick={() => setExpanded(!expanded)}>{t("选项", "Options")}</Button>
           <Button variant="destructive" onClick={() => toast(t("预览删除操作", "Delete action preview"))}>{t("删除", "Delete")}</Button>
           <Button variant="ghost" size="icon" aria-label={t("设置", "Settings")} onClick={() => toast(t("已打开设置", "Settings opened"))}><Settings2Icon aria-hidden="true" /></Button>
-          <Button variant="link" render={<a href="https://github.com/lenuxo/dolingo-ui#readme" />} nativeButton={false}>{t("文档", "Documentation")}</Button>
+          <Button variant="link" render={<a href="#/guide" />} nativeButton={false}>{t("文档", "Documentation")}</Button>
         </div>
         <div id="button-example-options" hidden={!expanded} className="justify-self-start rounded-lg bg-secondary px-3 py-2 text-sm text-secondary-foreground">
           {t("次级信息使用 secondary 表面色。", "Secondary information uses the secondary surface color.")}
@@ -134,9 +134,9 @@ function DemoButton() {
   );
 }
 
-export default [
-  { id: "button", label: "按钮", Demo: DemoButton },
-  { id: "button-group", label: "按钮组", Demo: DemoButtonGroup },
-  { id: "toggle", label: "切换按钮", Demo: DemoToggle },
-  { id: "toggle-group", label: "切换组", Demo: DemoToggleGroup },
-];
+export default {
+  "button": DemoButton,
+  "button-group": DemoButtonGroup,
+  "toggle": DemoToggle,
+  "toggle-group": DemoToggleGroup,
+};

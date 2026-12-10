@@ -4,7 +4,7 @@
 
 Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Base UI Maia，使用 Lucide 图标和系统字体。浅色与深色主题均以草绿色标记主要操作，以天蓝色标记焦点，正文和表面使用冷蓝灰。
 
-[在线体验全部 57 个组件](https://lenuxo.github.io/dolingo-ui/)
+[官网首页](https://lenuxo.github.io/dolingo-ui/) · [57 个组件](https://lenuxo.github.io/dolingo-ui/#/components) · [接入指南](https://lenuxo.github.io/dolingo-ui/#/guide)
 
 ## 安装
 

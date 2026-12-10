@@ -156,7 +156,7 @@ function ItemLinks() {
           key={id}
           variant={id}
           size="sm"
-          render={<a href="#demo-item-destination" />}
+          render={<a href="#/components/item?section=demo-item-destination" />}
           title={t(`${zh}链接条目`, `${en} link item`)}
           detail={t("查看文件缩略图与格式。", "View the file thumbnail and format.")}
           media={<Link2 aria-hidden="true" />}
@@ -165,7 +165,7 @@ function ItemLinks() {
       ))}
       <Item variant="outline" size="sm">
         <ItemContent>
-          <ItemTitle><a href="#demo-item-destination" className="underline">{t("预览文件", "Preview file")}</a></ItemTitle>
+          <ItemTitle><a href="#/components/item?section=demo-item-destination" className="underline">{t("预览文件", "Preview file")}</a></ItemTitle>
           <ItemDescription>{t("链接与收藏按钮可以独立操作。", "The link and bookmark button work independently.")}</ItemDescription>
         </ItemContent>
         <ItemActions>

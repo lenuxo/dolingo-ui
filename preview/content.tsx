@@ -91,17 +91,17 @@ function DemoKbd() {
   );
 }
 
-export default [
-  { id: "aspect-ratio", label: "宽高比", Demo: DemoAspectRatio },
-  { id: "avatar", label: "头像", Demo: DemoAvatar },
-  { id: "badge", label: "徽标", Demo: DemoBadge },
-  { id: "card", label: "卡片", Demo: DemoCard },
-  { id: "carousel", label: "轮播", Demo: DemoCarousel },
-  { id: "chart", label: "图表", Demo: DemoChart },
-  { id: "code-block", label: "代码块", Demo: DemoCodeBlock },
-  { id: "empty", label: "空状态", Demo: DemoEmpty },
-  { id: "item", label: "项目条目", Demo: DemoItem },
-  { id: "kbd", label: "键帽", Demo: DemoKbd },
-  { id: "marker", label: "标记", Demo: DemoMarker },
-  { id: "table", label: "表格", Demo: DemoTable },
-];
+export default {
+  "aspect-ratio": DemoAspectRatio,
+  "avatar": DemoAvatar,
+  "badge": DemoBadge,
+  "card": DemoCard,
+  "carousel": DemoCarousel,
+  "chart": DemoChart,
+  "code-block": DemoCodeBlock,
+  "empty": DemoEmpty,
+  "item": DemoItem,
+  "kbd": DemoKbd,
+  "marker": DemoMarker,
+  "table": DemoTable,
+};

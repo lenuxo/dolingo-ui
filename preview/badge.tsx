@@ -51,7 +51,7 @@ export function DemoBadge() {
           </Badge>
         </ControlExample>
         <ControlExample title={t("链接渲染", "As a Link")}>
-          <Badge variant="link" render={<a href="#badge-colors" />}>
+          <Badge variant="link" render={<a href="#/components/badge?section=badge-colors" />}>
             {t("查看自定义色", "View custom colors")}
             <ArrowUpRight aria-hidden="true" data-icon="inline-end" />
           </Badge>

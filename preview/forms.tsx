@@ -61,20 +61,20 @@ function DemoCombobox() {
   );
 }
 
-export default [
-  { id: "calendar", label: "日历", Demo: DemoCalendar },
-  { id: "checkbox", label: "复选框", Demo: DemoCheckbox },
-  { id: "combobox", label: "组合框", Demo: DemoCombobox },
-  { id: "field", label: "表单字段", Demo: DemoField },
-  { id: "input", label: "输入框", Demo: DemoInput },
-  { id: "input-group", label: "组合输入框", Demo: DemoInputGroup },
-  { id: "input-otp", label: "验证码", Demo: DemoInputOtp },
-  { id: "label", label: "标签", Demo: DemoLabel },
-  { id: "native-select", label: "原生选择框", Demo: DemoNativeSelect },
-  { id: "questionnaire", label: "问卷", Demo: DemoQuestionnaire },
-  { id: "radio-group", label: "单选组", Demo: DemoRadioGroup },
-  { id: "select", label: "选择框", Demo: DemoSelect },
-  { id: "slider", label: "滑块", Demo: DemoSlider },
-  { id: "switch", label: "开关", Demo: DemoSwitch },
-  { id: "textarea", label: "多行输入", Demo: DemoTextarea },
-];
+export default {
+  "calendar": DemoCalendar,
+  "checkbox": DemoCheckbox,
+  "combobox": DemoCombobox,
+  "field": DemoField,
+  "input": DemoInput,
+  "input-group": DemoInputGroup,
+  "input-otp": DemoInputOtp,
+  "label": DemoLabel,
+  "native-select": DemoNativeSelect,
+  "questionnaire": DemoQuestionnaire,
+  "radio-group": DemoRadioGroup,
+  "select": DemoSelect,
+  "slider": DemoSlider,
+  "switch": DemoSwitch,
+  "textarea": DemoTextarea,
+};

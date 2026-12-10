@@ -48,12 +48,12 @@ function DemoAlertDialog() {
   );
 }
 
-export default [
-  { id: "alert-dialog", label: "确认对话框", Demo: DemoAlertDialog },
-  { id: "dialog", label: "对话框", Demo: DemoDialog },
-  { id: "drawer", label: "抽屉", Demo: DemoDrawer },
-  { id: "sheet", label: "侧滑面板", Demo: DemoSheet },
-  { id: "hover-card", label: "悬浮卡片", Demo: DemoHoverCard },
-  { id: "popover", label: "气泡面板", Demo: DemoPopover },
-  { id: "tooltip", label: "工具提示", Demo: DemoTooltip },
-];
+export default {
+  "alert-dialog": DemoAlertDialog,
+  "dialog": DemoDialog,
+  "drawer": DemoDrawer,
+  "sheet": DemoSheet,
+  "hover-card": DemoHoverCard,
+  "popover": DemoPopover,
+  "tooltip": DemoTooltip,
+};

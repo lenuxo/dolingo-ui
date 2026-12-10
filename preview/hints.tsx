@@ -154,7 +154,7 @@ export function DemoTooltip() {
       <ControlExample title={t("键盘快捷键", "With Keyboard Shortcut")}><ShortcutHint /></ControlExample>
       <ControlExample title={t("链接", "On Link")}>
         <Tooltip>
-          <TooltipTrigger render={<a href="#catalog" />} className="w-fit text-sm font-bold text-primary underline underline-offset-4">
+          <TooltipTrigger render={<a href="#/components" />} className="w-fit text-sm font-bold text-primary underline underline-offset-4">
             {t("浏览组件目录", "Browse the catalog")}
           </TooltipTrigger>
           <TooltipContent>{t("跳转到组件分类", "Jump to the component categories")}</TooltipContent>

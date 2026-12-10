@@ -19,10 +19,10 @@ function DemoAlert() {
   );
 }
 
-export default [
-  { id: "alert", label: "提示", Demo: DemoAlert },
-  { id: "progress", label: "进度条", Demo: DemoProgress },
-  { id: "skeleton", label: "骨架屏", Demo: DemoSkeleton },
-  { id: "sonner", title: "Toast", label: "通知", Demo: DemoSonner },
-  { id: "spinner", label: "加载指示", Demo: DemoSpinner },
-];
+export default {
+  "alert": DemoAlert,
+  "progress": DemoProgress,
+  "skeleton": DemoSkeleton,
+  "sonner": DemoSonner,
+  "spinner": DemoSpinner,
+};

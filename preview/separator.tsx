@@ -18,7 +18,7 @@ export function DemoSeparator() {
     { label: t("可见性", "Visibility"), value: t("工作区", "Workspace") },
   ];
   const links = [
-    { label: t("目录", "Gallery"), href: "#catalog" },
+    { label: t("目录", "Gallery"), href: "#/components" },
     { label: t("文档", "Docs"), href: "https://github.com/lenuxo/dolingo-ui#readme" },
     { label: t("源码", "Source"), href: "https://github.com/lenuxo/dolingo-ui/tree/main/src/components/ui" },
   ];

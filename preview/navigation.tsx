@@ -48,7 +48,7 @@ function DemoBreadcrumb() {
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbLink href="#catalog">
+          <BreadcrumbLink href="#/components">
             {t("目录", "Contents")}
           </BreadcrumbLink>
         </BreadcrumbItem>
@@ -141,14 +141,14 @@ function DemoSidebar() {
   );
 }
 
-export default [
-  { id: "breadcrumb", label: "面包屑", Demo: DemoBreadcrumb },
-  { id: "command", label: "命令面板", Demo: DemoCommand },
-  { id: "context-menu", label: "上下文菜单", Demo: DemoContextMenu },
-  { id: "dropdown-menu", label: "下拉菜单", Demo: DemoDropdownMenu },
-  { id: "menubar", label: "菜单栏", Demo: DemoMenubar },
-  { id: "navigation-menu", label: "导航菜单", Demo: DemoNavigationMenu },
-  { id: "pagination", label: "分页", Demo: DemoPagination },
-  { id: "sidebar", label: "侧边栏", Demo: DemoSidebar },
-  { id: "tabs", label: "选项卡", Demo: DemoTabs },
-];
+export default {
+  "breadcrumb": DemoBreadcrumb,
+  "command": DemoCommand,
+  "context-menu": DemoContextMenu,
+  "dropdown-menu": DemoDropdownMenu,
+  "menubar": DemoMenubar,
+  "navigation-menu": DemoNavigationMenu,
+  "pagination": DemoPagination,
+  "sidebar": DemoSidebar,
+  "tabs": DemoTabs,
+};

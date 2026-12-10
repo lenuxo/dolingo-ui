@@ -4,7 +4,7 @@ English · [简体中文](README.zh-CN.md)
 
 An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Grass-green actions, sky-blue focus rings and cool gray surfaces carry through light and dark modes. Buttons have rounded corners and a raised edge. The registry contains 57 UI modules, a locale provider and mobile breakpoint hook and a shared theme.
 
-[Interactive component gallery](https://lenuxo.github.io/dolingo-ui/)
+[Website](https://lenuxo.github.io/dolingo-ui/) · [Component catalog](https://lenuxo.github.io/dolingo-ui/#/components) · [Installation guide](https://lenuxo.github.io/dolingo-ui/#/guide)
 
 ## Install
 

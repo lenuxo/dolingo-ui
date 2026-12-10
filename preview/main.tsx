@@ -1,357 +1,159 @@
-import {
-  DolingoLocaleProvider,
-  useDolingoLocale,
-  useText,
-  type DolingoLocale,
-} from "@/hooks/use-dolingo-locale";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { LinkButton } from "./link-button";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Blocks,
-  Check,
-  Copy,
-  Code2,
-  Moon,
-  SlidersHorizontal,
-  Sun,
-  Terminal,
-} from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Switch } from "@/components/ui/switch";
-import { Slider } from "@/components/ui/slider";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { DolingoLocaleProvider, useText, type DolingoLocale } from "@/hooks/use-dolingo-locale";
 import { toast } from "sonner";
-
 import theme from "../public/r/theme.json";
+import { components, findComponent } from "./catalog-data";
+import { catalogHref, homeHref, useRoute } from "./routes";
+import { SiteFooter, SiteHeader } from "./site-shell";
 import "./style.css";
 
-const source = "https://github.com/lenuxo/dolingo-ui";
-const groups = [
-  {
-    label: ["操作", "Actions"],
-    count: 4,
-    Gallery: lazy(async () => gallery(await import("./actions"))),
-  },
-  {
-    label: ["表单与选择", "Forms & selection"],
-    count: 15,
-    Gallery: lazy(async () => gallery(await import("./forms"))),
-  },
-  {
-    label: ["导航与菜单", "Navigation & menus"],
-    count: 9,
-    Gallery: lazy(async () => gallery(await import("./navigation"))),
-  },
-  {
-    label: ["弹层与提示", "Overlays"],
-    count: 7,
-    Gallery: lazy(async () => gallery(await import("./overlays"))),
-  },
-  {
-    label: ["内容与数据", "Content & data"],
-    count: 12,
-    Gallery: lazy(async () => gallery(await import("./content"))),
-  },
-  {
-    label: ["布局与展开", "Layout"],
-    count: 5,
-    Gallery: lazy(async () => gallery(await import("./layout"))),
-  },
-  {
-    label: ["状态与反馈", "Feedback"],
-    count: 5,
-    Gallery: lazy(async () => gallery(await import("./feedback"))),
-  },
-];
-for (const mode of ["light", "dark"] as const) {
-  const style = document.createElement("style");
-  style.textContent =
-    (mode === "light" ? ":root" : ".dark") +
-    "{" +
-    Object.entries(theme.cssVars[mode])
-      .map(([k, v]) => "--" + k + ":" + v + ";")
-      .join("") +
-    "}";
-  document.head.append(style);
+const Home = lazy(() => import("./home"));
+const Catalog = lazy(async () => ({ default: (await import("./catalog")).Catalog }));
+const ComponentPage = lazy(async () => ({ default: (await import("./catalog")).ComponentPage }));
+const Guide = lazy(() => import("./guide"));
+
+const themeStyles = document.createElement("style");
+themeStyles.textContent = ["light", "dark"].map((mode) => {
+  const values = theme.cssVars[mode as "light" | "dark"];
+  const declarations = Object.entries(values).map(([name, value]) => `--${name}:${value}`).join(";");
+  return `${mode === "light" ? ":root" : ".dark"}{${declarations}}`;
+}).join("\n");
+document.head.append(themeStyles);
+
+function storedPreference(key: string) {
+  try { return localStorage.getItem(key); } catch { return null; }
 }
-function Install({ id }: { id: string }) {
-  const t = useText();
-  const cmd = "pnpm dlx shadcn@latest add @dolingo/" + id;
-  const [copied, setCopied] = useState(false);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(cmd);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      toast.error(
-        t(
-          "请选中下方命令，手动复制。",
-          "Select the command and copy it manually.",
-        ),
-      );
+
+function savePreference(key: string, value: string) {
+  try { localStorage.setItem(key, value); } catch { /* Browser storage is optional. */ }
+}
+
+function RoutePosition({ page, section }: { page: string; section?: string }) {
+  const lastPage = useRef<string | null>(null);
+
+  useEffect(() => {
+    const revisiting = lastPage.current !== null;
+    lastPage.current = page;
+
+    if (section) {
+      let frame: number;
+      const started = performance.now();
+      const focusSection = () => {
+        const target = document.getElementById(section);
+        if (target) {
+          target.scrollIntoView({ block: "start" });
+          const heading = target.querySelector<HTMLElement>("h2, h3, h4") ?? target;
+          heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        } else if (performance.now() - started < 1600) {
+          frame = requestAnimationFrame(focusSection);
+        }
+      };
+      frame = requestAnimationFrame(focusSection);
+      return () => cancelAnimationFrame(frame);
     }
-  }
+
+    window.scrollTo(0, 0);
+    if (revisiting) document.getElementById("main-content")?.focus({ preventScroll: true });
+  }, [page, section]);
+
+  return null;
+}
+
+function MissingPage() {
+  const t = useText();
   return (
-    <div className="install">
-      <Terminal size={15} />
-      <code>{cmd}</code>
-      <button
-        onClick={copy}
-        aria-label={t(`复制 ${id} 安装命令`, `Copy ${id} install command`)}
-        title={
-          copied
-            ? t("已复制", "Copied")
-            : t("复制安装命令", "Copy install command")
-        }
-      >
-        {copied ? <Check /> : <Copy />}
-      </button>
+    <div className="site-bound docs-page">
+      <div className="docs-intro"><h1>{t("找不到页面", "Page not found")}</h1><p>{t("从组件清单或首页继续。", "Continue from the component catalog or home page.")}</p></div>
+      <div className="flex flex-wrap gap-3">
+        <LinkButton href={catalogHref}>{t("浏览组件", "Browse components")}</LinkButton>
+        <LinkButton variant="outline" href={homeHref}>{t("回到首页", "Back to home")}</LinkButton>
+      </div>
     </div>
   );
 }
-function ThemePanel() {
+
+function LoadingPage() {
   const t = useText();
-  const [auto, setAuto] = useState(true);
-  const [intensity, setIntensity] = useState(68);
-  return (
-    <div className="hero-panel">
-      <div className="panel-head">
-        <div className="chip-icon">
-          <SlidersHorizontal size={19} />
-        </div>
-        <strong>{t("工作区偏好", "Workspace preferences")}</strong>
-        <Badge variant="secondary">{t("交互预览", "Live demo")}</Badge>
-      </div>
-      <label className="setting">
-        {t("自动保存", "Autosave")}{" "}
-        <Switch checked={auto} onCheckedChange={setAuto} />
-      </label>
-      <div className="setting">
-        <span>{t("预览缩放", "Preview zoom")}</span>
-        <b>{intensity}%</b>
-      </div>
-      <Slider
-        aria-label={t("预览缩放", "Preview zoom")}
-        value={[intensity]}
-        onValueChange={(v) => setIntensity(Array.isArray(v) ? v[0] : v)}
-      />
-      <Button
-        className="mt-5 w-full"
-        onClick={() =>
-          toast.success(t("偏好已应用", "Preferences applied"), {
-            description: t(
-              `自动保存${auto ? "开启" : "关闭"} · 缩放 ${intensity}%`,
-              `Autosave ${auto ? "on" : "off"} · Zoom ${intensity}%`,
-            ),
-          })
-        }
-      >
-        {t("应用偏好", "Apply preferences")}{" "}
-      </Button>
-    </div>
-  );
+  return <div className="site-bound docs-page grid gap-5" role="status" aria-label={t("正在加载页面", "Loading page")}><Skeleton className="h-12 w-1/3" /><Skeleton className="h-5 w-3/5" /><Skeleton className="mt-5 h-40 w-full" /></div>;
 }
-function gallery({
-  default: items,
-}: {
-  default: { id: string; title?: string; label: string; Demo: React.ComponentType }[];
-}) {
-  return {
-    default: function Gallery() {
-      const locale = useDolingoLocale();
-      return (
-        <div className="gallery">
-          {items.map(({ id, title, label, Demo }) => (
-            <article key={id} id={"demo-" + id}>
-              <div className="tile-head">
-                <h3>
-                  {title ?? id
-                    .split("-")
-                    .map((w) =>
-                      w === "otp"
-                        ? "OTP"
-                        : w.charAt(0).toUpperCase() + w.slice(1),
-                    )
-                    .join(" ")}
-                </h3>
-                {locale === "zh-CN" && <span>{label}</span>}
-              </div>
-              <div className="stage">
-                <Demo key={locale} />
-              </div>
-              <Install id={id} />
-            </article>
-          ))}
-        </div>
-      );
-    },
-  };
-}
-function App({ changeLanguage }: { changeLanguage: () => void }) {
-  const locale = useDolingoLocale();
+
+function Website({ dark, changeTheme, changeLanguage }: { dark: boolean; changeTheme: () => void; changeLanguage: () => void }) {
   const t = useText();
-  const [active, setActive] = useState(0);
-  const [dark, setDark] = useState(false);
-  const group = groups[active];
+  const route = useRoute();
+  const item = route.page === "component" ? findComponent(route.id) : undefined;
+  const page = route.page === "component" && !item ? "missing" : route.page;
+  const section = "section" in route ? route.section : undefined;
+  const title = item ? t(item.chinese, item.title) : {
+    home: t("开源 React 组件库", "Open-source React components"), catalog: t("组件清单", "Components"),
+    guide: t("接入指南", "Installation guide"), missing: t("找不到页面", "Page not found"), component: "",
+  }[page];
+  const description = t(`探索 ${components.length} 个 Dolingo UI 组件、交互示例和接入指南。`, `Explore ${components.length} Dolingo UI components, working examples, and the installation guide.`);
+
+  useEffect(() => {
+    document.title = page === "home" ? `Dolingo UI · ${title}` : `${title} · Dolingo UI`;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+  }, [title, page, description]);
+
+  let content;
+  if (route.page === "home") content = <Home />;
+  else if (route.page === "catalog") content = <Catalog section={section} />;
+  else if (route.page === "guide") content = <Guide section={section} />;
+  else if (item) content = <ComponentPage item={item} />;
+  else content = <MissingPage />;
+
   return (
     <TooltipProvider>
-      <header className="mast">
-        <div className="bound mast-inner">
-          <a className="brand" href="#">
-            <span className="mark">
-              <Blocks size={19} />
-            </span>
-            Dolingo UI
-          </a>
-          <nav>
-            <button
-              className="language"
-              onClick={changeLanguage}
-              lang={locale === "en" ? "zh-CN" : "en"}
-              aria-label={t("Switch to English", "切换到简体中文")}
-            >
-              {locale === "en" ? "中文" : "English"}
-            </button>
-            <a href="#catalog">{t("组件目录", "Components")}</a>
-            <a href={source} aria-label={t("GitHub 仓库", "GitHub repository")}>
-              <Code2 size={19} />
-            </a>
-            <button
-              aria-label={
-                dark
-                  ? t("切换到浅色", "Switch to light mode")
-                  : t("切换到深色", "Switch to dark mode")
-              }
-              onClick={() => {
-                document.documentElement.classList.toggle("dark", !dark);
-                setDark(!dark);
-              }}
-            >
-              {dark ? <Sun size={19} /> : <Moon size={19} />}
-            </button>
-          </nav>
-        </div>
-      </header>
-      <main className="bound">
-        <section className="hero">
-          <div>
-            <div className="release">
-              <i /> {t("React 组件库", "React component library")}{" "}
-              <span>/</span> v0.5.0
-            </div>
-            <h1>
-              Dolingo <em>UI.</em>
-            </h1>
-            <p>
-              {t(
-                "57 个开源 React 组件。切换状态、试用交互，把需要的组件装进你的项目。",
-                "Explore 57 open-source React components. Try the interactions and install just what you need.",
-              )}{" "}
-            </p>
-            <div className="hero-links">
-              <a className={buttonVariants()} href="#catalog">
-                {t("浏览组件", "Browse components")}{" "}
-                <ArrowDown data-icon="inline-end" aria-hidden="true" />
-              </a>
-              <a
-                className={buttonVariants({ variant: "ghost" })}
-                href={
-                  source +
-                  (locale === "en"
-                    ? "/blob/main/README.md#install"
-                    : "/blob/main/README.zh-CN.md#%E5%AE%89%E8%A3%85")
-                }
-              >
-                {t("安装指南", "Installation guide")}{" "}
-                <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-          <div className="panel-stage">
-            <ThemePanel />
-          </div>
-        </section>
-        <section id="catalog">
-          <div className="catalog-head">
-            <h2>{t("组件目录", "Components")}</h2>
-            <span>
-              {t("57 个组件 · 7 个分类", "57 components \u00b7 7 categories")}
-            </span>
-          </div>
-          <div
-            className="categories"
-            aria-label={t("组件分类", "Component categories")}
-          >
-            {groups.map((g, i) => (
-              <button
-                key={g.label[1]}
-                aria-pressed={active === i}
-                onClick={() => setActive(i)}
-              >
-                {t(g.label[0], g.label[1])}
-                <small>{g.count}</small>
-              </button>
-            ))}
-          </div>
-          <Suspense
-            fallback={
-              <p role="status">
-                {t("正在加载组件…", "Loading components\u2026")}
-              </p>
-            }
-          >
-            <group.Gallery />
-          </Suspense>
-        </section>
+      <a href="#main-content" className="site-skip" onClick={(event) => {
+        event.preventDefault();
+        const main = document.getElementById("main-content");
+        main?.focus();
+        main?.scrollIntoView();
+      }}>{t("跳到主要内容", "Skip to content")}</a>
+      <SiteHeader page={page} dark={dark} changeTheme={changeTheme} changeLanguage={changeLanguage} />
+      <main id="main-content" tabIndex={-1}>
+        <Suspense fallback={<LoadingPage />}>
+          {content}
+          <RoutePosition page={item?.id ?? page} section={section} />
+        </Suspense>
       </main>
-      <footer className="bound">
-        <span>Dolingo UI</span>
-        <a href={source + "/blob/main/LICENSE"}>MIT License ↗</a>
-      </footer>
+      <SiteFooter />
       <Toaster theme={dark ? "dark" : "light"} />
     </TooltipProvider>
   );
 }
-function Preview() {
+
+function App() {
   const [locale, setLocale] = useState<DolingoLocale>(() => {
-    try {
-      const saved = localStorage.getItem("dolingo-locale");
-      if (saved === "en" || saved === "zh-CN") return saved;
-    } catch {}
-    return navigator.language.toLowerCase().startsWith("zh") ? "zh-CN" : "en";
+    const saved = storedPreference("dolingo-locale");
+    return saved === "en" || saved === "zh-CN" ? saved : navigator.language.toLowerCase().startsWith("zh") ? "zh-CN" : "en";
   });
-  useEffect(() => {
+  const [dark, setDark] = useState(() => {
+    const saved = storedPreference("dolingo-theme");
+    return saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+  useLayoutEffect(() => {
     document.documentElement.lang = locale;
-    document.title =
-      locale === "en"
-        ? "Dolingo UI · Component gallery"
-        : "Dolingo UI · 组件预览";
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute(
-        "content",
-        locale === "en"
-          ? "Explore 57 interactive React components and copy their install commands."
-          : "浏览 57 个 React 组件，试用交互并复制安装命令。",
-      );
-    try {
-      localStorage.setItem("dolingo-locale", locale);
-    } catch {}
+    savePreference("dolingo-locale", locale);
   }, [locale]);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    savePreference("dolingo-theme", dark ? "dark" : "light");
+  }, [dark]);
+
   return (
     <DolingoLocaleProvider value={locale}>
-      <App
-        changeLanguage={() => {
-          toast.dismiss();
-          setLocale(locale === "en" ? "zh-CN" : "en");
-        }}
-      />
+      <Website dark={dark} changeTheme={() => setDark(!dark)} changeLanguage={() => {
+        toast.dismiss();
+        setLocale(locale === "en" ? "zh-CN" : "en");
+      }} />
     </DolingoLocaleProvider>
   );
 }
-createRoot(document.getElementById("root")!).render(<Preview />);
+
+createRoot(document.getElementById("root")!).render(<App />);

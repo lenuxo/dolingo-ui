@@ -15,8 +15,8 @@ const repository = "https://github.com/lenuxo/dolingo-ui";
 export function DemoNavigationMenu() {
   const t = useText();
   const startLinks = [
-    [t("组件预览", "Component gallery"), t("浏览组件并试用交互。", "Browse the components and try their interactions."), "#catalog"],
-    [t("安装组件", "Install components"), t("配置 registry 并安装所需组件。", "Configure the registry and add the components you need."), `${repository}#install`],
+    [t("组件预览", "Component gallery"), t("浏览组件并试用交互。", "Browse the components and try their interactions."), "#/components"],
+    [t("安装组件", "Install components"), t("配置 registry 并安装所需组件。", "Configure the registry and add the components you need."), "#/guide?section=install"],
     [t("更新记录", "Release notes"), t("查看每个版本的变更。", "See what changed in each version."), `${repository}/releases`],
   ];
   const components = [
@@ -26,8 +26,8 @@ export function DemoNavigationMenu() {
     [t("导航菜单", "Navigation Menu"), t("组织导航入口与分组链接。", "Organize top-level and grouped links."), "navigation-menu"],
   ];
   const iconLinks = [
-    [BookOpenIcon, t("使用指南", "Guide"), `${repository}#install`],
-    [PaletteIcon, t("主题预览", "Theme preview"), "#catalog"],
+    [BookOpenIcon, t("使用指南", "Guide"), "#/guide?section=install"],
+    [PaletteIcon, t("主题设置", "Theme setup"), "#/guide?section=theme"],
     [Code2Icon, t("源码", "Source"), `${repository}/tree/main/src/components/ui`],
   ] as const;
 

@@ -23,10 +23,10 @@ function DemoResizable() {
   );
 }
 
-export default [
-  { id: "accordion", label: "手风琴", Demo: DemoAccordion },
-  { id: "collapsible", label: "折叠面板", Demo: DemoCollapsible },
-  { id: "resizable", label: "可调面板", Demo: DemoResizable },
-  { id: "scroll-area", label: "滚动区域", Demo: DemoScrollArea },
-  { id: "separator", label: "分隔线", Demo: DemoSeparator },
-];
+export default {
+  "accordion": DemoAccordion,
+  "collapsible": DemoCollapsible,
+  "resizable": DemoResizable,
+  "scroll-area": DemoScrollArea,
+  "separator": DemoSeparator,
+};

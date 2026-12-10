@@ -7,7 +7,7 @@ import { ControlExample } from "./control-example";
 
 const pageSizes = [5, 10, 25].map((value) => ({ value, label: String(value) }));
 const itemCount = 42;
-const anchor = "#demo-pagination";
+const anchor = "#/components/pagination";
 
 function pickPage(event: MouseEvent<HTMLAnchorElement>, page: number, setPage: (page: number) => void) {
   if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;

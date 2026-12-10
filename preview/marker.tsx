@@ -21,7 +21,7 @@ export function DemoMarker() {
           <Marker><MarkerIcon><CheckIcon /></MarkerIcon><MarkerContent>{t("状态已更新", "Status updated")}</MarkerContent></Marker>
           <Marker role="status"><MarkerIcon><Spinner aria-hidden="true" /></MarkerIcon><MarkerContent>{t("正在读取文件", "Reading files")}</MarkerContent></Marker>
           <Marker role="status"><MarkerContent shimmer>{t("正在整理活动记录", "Summarizing activity")}</MarkerContent></Marker>
-          <Marker render={<a href="#demo-marker-activity" />}>
+          <Marker render={<a href="#/components/marker?section=demo-marker-activity" />}>
             <MarkerIcon><FileIcon /></MarkerIcon><MarkerContent className="underline">{t("跳到活动记录", "Jump to the activity log")}</MarkerContent>
           </Marker>
           <Marker render={<button type="button" aria-expanded={showDetail} aria-controls="demo-marker-detail" />} onClick={() => setShowDetail(!showDetail)}>
