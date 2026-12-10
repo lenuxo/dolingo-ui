@@ -2,7 +2,7 @@
 
 English · [简体中文](README.zh-CN.md)
 
-An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Grass-green actions, sky-blue focus rings and cool gray surfaces carry through light and dark modes. Buttons have rounded corners and a raised edge. The registry contains 54 UI modules, a locale provider and mobile breakpoint hook and a shared theme.
+An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Grass-green actions, sky-blue focus rings and cool gray surfaces carry through light and dark modes. Buttons have rounded corners and a raised edge. The registry contains 55 UI modules, a locale provider and mobile breakpoint hook and a shared theme.
 
 [Interactive component gallery](https://lenuxo.github.io/dolingo-ui/)
 
@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.18/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.0/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.18/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.0/public/r/{name}.json"
   }
 }
 ```
@@ -70,14 +70,24 @@ Sheet supports all four viewport edges and respects reduced motion. Put long con
 
 Table uses native table semantics and a horizontally scrollable wrapper. Give wide tables a labeled keyboard scroll target with `containerProps={{ role: "region", tabIndex: 0, "aria-label": "…" }}`. The gallery includes captions, totals, selected rows, row menus, selects, and editable quantities.
 
+## Questionnaire
+
+```sh
+pnpm dlx shadcn@latest add @dolingo/questionnaire
+```
+
+Pass a list of questions with stable IDs and options with unique values for each question. Set `multiple` for a checkbox question, `optional` to expose Skip, `other` to offer a free-text alternative, or `disabled` on an unavailable option. Previous preserves answers. The component validates each step, shows a summary on completion, and calls `onComplete` with one typed answer per question in order, including explicit skips. Set a React `key` when replacing one questionnaire with another.
+
+Use `variant="card"` for the card layout or render the component inside a Dialog. Letter or number shortcuts work while focus is inside the choices. Use `shortcutKeys="none"` to hide them. The gallery includes both layouts, a dialog, a question without description, and a disabled option.
+
 ## Supported components
 
-The v0.2.18 release includes the following 54 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.3.0 release includes the following 55 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
 | Actions | `button`, `button-group`, `toggle`, `toggle-group` |
-| Forms and selection | `calendar`, `checkbox`, `combobox`, `field`, `input`, `input-group`, `input-otp`, `label`, `native-select`, `radio-group`, `select`, `slider`, `switch`, `textarea` |
+| Forms and selection | `calendar`, `checkbox`, `combobox`, `field`, `input`, `input-group`, `input-otp`, `label`, `native-select`, `questionnaire`, `radio-group`, `select`, `slider`, `switch`, `textarea` |
 | Navigation and menus | `breadcrumb`, `command`, `context-menu`, `dropdown-menu`, `menubar`, `navigation-menu`, `pagination`, `sidebar`, `tabs` |
 | Dialogs and overlays | `alert-dialog`, `dialog`, `drawer`, `hover-card`, `popover`, `sheet`, `tooltip` |
 | Content and data | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `empty`, `item`, `kbd`, `table` |

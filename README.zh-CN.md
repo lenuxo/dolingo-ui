@@ -4,7 +4,7 @@
 
 Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Base UI Maia，使用 Lucide 图标和系统字体。浅色与深色主题均以草绿色标记主要操作，以天蓝色标记焦点，正文和表面使用冷蓝灰。
 
-[在线体验全部 54 个组件](https://lenuxo.github.io/dolingo-ui/)
+[在线体验全部 55 个组件](https://lenuxo.github.io/dolingo-ui/)
 
 ## 安装
 
@@ -13,7 +13,7 @@ Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Bas
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.18/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.0/public/r/{name}.json"
   }
 }
 ```
@@ -27,7 +27,7 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 也可以直接使用固定版本的 URL。
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.2.18/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.3.0/public/r/input-group.json
 ```
 
 CLI 会把源码写入项目配置的组件和 hooks 目录。安装共享主题会更新全局 shadcn 颜色和圆角变量，项目中引用这些变量的已有界面也会随之变化。使用 Tooltip 时，在相应组件树外层挂载 `TooltipProvider`；使用通知时，安装 `@dolingo/sonner` 并在应用中挂载一次 `Toaster`。
@@ -72,14 +72,24 @@ Sheet 支持从视口四边滑入并遵循减少动态效果设置。将长内�
 
 Table 保留原生表格语义，宽表格可在容器内横向滚动。用 `containerProps={{ role: "region", tabIndex: 0, "aria-label": "…" }}` 给滚动容器命名并让键盘可聚焦。预览包括表格说明、合计、选中行、行菜单、选择框和可编辑数量。
 
+## 问卷
+
+```sh
+pnpm dlx shadcn@latest add @dolingo/questionnaire
+```
+
+传入带稳定 ID 的问题列表，并为同一题的各选项使用唯一的值。用 `multiple` 开启多选，用 `optional` 显示跳过按钮，用 `other` 提供自定义文本答案。不可用的选项可设置 `disabled`。返回上一题会保留答案。每一步都会校验，完成后会显示答卷摘要，并通过 `onComplete` 按题目顺序返回答案和明确跳过的题目。换用另一份问卷时，可设置不同的 React `key`。
+
+使用 `variant="card"` 可显示为卡片，也可以放入 Dialog。字母或数字快捷键仅在焦点位于选项内时生效。用 `shortcutKeys="none"` 可隐藏快捷键。预览包含独立、卡片、弹窗、无说明和禁用选项五种示例。
+
 ## 支持的组件
 
-v0.2.18 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
+v0.3.0 共提供 55 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
 
 | 类别 | 可安装的组件 ID |
 | --- | --- |
 | 操作 | `button`, `button-group`, `toggle`, `toggle-group` |
-| 表单与选择 | `calendar`, `checkbox`, `combobox`, `field`, `input`, `input-group`, `input-otp`, `label`, `native-select`, `radio-group`, `select`, `slider`, `switch`, `textarea` |
+| 表单与选择 | `calendar`, `checkbox`, `combobox`, `field`, `input`, `input-group`, `input-otp`, `label`, `native-select`, `questionnaire`, `radio-group`, `select`, `slider`, `switch`, `textarea` |
 | 导航与菜单 | `breadcrumb`, `command`, `context-menu`, `dropdown-menu`, `menubar`, `navigation-menu`, `pagination`, `sidebar`, `tabs` |
 | 弹层与提示 | `alert-dialog`, `dialog`, `drawer`, `hover-card`, `popover`, `sheet`, `tooltip` |
 | 内容与数据 | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `empty`, `item`, `kbd`, `table` |

@@ -21,6 +21,7 @@ import { DemoInputOtp } from "./input-otp";
 import { DemoLabel } from "./label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { DemoRadioGroup } from "./radio-group";
+import { DemoQuestionnaire } from "./questionnaire";
 import { DemoSelect } from "./select";
 import { DemoSwitch } from "./switch";
 import { DemoSlider } from "./slider";
@@ -86,6 +87,7 @@ export default [
   { id: "input-otp", label: "验证码", Demo: DemoInputOtp },
   { id: "label", label: "标签", Demo: DemoLabel },
   { id: "native-select", label: "原生选择框", Demo: DemoNativeSelect },
+  { id: "questionnaire", label: "问卷", Demo: DemoQuestionnaire },
   { id: "radio-group", label: "单选组", Demo: DemoRadioGroup },
   { id: "select", label: "选择框", Demo: DemoSelect },
   { id: "slider", label: "滑块", Demo: DemoSlider },

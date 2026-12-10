@@ -38,7 +38,7 @@ const groups = [
   },
   {
     label: ["表单与选择", "Forms & selection"],
-    count: 14,
+    count: 15,
     Gallery: lazy(async () => gallery(await import("./forms"))),
   },
   {
@@ -242,15 +242,15 @@ function App({ changeLanguage }: { changeLanguage: () => void }) {
           <div>
             <div className="release">
               <i /> {t("React 组件库", "React component library")}{" "}
-              <span>/</span> v0.2.18
+              <span>/</span> v0.3.0
             </div>
             <h1>
               Dolingo <em>UI.</em>
             </h1>
             <p>
               {t(
-                "54 个开源 React 组件。切换状态、试用交互，把需要的组件装进你的项目。",
-                "Explore 54 open-source React components. Try the interactions and install just what you need.",
+                "55 个开源 React 组件。切换状态、试用交互，把需要的组件装进你的项目。",
+                "Explore 55 open-source React components. Try the interactions and install just what you need.",
               )}{" "}
             </p>
             <div className="hero-links">
@@ -280,7 +280,7 @@ function App({ changeLanguage }: { changeLanguage: () => void }) {
           <div className="catalog-head">
             <h2>{t("组件目录", "Components")}</h2>
             <span>
-              {t("54 个组件 · 7 个分类", "54 components \u00b7 7 categories")}
+              {t("55 个组件 · 7 个分类", "55 components \u00b7 7 categories")}
             </span>
           </div>
           <div
@@ -336,8 +336,8 @@ function Preview() {
       ?.setAttribute(
         "content",
         locale === "en"
-          ? "Explore 54 interactive React components and copy their install commands."
-          : "浏览 54 个 React 组件，试用交互并复制安装命令。",
+          ? "Explore 55 interactive React components and copy their install commands."
+          : "浏览 55 个 React 组件，试用交互并复制安装命令。",
       );
     try {
       localStorage.setItem("dolingo-locale", locale);
