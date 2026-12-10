@@ -4,6 +4,8 @@
 
 Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Base UI Maia，使用 Lucide 图标、系统字体和墨蓝／琥珀色主题，支持浅色与深色模式。
 
+[在线体验全部 54 个组件](https://lenuxo.github.io/dolingo-ui/)
+
 ## 安装
 
 在已经初始化 shadcn/ui、使用 Tailwind CSS v4 的 React 项目中，将以下映射合并到 `components.json` 的 `registries` 字段。
@@ -50,10 +52,11 @@ v0.1.1 共提供 54 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可
 
 ```sh
 npm ci
-npm run typecheck
-npm run build
+npm run dev:preview
 ```
 
 组件源码位于 `src/components/ui`，主题和条目依赖在 `registry.json` 中维护。构建会在 `public/r` 生成供 CLI 安装的 JSON。发布新版本时，将条目依赖和安装示例中的 URL 更新到新标签，重新构建并提交生成文件。
 
 [Registry 清单](registry.json) · [MIT 许可证](LICENSE) · [上游来源与署名](NOTICE.md)
+
+运行 `npm run build` 构建 registry，运行 `npm run build:preview` 构建 GitHub Pages 站点。

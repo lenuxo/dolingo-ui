@@ -4,6 +4,8 @@ English · [简体中文](README.zh-CN.md)
 
 An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primitives. Its ink-and-amber palette includes light and dark modes, compact corners, bordered cards and system typography. The registry contains 54 UI modules, one mobile breakpoint hook and a shared theme.
 
+[Interactive component gallery](https://lenuxo.github.io/dolingo-ui/)
+
 ## Install
 
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
@@ -48,10 +50,11 @@ The registry also provides `@dolingo/theme` (shared design tokens) and `@dolingo
 
 ```sh
 npm ci
-npm run typecheck
-npm run build
+npm run dev:preview
 ```
 
 Edit components in `src/components/ui` and theme tokens and item metadata in `registry.json`. The build writes installable items to `public/r`. Commit the generated files with the source. When cutting a new release, update the registry dependency URLs and installation examples to the new tag before rebuilding. Keep release tags immutable.
 
 See [the registry catalog](registry.json), [license](LICENSE) and [upstream attribution](NOTICE.md).
+
+Build the registry with `npm run build` and the Pages site with `npm run build:preview`.
