@@ -6,9 +6,9 @@ import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DolingoLocaleProvider, useText, type DolingoLocale } from "@/hooks/use-dolingo-locale";
 import { toast } from "sonner";
-import { components, findComponent } from "./catalog-data";
+import { findComponent } from "./catalog-data";
 import { catalogHref, homeHref, useRoute } from "./routes";
-import { catalogLabel } from "./site-data";
+import { catalogLabel, siteDescription } from "./site-data";
 import { SiteFooter, SiteHeader } from "./site-shell";
 import { getThemeOverrides, readThemePreset, themeStorageKey, ThemeOverridesContext } from "./site-theme";
 import type { ThemePickerProps } from "./theme-picker";
@@ -90,7 +90,7 @@ function Website({ themePicker, changeLanguage }: { themePicker: ThemePickerProp
     home: t("开源 React 组件库", "Open-source React components"), catalog: t(...catalogLabel), tokens: t("设计 Token", "Design tokens"),
     guide: t("接入指南", "Installation guide"), missing: t("找不到页面", "Page not found"), component: "",
   }[page];
-  const description = t(`探索 ${components.length} 个 Dolingo UI 组件、交互示例和接入指南。`, `Explore ${components.length} Dolingo UI components, working examples, and the installation guide.`);
+  const description = t(...siteDescription);
 
   useEffect(() => {
     document.title = page === "home" ? `Dolingo UI · ${title}` : `${title} · Dolingo UI`;

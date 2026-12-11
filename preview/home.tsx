@@ -13,7 +13,7 @@ import { CommandSnippet } from "./command-snippet";
 import { components } from "./catalog-data";
 import { LinkButton } from "./link-button";
 import { catalogHref, guideHref } from "./routes";
-import { installCommand } from "./site-data";
+import { installCommand, siteDescription } from "./site-data";
 
 type Copy = readonly [string, string];
 type Sample = { type: "button"; variant: "default" | "secondary" | "outline" }
@@ -196,10 +196,7 @@ export default function Home() {
     <div className="site-bound lesson-home">
       <header className="lesson-intro">
         <h1>Dolingo UI</h1>
-        <p>{t(
-          `${components.length} 个基于 shadcn 的 React 组件，可在线体验、按需安装。`,
-          `${components.length} shadcn components for React, ready to try and install.`,
-        )}</p>
+        <p>{t(...siteDescription)}</p>
         <div className="lesson-install">
           <CommandSnippet command={installCommand("button")} label={t(" Button 安装命令", "Button install command")} />
           <a href={guideHref("registry")} className="lesson-registry-link">
