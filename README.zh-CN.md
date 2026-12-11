@@ -1,6 +1,6 @@
 # <img src="preview/public/brand/dolingo-tail.svg" width="40" height="40" align="absmiddle" alt=""> Dolingo UI
 
-**57 个受多邻国启发的 shadcn/ui 组件，带有鲜明的配色、圆润的轮廓和有按压反馈的立体按钮。** 基于 React 和 Base UI，采用 MIT 许可证。
+**Dolingo UI 是面向 React 项目的开源 shadcn/ui 组件库。** 按需安装组件，源码可直接在项目中修改。共享设计 Token 让界面保持一致，中英双语文档提供可交互的示例和接入指南。
 
 ## [打开组件网站 ↗](https://lenuxo.github.io/dolingo-ui/)
 
@@ -43,7 +43,7 @@ pnpm dlx shadcn@latest add @dolingo/button @dolingo/card
 通过 registry 安装时使用 Dolingo 默认主题。其他预设可在网站上切换，查看组件在不同配色下的表现。
 
 <details>
-<summary>查看全部 57 个组件 ID</summary>
+<summary>查看组件 ID</summary>
 
 | 分类 | 组件 |
 | --- | --- |

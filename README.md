@@ -1,6 +1,6 @@
 # <img src="preview/public/brand/dolingo-tail.svg" width="40" height="40" align="absmiddle" alt=""> Dolingo UI
 
-**57 shadcn/ui components with Duolingo-inspired color, rounded shapes, and buttons that press down.** MIT licensed and built for React on Base UI.
+**Dolingo UI is an open-source shadcn/ui registry for building React interfaces with a consistent design system.** Install the components you need as source code you can edit, use shared design tokens across your app, and try the components in a bilingual interactive gallery.
 
 ## [Explore the live component site ↗](https://lenuxo.github.io/dolingo-ui/)
 
@@ -43,7 +43,7 @@ Browse interactive demos in English or Simplified Chinese and copy the install c
 The installed registry ships Dolingo's default theme. The gallery's presets are available on the website for previewing the components.
 
 <details>
-<summary>All 57 component IDs</summary>
+<summary>Component IDs</summary>
 
 | Category | Components |
 | --- | --- |
