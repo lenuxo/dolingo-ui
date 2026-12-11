@@ -99,12 +99,12 @@ function ComponentDirectory({ current, activeCategory, showTokens, visible, quer
         <LayoutGrid aria-hidden="true" />{t("目录导航", "Browse sections")}<ChevronDown aria-hidden="true" />
       </Button>
       <div id={id} className="directory-content" data-open={mobileOpen}>
+        <ComponentSearch query={query} onChange={setQuery} />
         <nav className="site-sidenav directory-overview" aria-label={t("总览入口", "Overview link")}>
           <ul>
             <li><a href={catalogHref} aria-current={!current && !showTokens ? "page" : undefined} onClick={closeMobile}><LayoutGrid aria-hidden="true" />{t("总览", "Overview")}</a></li>
           </ul>
         </nav>
-        <ComponentSearch query={query} onChange={setQuery} />
         <nav ref={list} aria-label={t(...catalogLabel)} className="site-sidenav component-sidenav">
           <a href={tokensHref} className="directory-group-title" aria-current={showTokens ? "page" : undefined} onClick={closeMobile}>
             {t("设计 Token", "Design tokens")}<ChevronRight aria-hidden="true" />
