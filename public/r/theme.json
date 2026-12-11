@@ -2,7 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
   "title": "Dolingo theme",
-  "description": "Dolingo color palette and semantic roles for light and dark modes, with contrast-adjusted text, inputs and focus.",
+  "description": "Dolingo colors and controls for both modes, with self-hosted Simplified Chinese display typography.",
+  "dependencies": [
+    "https://github.com/lenuxo/dolingo-ui/releases/download/v0.6.0/dolingo-typography-0.6.0.tgz"
+  ],
   "cssVars": {
     "light": {
       "background": "oklch(1 0 0)",
@@ -106,6 +109,9 @@
       "dolingo-code-keyword": "oklch(0.82 0.13 305)",
       "dolingo-code-number": "oklch(0.82 0.13 62)"
     }
+  },
+  "css": {
+    "@import \"@dolingo/typography\"": {}
   },
   "type": "registry:theme"
 }

@@ -1,0 +1,11 @@
+@layer base {
+  :root {
+    --dolingo-font-heavy: "Dolingo CJK", var(--dolingo-font-sans, var(--font-sans, ui-sans-serif)), system-ui, sans-serif;
+  }
+
+  :where(:lang(zh):not(:lang(zh-Hant, zh-TW, zh-HK, zh-MO))):where(
+    h1, h2, h3, h4, h5, h6, .font-extrabold, .font-black, .dolingo-display
+  ):not(:where(.font-mono, .font-normal, .font-medium, .font-semibold, .font-bold)) {
+    font-family: var(--dolingo-font-heavy);
+  }
+}

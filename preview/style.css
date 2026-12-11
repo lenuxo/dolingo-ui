@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../packages/typography/display.css";
 @source "../src/components/ui";
 @custom-variant dark (&:where(.dark,.dark *));
 @theme inline {
@@ -43,20 +44,16 @@
 }
 
 @layer base {
-  :root { --site-font-sans: ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+  :root { --dolingo-font-sans: ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif; }
   * { @apply border-border; }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: var(--site-font-sans);
+    font-family: var(--dolingo-font-sans);
   }
-  /* Site tools use a lighter weight than the shared button component. */
   :lang(zh-CN):is(
-    .font-extrabold:not(.site-tool), .font-black, .site-skip, .site-sidenav-heading,
-    .lesson-intro h1, .lesson-install h2, .lesson-progress-heading,
-    .lesson-prompt h2, .lesson-finish h2, .lesson-rail h2, .lesson-rail-entry strong,
-    .docs-intro h1, .catalog-group-title h2, .component-install h2, .guide-section h2
+    .site-skip, .site-sidenav-heading, .lesson-progress-heading, .lesson-rail-entry strong
   ) {
-    font-family: "Dolingo CJK", var(--site-font-sans);
+    font-family: var(--dolingo-font-heavy);
   }
   button, a { touch-action: manipulation; }
   a:focus-visible, summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
@@ -76,7 +73,7 @@
 .site-brand { display: inline-flex; width: fit-content; align-items: center; gap: .625rem; font-size: 1.125rem; letter-spacing: -.025em; font-weight: 850; white-space: nowrap; border-radius: .75rem; }
 .site-mark { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .76rem; background: var(--primary); color: var(--primary-foreground); box-shadow: 0 2px 0 var(--dolingo-button-edge); }
 .site-header-tools { justify-self: end; display: flex; align-items: center; gap: .35rem; }
-.site-tool { border-radius: .75rem; text-transform: none; letter-spacing: normal; font-weight: 700; }
+.site-tool { font-family: var(--dolingo-font-sans); border-radius: .75rem; text-transform: none; letter-spacing: normal; font-weight: 700; }
 .site-navigation { justify-self: center; flex: initial; padding: .2rem; background: var(--muted); border-radius: 999px; }
 .site-navigation .site-nav-link { min-height: 2.25rem; justify-content: center; padding: .45rem 1rem; border-radius: 999px; white-space: nowrap; }
 .site-navigation .site-nav-link[aria-current="page"] { background: var(--card); box-shadow: 0 1px 0 var(--border); color: var(--accent-foreground); }

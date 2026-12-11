@@ -11,7 +11,7 @@ An MIT-licensed React component registry built on shadcn/ui's Base UI Maia primi
 Use a React project initialized for shadcn/ui with Tailwind CSS v4. The components use Base UI and Lucide. To install the composite input and its dependencies from the tagged release:
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.5.0/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.6.0/public/r/input-group.json
 ```
 
 For short commands, merge this entry into the consuming project's `components.json`:
@@ -19,7 +19,7 @@ For short commands, merge this entry into the consuming project's `components.js
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.5.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.6.0/public/r/{name}.json"
   }
 }
 ```
@@ -29,6 +29,10 @@ pnpm dlx shadcn@latest add @dolingo/button
 ```
 
 Each UI item installs the shared theme, which sets global shadcn color variables and radius for light and dark modes. Existing components using these variables also change appearance. The CLI writes source into your configured UI and hooks directories; review its prompts for existing files. Use the standard shadcn base stylesheet and dark-mode class in the consuming app. Tooltip and toast consumers mount TooltipProvider and Toaster where needed.
+
+The theme installs Noto Sans SC Black via a self-hosted, Unicode-split font package. Set the document language to `zh-CN` for Chinese headings and `font-extrabold` or `font-black` text. For custom titles, use `dolingo-display`. Set `--dolingo-font-sans` to match a custom app font stack.
+
+To upgrade the typography in an existing project, point `@dolingo` at v0.6.0 and run `pnpm dlx shadcn@latest add @dolingo/theme`.
 
 ## Language
 
@@ -86,7 +90,7 @@ Progress uses a 16px rounded track and fill by default. Pair `ProgressLabel` wit
 
 ## Supported components
 
-The v0.5.0 release includes the following 57 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
+The v0.6.0 release includes the following 57 UI modules. Use each ID after `@dolingo/`, for example `pnpm dlx shadcn@latest add @dolingo/calendar`.
 
 | Category | Installable component IDs |
 | --- | --- |
@@ -200,3 +204,5 @@ Edit components in `src/components/ui` and theme tokens and item metadata in `re
 See [the registry catalog](registry.json), [license](LICENSE) and [upstream attribution](NOTICE.md).
 
 Build the registry with `npm run build` and the Pages site with `npm run build:preview`.
+
+If the typography package changes, install its pinned font dependency with `npm install --prefix packages/typography --no-package-lock`, generate the face declarations with `node packages/typography/font-faces.mjs`, and pack it with `npm pack ./packages/typography`. Upload the archive to the tagged GitHub release and set the theme item’s dependency URL to that asset before building the registry.

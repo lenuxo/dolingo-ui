@@ -104,6 +104,7 @@ export default function Guide({ section }: { section?: string }) {
             <p>{t("主题 token 写入 components.json 的 tailwind.css 所指向的全局样式文件。根元素添加 dark 类即可切换深色。已有组件如果使用相同的语义变量，也会一起应用配色。", "The theme tokens go into the global stylesheet configured at tailwind.css in components.json. Add the dark class to the root element to switch themes. Existing components using the same semantic tokens pick up the palette too.")}</p>
             <p>{t("只安装主题时使用下面的命令。要修改颜色，请在应用自己的 CSS 变量中调整。", "To add only the theme, run the command below. Customize colors through your app’s CSS variables.")}</p>
             <CommandSnippet command={installCommand("theme")} label={t("主题安装命令", "theme install command")} />
+            <p>{t("主题会在项目内托管 Noto Sans SC Black。将 HTML 的 lang 设为 zh-CN，中文标题、特粗文字及使用 dolingo-display 的元素会用上这套字。", "The theme self-hosts Noto Sans SC Black. Set the HTML lang to zh-CN for Chinese headings, extra-bold text, and elements with the dolingo-display class.")}</p>
             <p>{t("通过 DolingoLocaleProvider 选择 en 或 zh-CN，设置组件内置文案语言。业务文字仍由应用传入。", "Use DolingoLocaleProvider with en or zh-CN to set built-in component labels. Your app supplies its own text.")}</p>
             <CommandSnippet command={installCommand("use-dolingo-locale")} label={t("语言工具安装命令", "locale install command")} />
             <CodeBlock title="app.tsx" code={localeExample} language="tsx" copy wrap />
