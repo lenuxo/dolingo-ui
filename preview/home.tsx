@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, Check, CircleAlert, RotateCcw, Trophy } from "lucide-react";
+import { ArrowRight, Check, CircleAlert, RotateCcw, Trophy } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { useText } from "@/hooks/use-dolingo-locale";
 import { CommandSnippet } from "./command-snippet";
 import { components } from "./catalog-data";
 import { LinkButton } from "./link-button";
-import { catalogHref, componentHref, guideHref } from "./routes";
+import { catalogHref, guideHref } from "./routes";
 import { installCommand } from "./site-data";
 
 type Copy = readonly [string, string];
@@ -21,8 +21,6 @@ type Sample = { type: "button"; variant: "default" | "secondary" | "outline" }
   | { type: "progress"; value: number };
 type Choice = { value: string; label: Copy; sample: Sample };
 type Question = {
-  component: string;
-  topic: Copy;
   prompt: Copy;
   context: Copy;
   correct: string;
@@ -33,10 +31,8 @@ type Question = {
 
 const questions = [
   {
-    component: "button",
-    topic: ["选择主要操作", "Choose a primary action"],
     prompt: ["哪个按钮适合做主要操作？", "Which button should be the primary action?"],
-    context: ["想象这是一个设置页面。你希望用户完成设置后进入下一步。", "Imagine a settings screen. You want the user to move to the next step when they are ready."],
+    context: ["用户已完成设置，准备进入下一步。", "The user has finished setup and is ready to move on."],
     correct: "continue",
     explanation: ["默认绿色按钮用于当前页面最重要的操作。", "The default green button highlights the most important action on the screen."],
     hint: ["找一找表示进入下一步的操作。保存草稿和取消都不会继续流程。", "Look for the action that moves the user forward. Saving a draft and canceling both leave the flow unfinished."],
@@ -47,8 +43,6 @@ const questions = [
     ],
   },
   {
-    component: "spinner",
-    topic: ["反馈保存状态", "Show a saving state"],
     prompt: ["正在保存时应该显示什么？", "What should you show while saving?"],
     context: ["用户刚点击保存，服务器还没有返回结果。", "The user just clicked Save. The server hasn’t responded yet."],
     correct: "saving",
@@ -61,8 +55,6 @@ const questions = [
     ],
   },
   {
-    component: "progress",
-    topic: ["展示任务进度", "Show task progress"],
     prompt: ["哪一条进度代表完成了三分之二？", "Which bar shows two of three tasks complete?"],
     context: ["三个任务里已经完成两个，还有最后一个待办。", "Two tasks are done. One is still to do."],
     correct: "two",
@@ -111,6 +103,7 @@ function Lesson({ state, setState }: { state: LessonState; setState: (state: Les
 
   function restart() {
     if (step !== 0 || feedback) focusTarget.current = "question";
+    else heading.current?.focus();
     setState(initialLesson);
   }
 
@@ -175,7 +168,7 @@ function Lesson({ state, setState }: { state: LessonState; setState: (state: Les
                   <AlertTitle>{feedback === "correct" ? t("答对了！", "That’s right!") : t("再想一想", "Not quite")}</AlertTitle>
                   <AlertDescription>{t(...(feedback === "correct" ? current.explanation : current.hint))}</AlertDescription>
                 </Alert>
-              ) : <p className="lesson-dock-note">{t("选择一个选项，然后检查答案。", "Choose an option, then check your answer.")}</p>}
+              ) : null}
               <Button type="submit" disabled={!answer} variant={feedback === "incorrect" ? "outline" : "default"} className="lesson-action">
                 {feedback === "correct" ? count === questions.length ? t("完成练习", "Finish lesson") : t("下一题", "Next question") : feedback === "incorrect" ? t("再试一次", "Try again") : t("检查答案", "Check answer")}
                 {feedback === "correct" && <ArrowRight data-icon="inline-end" aria-hidden="true" />}
@@ -198,40 +191,28 @@ function Lesson({ state, setState }: { state: LessonState; setState: (state: Les
 export default function Home() {
   const t = useText();
   const [lesson, setLesson] = useState(initialLesson);
-  const done = lesson.step + Number(lesson.feedback === "correct");
 
   return (
     <div className="site-bound lesson-home">
       <header className="lesson-intro">
-        <Badge variant="secondary" className="lesson-intro-tag"><BookOpen aria-hidden="true" />{t("组件入门课", "Component starter lesson")}</Badge>
-        <h1>{t("动手练习，认识", "Learn by doing with")} <span>Dolingo UI</span></h1>
-        <p>{t(`通过三个小练习体验真实组件，然后按需安装 ${components.length} 个 shadcn 组件。`, `Try real components in three quick exercises, then add what you need from ${components.length} shadcn components.`)}</p>
-      </header>
-      <Card className="lesson-install" size="sm">
-        <CardHeader><h2>{t("快速接入", "Quick install")}</h2></CardHeader>
-        <CardContent className="grid gap-2.5">
+        <h1>Dolingo UI</h1>
+        <p>{t(
+          `${components.length} 个基于 shadcn 的 React 组件，可在线体验、按需安装。`,
+          `${components.length} shadcn components for React, ready to try and install.`,
+        )}</p>
+        <div className="lesson-install">
           <CommandSnippet command={installCommand("button")} label={t(" Button 安装命令", "Button install command")} />
-          <a href={guideHref("registry")} className="site-text-link lesson-registry-link">{t("第一次使用？配置 @dolingo", "First time? Configure @dolingo")} <ArrowUpRight aria-hidden="true" /></a>
-        </CardContent>
-      </Card>
+          <a href={guideHref("registry")} className="lesson-registry-link">
+            {t("首次接入？先配置 @dolingo", "First install? Set up @dolingo")}<ArrowRight aria-hidden="true" />
+          </a>
+        </div>
+      </header>
       <Lesson state={lesson} setState={setLesson} />
-      <aside className="lesson-rail" aria-label={t("练习路线", "Lesson plan")}>
-        <h2>{t("本课内容", "In this lesson")}</h2>
-        <ol>
-          {questions.map((question, index) => (
-            <li key={question.component}>
-              <a href={componentHref(question.component)} aria-current={index === lesson.step ? "step" : undefined} className="lesson-rail-entry" data-done={index < done || undefined}>
-                <span className="lesson-step-marker" aria-hidden="true">{index < done ? <Check /> : index + 1}</span>
-                <span><strong>{t(...question.topic)}</strong><small>{question.component[0].toUpperCase() + question.component.slice(1)}</small></span>
-                <ArrowUpRight className="lesson-step-link" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ol>
-        <LinkButton variant="ghost" size="sm" href={catalogHref} className="lesson-catalog-link normal-case tracking-normal">
+      {lesson.step < questions.length && (
+        <LinkButton variant="ghost" href={catalogHref} className="lesson-catalog-link">
           {t(`浏览全部 ${components.length} 个组件`, `Browse all ${components.length} components`)}<ArrowRight data-icon="inline-end" aria-hidden="true" />
         </LinkButton>
-      </aside>
+      )}
     </div>
   );
 }
