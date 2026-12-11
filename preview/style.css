@@ -33,11 +33,30 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
 }
+@font-face {
+  font-family: "Dolingo CJK";
+  src: url("./assets/fonts/dolingo-cjk-heavy.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 800 900;
+  font-display: swap;
+  unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF;
+}
+
 @layer base {
+  :root { --site-font-sans: ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif; }
   * { @apply border-border; }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: ui-rounded, "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    font-family: var(--site-font-sans);
+  }
+  /* Site tools use a lighter weight than the shared button component. */
+  :lang(zh-CN):is(
+    .font-extrabold:not(.site-tool), .font-black, .site-skip, .site-sidenav-heading,
+    .lesson-intro h1, .lesson-install h2, .lesson-progress-heading,
+    .lesson-prompt h2, .lesson-finish h2, .lesson-rail h2, .lesson-rail-entry strong,
+    .docs-intro h1, .catalog-group-title h2, .component-install h2, .guide-section h2
+  ) {
+    font-family: "Dolingo CJK", var(--site-font-sans);
   }
   button, a { touch-action: manipulation; }
   a:focus-visible, summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
