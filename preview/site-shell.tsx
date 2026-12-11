@@ -18,7 +18,7 @@ function GitHubMark() {
 export function BrandWordmark() {
   return (
     <>
-      <img src="./brand/dolingo-mark.svg" className="site-mark" alt="" width={96} height={96} />
+      <img src="./brand/dolingo-tail.svg" className="site-mark" alt="" width={96} height={96} />
       <span>Dolingo UI</span>
     </>
   );
