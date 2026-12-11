@@ -1,4 +1,4 @@
-# Dolingo UI
+# <img src="preview/public/brand/dolingo-mark.svg" width="40" height="40" align="absmiddle" alt=""> Dolingo UI
 
 [English](README.md) · 简体中文
 

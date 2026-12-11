@@ -2,7 +2,7 @@ import { LinkButton } from "./link-button";
 import { Button } from "@/components/ui/button";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { useDolingoLocale, useText } from "@/hooks/use-dolingo-locale";
-import { Blocks, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { author, repository, version } from "./site-data";
 import { catalogHref, guideHref, homeHref } from "./routes";
 
@@ -15,11 +15,19 @@ function GitHubMark() {
   );
 }
 
+export function BrandWordmark() {
+  return (
+    <>
+      <img src="./brand/dolingo-mark.svg" className="site-mark" alt="" width={96} height={96} />
+      <span>Dolingo UI</span>
+    </>
+  );
+}
+
 export function BrandLink() {
   return (
     <a href={homeHref} className="site-brand">
-      <span className="site-mark"><Blocks className="size-5" aria-hidden="true" /></span>
-      <span>Dolingo UI</span>
+      <BrandWordmark />
     </a>
   );
 }

@@ -14,6 +14,7 @@ import { components } from "./catalog-data";
 import { LinkButton } from "./link-button";
 import { catalogHref, guideHref } from "./routes";
 import { installCommand } from "./site-data";
+import { BrandWordmark } from "./site-shell";
 
 type Copy = readonly [string, string];
 type Sample = { type: "button"; variant: "default" | "secondary" | "outline" }
@@ -195,7 +196,7 @@ export default function Home() {
   return (
     <div className="site-bound lesson-home">
       <header className="lesson-intro">
-        <h1>Dolingo UI</h1>
+        <h1><BrandWordmark /></h1>
         <p>{t(
           `${components.length} 个基于 shadcn 的 React 组件，可在线体验、按需安装。`,
           `${components.length} shadcn components for React, ready to try and install.`,
