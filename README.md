@@ -13,7 +13,7 @@
 Run this in a React project configured for shadcn/ui with Tailwind CSS v4.
 
 ```bash
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.0/public/r/button.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.1/public/r/button.json
 ```
 
 The CLI copies the component source into your project and adds the shared theme. The theme sets global color and radius tokens, so existing components that use those tokens will pick up the new styles.
@@ -23,7 +23,7 @@ To enable the `@dolingo/` shorthand, add the registry entry to your project's `c
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.1/public/r/{name}.json"
   }
 }
 ```

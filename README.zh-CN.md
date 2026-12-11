@@ -13,7 +13,7 @@
 这条命令适用于已配置 shadcn/ui 和 Tailwind CSS v4 的 React 项目。
 
 ```bash
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.0/public/r/button.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.1/public/r/button.json
 ```
 
 CLI 会把组件源码和共享主题写入项目。主题提供全局颜色和圆角变量，使用这些变量的现有组件也会应用新样式。
@@ -23,7 +23,7 @@ CLI 会把组件源码和共享主题写入项目。主题提供全局颜色和�
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.1/public/r/{name}.json"
   }
 }
 ```
