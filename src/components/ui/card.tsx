@@ -4,14 +4,20 @@ import { cn } from "cn"
 function Card({
   className,
   size = "default",
+  variant = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+}: React.ComponentProps<"div"> & {
+  size?: "default" | "sm"
+  variant?: "default" | "raised"
+}) {
   return (
     <div
       data-slot="card"
       data-size={size}
+      data-variant={variant}
       className={cn(
-        "group/card flex min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-[18px] border-2 border-border bg-card py-(--card-spacing) text-sm text-card-foreground shadow-[0_6px_0_var(--border)] [--card-default-spacing:--spacing(6)] [--card-spacing:var(--card-default-spacing)] data-[size=sm]:[--card-default-spacing:--spacing(4)] has-[>:is(img,[data-slot=card-media]):first-child]:pt-0 has-[>:is(img,[data-slot=card-media]):last-child]:pb-0",
+        "group/card flex min-w-0 flex-col gap-(--card-spacing) overflow-hidden rounded-[18px] border-2 border-border bg-card py-(--card-spacing) text-sm text-card-foreground [--card-default-spacing:--spacing(6)] [--card-spacing:var(--card-default-spacing)] data-[size=sm]:[--card-default-spacing:--spacing(4)] has-[>:is(img,[data-slot=card-media]):first-child]:pt-0 has-[>:is(img,[data-slot=card-media]):last-child]:pb-0",
+        variant === "raised" && "shadow-[0_6px_0_var(--border)]",
         className
       )}
       {...props}
@@ -46,7 +52,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-title"
-      className={cn("wrap-break-word text-2xl font-extrabold tracking-tight text-secondary-foreground", className)}
+      className={cn("wrap-break-word text-2xl font-extrabold tracking-tight text-card-foreground", className)}
       {...props}
     />
   )

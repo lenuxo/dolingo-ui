@@ -126,7 +126,8 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex min-h-9 w-full cursor-default items-center gap-2.5 rounded-[10px] py-2 ps-3 pe-8 text-sm font-bold outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:not-data-highlighted:bg-accent/60 data-selected:text-accent-foreground",
+        "relative flex min-h-9 w-full cursor-default items-center gap-2.5 rounded-[10px] py-2 ps-3 pe-8 text-sm font-bold outline-hidden select-none",
+        "aria-selected:bg-secondary aria-selected:text-[color:var(--dolingo-link-blue,var(--secondary-foreground))] data-highlighted:not-aria-selected:bg-muted data-highlighted:inset-shadow-[0_0_0_2px_var(--ring)]",
         "data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className
       )}
@@ -137,7 +138,7 @@ function SelectItem({
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         render={
-          <span aria-hidden="true" className="pointer-events-none absolute end-2 top-1/2 flex size-4 -translate-y-1/2 items-center justify-center text-primary" />
+          <span aria-hidden="true" className="pointer-events-none absolute end-2 top-1/2 flex size-4 -translate-y-1/2 items-center justify-center" />
         }
       >
         <CheckIcon className="pointer-events-none" />

@@ -62,7 +62,7 @@ function ButtonGroupText({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--dolingo-button-radius,1rem)] border-2 border-input shadow-[0_4px_0_var(--input)] bg-muted px-2.5 text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+          "flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--dolingo-button-radius,1rem)] border-2 border-border shadow-[0_4px_0_var(--border)] bg-muted px-2.5 text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
           className
         ),
       },
@@ -85,7 +85,7 @@ function ButtonGroupSeparator({
       data-slot="button-group-separator"
       orientation={orientation}
       className={cn(
-        "relative self-stretch bg-input data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto",
+        "relative self-stretch bg-border data-horizontal:mx-px data-horizontal:w-auto data-vertical:my-px data-vertical:h-auto",
         className
       )}
       {...props}

@@ -31,7 +31,7 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
     <ProgressPrimitive.Track
       className={(state) =>
         cn(
-          "relative flex h-4 w-full min-w-0 items-center overflow-hidden rounded-full bg-muted",
+          "relative flex h-4 w-full min-w-0 items-center overflow-hidden rounded-full bg-[color:var(--dolingo-progress-track,var(--muted))]",
           typeof className === "function" ? className(state) : className
         )
       }

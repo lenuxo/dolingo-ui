@@ -24,7 +24,7 @@ export function CommandSnippet({ command, label }: { command: string; label: str
   return (
     <div className="min-w-0">
       <div className="command-snippet">
-        <Terminal className="size-[17px] shrink-0 text-muted-foreground" aria-hidden="true" />
+        <Terminal className="size-[17px] shrink-0" aria-hidden="true" />
         <code tabIndex={0} aria-label={label}>{command}</code>
         <Button type="button" size="icon-xs" variant="ghost" className="size-9 shrink-0 rounded-lg" onClick={copy} aria-label={copyLabel} title={status === "copied" ? t("已复制", "Copied") : copyLabel}>
           {status === "copied" ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}

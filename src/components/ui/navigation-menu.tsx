@@ -132,7 +132,8 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex min-h-9 min-w-0 items-center gap-1.5 rounded-[var(--dolingo-button-radius,1rem)] p-3 text-sm leading-tight font-bold outline-none transition-colors hover:bg-muted focus-visible:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-active:bg-muted data-[active=true]:bg-muted motion-reduce:transition-none",
+        "flex min-h-9 min-w-0 items-center gap-1.5 rounded-[var(--dolingo-button-radius,1rem)] p-3 text-sm leading-tight font-bold outline-none transition-colors hover:not-data-active:bg-muted focus-visible:not-data-active:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
+        "data-active:bg-secondary data-active:text-[color:var(--dolingo-link-blue,var(--secondary-foreground))] data-active:inset-shadow-[0_0_0_2px_var(--dolingo-selection-border,var(--ring))]",
         "in-data-[slot=navigation-menu-content]:rounded-md [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0",
         className
       )}

@@ -27,13 +27,15 @@ type CardSize = "default" | "sm";
 function SizeCard({
   size,
   divider,
+  variant,
 }: {
   size: CardSize;
   divider?: "header" | "footer";
+  variant?: "raised";
 }) {
   const t = useText();
   return (
-    <Card size={size}>
+    <Card size={size} variant={variant}>
       <CardHeader className={divider === "header" ? "border-b" : undefined}>
         <CardTitle>{t("周末计划", "Weekend plans")}</CardTitle>
         <CardDescription>
@@ -306,6 +308,11 @@ export function DemoCard() {
       id: "small",
       label: t("小尺寸", "Small Size"),
       card: <SizeCard size="sm" />,
+    },
+    {
+      id: "raised",
+      label: t("立体样式", "Raised"),
+      card: <SizeCard size="default" variant="raised" />,
     },
     {
       id: "edge",

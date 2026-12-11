@@ -4,7 +4,7 @@ import { useText } from "@/hooks/use-dolingo-locale";
 import { ControlExample } from "./control-example";
 
 const colors = [
-  { names: ["蓝色", "Blue"], classes: "bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200" },
+  { names: ["蓝色", "Blue"], classes: "border-[color:var(--dolingo-selection-border)] bg-muted text-[color:var(--dolingo-link-blue)]" },
   { names: ["绿色", "Green"], classes: "bg-accent text-accent-foreground" },
   { names: ["天蓝", "Sky"], classes: "bg-secondary text-secondary-foreground" },
   { names: ["紫色", "Purple"], classes: "bg-purple-50 text-purple-800 dark:bg-purple-950 dark:text-purple-200" },

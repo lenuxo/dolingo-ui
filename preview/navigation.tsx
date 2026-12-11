@@ -17,8 +17,17 @@ import {
 } from "@/components/ui/context-menu";
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
@@ -79,17 +88,44 @@ function DemoContextMenu() {
 
 function DemoDropdownMenu() {
   const t = useText();
+  const [showDetails, setShowDetails] = useState(true);
+  const [layout, setLayout] = useState("list");
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="outline" />}>
-        {t("文件操作", "File actions")} <ChevronDown />
+        {t("文件操作", "File actions")} <ChevronDown data-icon="inline-end" aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        {[t("重命名", "Rename"), t("创建副本", "Make a copy")].map((v) => (
-          <DropdownMenuItem key={v} onClick={() => toast(v)}>
-            {v}
-          </DropdownMenuItem>
-        ))}
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>{t("文件", "File")}</DropdownMenuLabel>
+          {[t("重命名", "Rename"), t("创建副本", "Make a copy")].map((label) => (
+            <DropdownMenuItem key={label} onClick={() => toast(label)}>
+              {label}
+            </DropdownMenuItem>
+          ))}
+          <DropdownMenuItem disabled>{t("下载原文件", "Download original")}</DropdownMenuItem>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>{t("视图", "View")}</DropdownMenuLabel>
+          <DropdownMenuCheckboxItem checked={showDetails} onCheckedChange={setShowDetails}>
+            {t("显示文件详情", "Show file details")}
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>{t("布局", "Layout")}</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuRadioGroup value={layout} onValueChange={setLayout}>
+                <DropdownMenuRadioItem value="list">{t("列表", "List")}</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="grid">{t("网格", "Grid")}</DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" onClick={() => toast(t("已移至回收站", "Moved to trash"))}>
+          {t("移至回收站", "Move to trash")}
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

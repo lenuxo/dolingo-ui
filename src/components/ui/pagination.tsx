@@ -61,6 +61,7 @@ function PaginationLink({
       className={cn(
         "cursor-pointer tabular-nums aria-disabled:cursor-not-allowed",
         size === "icon" && "size-9 sm:size-12",
+        isActive && "border-[color:var(--dolingo-selection-border,var(--ring))] bg-secondary hover:not-aria-pressed:bg-secondary",
         className
       )}
       disabled={unavailable}

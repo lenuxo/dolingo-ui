@@ -7,8 +7,8 @@
     "cn@^0.5.2"
   ],
   "registryDependencies": [
-    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.6.1/public/r/theme.json",
-    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.6.1/public/r/toggle.json"
+    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.0/public/r/theme.json",
+    "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.0/public/r/toggle.json"
   ],
   "files": [
     {

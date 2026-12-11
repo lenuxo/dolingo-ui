@@ -228,7 +228,6 @@ function AlignmentGroup() {
             variant="outline"
             aria-label={label}
             aria-pressed={alignment === value}
-            className="aria-pressed:bg-accent aria-pressed:text-accent-foreground"
             onClick={() => setAlignment(value)}
           >
             <Icon aria-hidden="true" />
@@ -261,7 +260,6 @@ function VerticalGroup() {
         variant="outline"
         aria-label={t("取消静音", "Unmute")}
         aria-pressed={!muted}
-        className="aria-pressed:bg-accent aria-pressed:text-accent-foreground"
         onClick={() => setMuted(false)}
       >
         <Volume2 aria-hidden="true" />
@@ -271,7 +269,6 @@ function VerticalGroup() {
         variant="outline"
         aria-label={t("静音", "Mute")}
         aria-pressed={muted}
-        className="aria-pressed:bg-accent aria-pressed:text-accent-foreground"
         onClick={() => setMuted(true)}
       >
         <VolumeX aria-hidden="true" />

@@ -136,7 +136,7 @@ function QuestionnaireChoices({
             className={cn(
               "relative flex min-h-12 min-w-0 cursor-pointer items-center gap-3 rounded-[26px] border border-border px-4 py-3.5",
               "transition-colors hover:not-data-disabled:not-data-selected:bg-muted/70 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-              "data-selected:border-primary data-selected:bg-accent/70 data-selected:hover:bg-accent",
+              "data-selected:border-[color:var(--dolingo-selection-border,var(--ring))] data-selected:bg-secondary",
               "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-solid has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring motion-reduce:transition-none"
             )}
           >

@@ -1,10 +1,15 @@
+/// <reference types="vite/client" />
+
+import { useContext } from "react";
 import { LinkButton } from "./link-button";
 import { Button } from "@/components/ui/button";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { useDolingoLocale, useText } from "@/hooks/use-dolingo-locale";
-import { Moon, Sun } from "lucide-react";
-import { author, repository, version } from "./site-data";
+import { author, catalogLabel, repository, version } from "./site-data";
 import { catalogHref, guideHref, homeHref } from "./routes";
+import { ThemeOverridesContext } from "./site-theme";
+import { ThemePicker, type ThemePickerProps } from "./theme-picker";
+import markTemplate from "./assets/dolingo-tail.template.svg?raw";
 
 function GitHubMark() {
   // GitHub mark from github.com/primer/octicons (MIT).
@@ -15,42 +20,48 @@ function GitHubMark() {
   );
 }
 
-export function BrandWordmark() {
+function BrandWordmark({ dark }: { dark: boolean }) {
+  const colors = useContext(ThemeOverridesContext)[dark ? "dark" : "light"];
+  const themedMark = colors["eager-green"] && markTemplate
+    .replace("{{tile}}", colors["eager-green"])
+    .replace("{{tail}}", colors["dolingo-action-green-foreground"]);
+  const src = themedMark ? `data:image/svg+xml,${encodeURIComponent(themedMark)}` : "./brand/dolingo-tail.svg";
   return (
     <>
-      <img src="./brand/dolingo-tail.svg" className="site-mark" alt="" width={96} height={96} />
+      <img src={src} className="site-mark" alt="" width={96} height={96} />
       <span>Dolingo UI</span>
     </>
   );
 }
 
-export function BrandLink() {
+function BrandLink({ dark }: { dark: boolean }) {
   return (
     <a href={homeHref} className="site-brand">
-      <BrandWordmark />
+      <BrandWordmark dark={dark} />
     </a>
   );
 }
 
-type HeaderProps = { page: string; dark: boolean; changeTheme: () => void; changeLanguage: () => void };
+type HeaderProps = { page: string; themePicker: ThemePickerProps; changeLanguage: () => void };
 
-export function SiteHeader({ page, dark, changeTheme, changeLanguage }: HeaderProps) {
+export function SiteHeader({ page, themePicker, changeLanguage }: HeaderProps) {
   const t = useText();
   const locale = useDolingoLocale();
+  const { dark } = themePicker;
   const links = [
     ["home", homeHref, t("首页", "Home")],
-    ["catalog", catalogHref, t("组件", "Components")],
+    ["catalog", catalogHref, t(...catalogLabel)],
     ["guide", guideHref(), t("接入指南", "Guide")],
   ];
 
   return (
     <header className="site-header">
       <div className="site-bound site-header-inner">
-        <BrandLink />
+        <BrandLink dark={dark} />
         <NavigationMenu className="site-navigation" aria-label={t("网站导航", "Main navigation")}>
           <NavigationMenuList>
             {links.map(([key, href, label]) => {
-              const active = page === key || (page === "component" && key === "catalog");
+              const active = page === key || (key === "catalog" && (page === "component" || page === "tokens"));
               return (
                 <NavigationMenuItem key={key}>
                   <NavigationMenuLink active={active} aria-current={active ? "page" : undefined} href={href} className="site-nav-link">
@@ -65,9 +76,7 @@ export function SiteHeader({ page, dark, changeTheme, changeLanguage }: HeaderPr
           <Button variant="ghost" size="xs" className="site-tool px-2.5" onClick={changeLanguage} lang={locale === "en" ? "zh-CN" : "en"} aria-label={t("Switch to English", "切换到简体中文")}>
             {locale === "en" ? "中文" : "EN"}
           </Button>
-          <Button variant="ghost" size="icon-xs" className="site-tool" onClick={changeTheme} aria-label={dark ? t("切换到浅色", "Switch to light mode") : t("切换到深色", "Switch to dark mode")}>
-            {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-          </Button>
+          <ThemePicker {...themePicker} />
           <LinkButton variant="ghost" size="xs" className="site-tool site-github gap-2 px-2.5" href={repository} aria-label={t("GitHub 仓库", "GitHub repository")}>
             <GitHubMark /> <span>GitHub</span>
           </LinkButton>
@@ -77,13 +86,13 @@ export function SiteHeader({ page, dark, changeTheme, changeLanguage }: HeaderPr
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ dark }: { dark: boolean }) {
   const t = useText();
   return (
     <footer className="site-footer">
       <div className="site-bound flex flex-wrap items-center justify-between gap-x-8 gap-y-5 py-7">
         <div className="flex flex-wrap items-center gap-3.5">
-          <BrandLink />
+          <BrandLink dark={dark} />
           <span className="text-sm text-muted-foreground">{t("作者", "By")} <a className="site-text-link" href={author}>Duan</a></span>
         </div>
         <nav aria-label={t("仓库信息", "Repository links")} className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold">

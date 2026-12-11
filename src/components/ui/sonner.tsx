@@ -32,7 +32,7 @@ function Toaster({
       icons={{
         success: <CircleCheckIcon className="size-4 text-primary" />,
         info: <InfoIcon className="size-4 text-[var(--dolingo-link-blue,var(--primary))]" />,
-        warning: <TriangleAlertIcon className="size-4 text-amber-700 dark:text-amber-300" />,
+        warning: <TriangleAlertIcon className="size-4 text-[color:var(--dolingo-warning-foreground,currentColor)]" />,
         error: <OctagonXIcon className="size-4 text-destructive" />,
         loading: <Loader2Icon className="size-4 animate-spin motion-reduce:animate-none" />,
         ...icons,

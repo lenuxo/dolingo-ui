@@ -35,7 +35,7 @@ function Slider<Value extends number | readonly number[]>({
       >
         <SliderPrimitive.Track
           data-slot="slider-track"
-          className="relative grow overflow-hidden rounded-full bg-muted inset-shadow-[0_1px_0_var(--border)] data-horizontal:h-3 data-horizontal:w-full data-vertical:h-full data-vertical:w-3"
+          className="relative grow overflow-hidden rounded-full bg-muted inset-shadow-[0_1px_0_var(--border)] dark:bg-border data-horizontal:h-3 data-horizontal:w-full data-vertical:h-full data-vertical:w-3"
         >
           <SliderPrimitive.Indicator
             data-slot="slider-range"

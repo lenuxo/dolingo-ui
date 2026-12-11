@@ -206,7 +206,7 @@ function CodeBlock({
   const copyLabel = copyResult === "copied" ? t("已复制", "Copied") : t("复制代码", "Copy code")
   const wrapLabel = t("自动换行", "Wrap lines")
   const downloadLabel = t("下载代码", "Download code")
-  const actionClass = "size-7 rounded-lg p-0 aria-pressed:bg-muted [&_svg]:size-3.5"
+  const actionClass = "size-7 rounded-lg p-0 [&_svg]:size-3.5"
 
   return (
     <figure
