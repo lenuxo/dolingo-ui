@@ -13,7 +13,7 @@ Dolingo UI 是采用 MIT 许可证的 React 组件库，基于 shadcn/ui 的 Bas
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.6.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.6.1/public/r/{name}.json"
   }
 }
 ```
@@ -27,14 +27,14 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 也可以直接使用固定版本的 URL。
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.6.0/public/r/input-group.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.6.1/public/r/input-group.json
 ```
 
 CLI 会把源码写入项目配置的组件和 hooks 目录。安装共享主题会更新全局 shadcn 颜色和圆角变量，项目中引用这些变量的已有界面也会随之变化。使用 Tooltip 时，在相应组件树外层挂载 `TooltipProvider`；使用通知时，安装 `@dolingo/sonner` 并在应用中挂载一次 `Toaster`。
 
-主题会安装由项目自行托管的 Noto Sans SC Black 字体分片。将页面语言设为 `zh-CN`，中文标题和使用 `font-extrabold`、`font-black` 的中文文字会用上粗体。自定义标题可用 `dolingo-display` 类。应用已有自己的字体栈时，可设置 `--dolingo-font-sans`。
+主题会安装由项目自行托管的 Noto Sans SC Black 字体分片。将页面语言设为 `zh-CN`，中文标题和使用 `font-extrabold`、`font-black` 的中文文字会用上粗体。自定义标题可用 `dolingo-display` 类。应用已有自己的字体栈时，可设置 `--dolingo-font-sans`。样式文件安装到项目配置的 `lib` 目录。使用自定义路径别名时，将生成的 `@import` 指向该文件。
 
-已有项目可将 `@dolingo` 指向 v0.6.0，再运行 `pnpm dlx shadcn@latest add @dolingo/theme` 更新主题。
+已有项目可将 `@dolingo` 指向 v0.6.1，再运行 `pnpm dlx shadcn@latest add @dolingo/theme` 更新主题。
 
 ## 语言
 
@@ -92,7 +92,7 @@ Progress 默认采用 16 像素的圆角轨道和填充。使用 `ProgressLabel`
 
 ## 支持的组件
 
-v0.6.0 共提供 57 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
+v0.6.1 共提供 57 个 UI 模块。将表中的 ID 接在 `@dolingo/` 后即可安装，例如 `pnpm dlx shadcn@latest add @dolingo/calendar`。
 
 | 类别 | 可安装的组件 ID |
 | --- | --- |
@@ -206,5 +206,3 @@ npm run dev:preview
 [Registry 清单](registry.json) · [MIT 许可证](LICENSE) · [上游来源与署名](NOTICE.md)
 
 运行 `npm run build` 构建 registry，运行 `npm run build:preview` 构建 GitHub Pages 站点。
-
-字体包有改动时，运行 `npm install --prefix packages/typography --no-package-lock` 安装固定版本的字库，再执行 `node packages/typography/font-faces.mjs` 和 `npm pack ./packages/typography`。将打出的包上传到对应 GitHub Release，并在构建 registry 前更新主题项里的依赖 URL。

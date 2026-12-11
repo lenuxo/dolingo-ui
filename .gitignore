@@ -1,4 +1,4 @@
 node_modules/
 .DS_Store
 dist-preview/
-/packages/typography/font-faces.css
+/src/theme/dolingo-typography.css

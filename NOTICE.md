@@ -10,4 +10,4 @@ The repository link uses the GitHub mark from [GitHub Octicons](https://github.c
 
 The website's Chinese display font, Dolingo CJK Black, is a renamed WOFF2 subset of [Noto Sans SC](https://github.com/google/fonts/tree/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc) at weight 900, distributed under the [SIL Open Font License 1.1](preview/public/fonts/OFL.txt). The subset includes the CJK characters in the website and component source. To refresh it after copy changes, install `fonttools[woff]` and run `python3 preview/assets/fonts/subset.py '/path/to/NotoSansSC[wght].ttf'` from the repository root.
 
-The registry theme uses [Fontsource’s Noto Sans SC Variable](https://fontsource.org/fonts/noto-sans-sc) webfont files at weight 900. The companion typography package preserves the [SIL Open Font License](packages/typography/OFL.txt) and restricts its face declarations to CJK glyphs.
+The registry theme uses [Fontsource’s Noto Sans SC Variable](https://fontsource.org/fonts/noto-sans-sc) webfont files at weight 900. The theme includes the [SIL Open Font License](preview/public/fonts/OFL.txt) and restricts its face declarations to CJK glyphs.
