@@ -1,4 +1,4 @@
-"""Build the Chinese display font from the upstream Simplified Chinese Heavy TTF."""
+"""Build the Chinese display font from the upstream Noto Sans SC variable TTF."""
 
 import argparse
 import re
@@ -6,9 +6,10 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("source", type=Path, help="ResourceHanRoundedCN-Heavy.ttf from v0.990")
+parser.add_argument("source", type=Path, help="NotoSansSC[wght].ttf from Google Fonts")
 args = parser.parse_args()
 
 preview = Path(__file__).resolve().parents[2]
@@ -21,12 +22,14 @@ for directory in (preview, preview.parent / "src"):
             characters.update(cjk.findall(path.read_text(encoding="utf-8")))
 
 with TTFont(args.source, recalcTimestamp=False) as font:
+    instantiateVariableFont(font, {"wght": 900}, inplace=True, updateFontNames=True)
     names = {
-        1: "Dolingo CJK Heavy",
-        3: "Dolingo CJK Heavy 0.990",
-        4: "Dolingo CJK Heavy",
-        6: "DolingoCJK-Heavy",
+        1: "Dolingo CJK Black",
+        3: f"{font['head'].fontRevision:.3f};DolingoCJK-Black",
+        4: "Dolingo CJK Black",
+        6: "DolingoCJK-Black",
         16: "Dolingo CJK",
+        25: "DolingoCJK",
     }
     for record in font["name"].names:
         if record.nameID in names:
@@ -40,4 +43,4 @@ with TTFont(args.source, recalcTimestamp=False) as font:
     subsetter.populate(text="".join(sorted(characters)))
     subsetter.subset(font)
     font.flavor = "woff2"
-    font.save(Path(__file__).with_name("dolingo-cjk-heavy.woff2"))
+    font.save(Path(__file__).with_name("dolingo-cjk-black.woff2"))
