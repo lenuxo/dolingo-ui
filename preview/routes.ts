@@ -7,6 +7,7 @@ const subscribe = (listener: () => void) => {
 const getLocation = () => window.location.hash;
 
 export const homeHref = "#/";
+export const brandHref = "#/brand";
 export const catalogHref = "#/components";
 export const tokensHref = `${catalogHref}/tokens`;
 export const guideHref = (section?: string) => section ? `#/guide?section=${section}` : "#/guide";
@@ -24,6 +25,7 @@ export function useRoute() {
   if (!path || path === "/") return { page: "home" } as const;
   if (path === "/components") return { page: "catalog", section } as const;
   if (path === "/components/tokens" || path === "/tokens") return { page: "tokens" } as const;
+  if (path === "/brand") return { page: "brand", section } as const;
   if (path === "/guide") return { page: "guide", section } as const;
   const match = /^\/components\/([a-z0-9-]+)$/.exec(path);
   if (match) return { page: "component", id: match[1], section } as const;

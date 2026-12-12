@@ -1,19 +1,19 @@
-# <img src="preview/public/brand/dolingo-tail.svg" width="40" height="40" align="absmiddle" alt=""> Dolingo UI
+# <img src="brand/dolingo-web.svg" width="40" height="40" align="absmiddle" alt=""> Dolingo UI
 
 **Dolingo UI is an open-source shadcn/ui registry for building React interfaces with a consistent design system.** Install the components you need as source code you can edit, use shared design tokens across your app, and try the components in a bilingual interactive gallery.
 
 ## [Explore the live component site ↗](https://lenuxo.github.io/dolingo-ui/)
 
-[Component gallery](https://lenuxo.github.io/dolingo-ui/#/components) · [Installation guide](https://lenuxo.github.io/dolingo-ui/#/guide) · [简体中文](README.zh-CN.md)
+[Component gallery](https://lenuxo.github.io/dolingo-ui/#/components) · [Brand](https://lenuxo.github.io/dolingo-ui/#/brand) · [Installation guide](https://lenuxo.github.io/dolingo-ui/#/guide) · [简体中文](README.zh-CN.md)
 
-[![Dolingo UI homepage showing the interactive button exercise](docs/images/home.webp)](https://lenuxo.github.io/dolingo-ui/)
+[![Practice with Doo on the Dolingo UI homepage](docs/images/home.webp)](https://lenuxo.github.io/dolingo-ui/)
 
 ## Install your first component
 
 Run this in a React project configured for shadcn/ui with Tailwind CSS v4.
 
 ```bash
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.1/public/r/button.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.8.0/public/r/button.json
 ```
 
 The CLI copies the component source into your project and adds the shared theme. The theme sets global color and radius tokens, so existing components that use those tokens will pick up the new styles.
@@ -23,7 +23,7 @@ To enable the `@dolingo/` shorthand, add the registry entry to your project's `c
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.7.1/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.8.0/public/r/{name}.json"
   }
 }
 ```
@@ -33,6 +33,33 @@ pnpm dlx shadcn@latest add @dolingo/button @dolingo/card
 ```
 
 For setup from scratch, dark mode, and localization, see the [installation guide](https://lenuxo.github.io/dolingo-ui/#/guide).
+
+## Meet Doo
+
+Doo is the Dolingo UI chameleon and a React component you can install. Welcome a new user, show an empty search result, or celebrate a milestone. Try the poses in the [gallery](https://lenuxo.github.io/dolingo-ui/#/brand?section=gallery), adjust the colors, size, and motion, then copy the JSX.
+
+[![Doo in empty, error and loading states](docs/images/doo.webp)](https://lenuxo.github.io/dolingo-ui/#/components/doo)
+
+With the `@dolingo` registry configured above, run
+
+```bash
+pnpm dlx shadcn@latest add @dolingo/doo
+```
+
+```tsx
+import { Doo } from "@/components/ui/doo"
+
+export function NoResults() {
+  return (
+    <div>
+      <Doo pose="empty" size={160} animated interactive />
+      <p>No matches. Try another keyword.</p>
+    </div>
+  )
+}
+```
+
+`animated` enables idle motion and `interactive` enables pointer reactions. Both are off by default and respect reduced motion. [See all poses and props](brand/README.md#doo).
 
 ## Try the components and themes
 
@@ -54,6 +81,7 @@ The installed registry ships Dolingo's default theme. The gallery's presets are 
 | Content & data | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `code-block`, `empty`, `item`, `kbd`, `marker`, `table` |
 | Layout & disclosure | `accordion`, `collapsible`, `resizable`, `scroll-area`, `separator` |
 | Status & feedback | `alert`, `progress`, `skeleton`, `sonner`, `spinner` |
+| Mascots & illustrations | `doo` |
 
 </details>
 

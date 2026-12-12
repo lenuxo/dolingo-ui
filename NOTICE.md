@@ -4,6 +4,8 @@ The React components began with the official shadcn/ui Base UI Maia registry, re
 
 Dolingo UI contributes the light and dark palettes, control surfaces, typography choices, component adjustments, and registry packaging. Runtime packages are installed separately by the CLI and retain their own licenses.
 
+The [Doo character, illustrations, and brand marks](brand/README.md) were created for Dolingo UI. The Doo component uses the SVG sources in this repository.
+
 The Card gallery photo is by [Pascal Debrunner](https://unsplash.com/photos/a-lake-surrounded-by-trees-and-a-mountain-BtMu8YbfFjQ) and is used under the [Unsplash License](https://unsplash.com/license).
 
 The repository link uses the GitHub mark from [GitHub Octicons](https://github.com/primer/octicons), distributed under the [MIT License](https://github.com/primer/octicons/blob/main/LICENSE).

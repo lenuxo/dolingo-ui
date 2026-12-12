@@ -1,11 +1,11 @@
 {
   "name": "dolingo-ui",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "build": "node scripts/build-typography.mjs && shadcn build",
+    "build": "node scripts/build-doo.mjs && node scripts/build-typography.mjs && shadcn build",
     "typecheck": "tsc --noEmit",
     "dev:preview": "vite --config preview/vite.config.ts",
     "build:preview": "vite build --config preview/vite.config.ts"

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowRight, Check, CircleAlert, RotateCcw, Trophy } from "lucide-react";
+import { ArrowRight, Check, CircleAlert, RotateCcw } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -8,19 +8,23 @@ import { Kbd } from "@/components/ui/kbd";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Spinner } from "@/components/ui/spinner";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useText } from "@/hooks/use-dolingo-locale";
 import { CommandSnippet } from "./command-snippet";
 import { components } from "./catalog-data";
+import { Doo, type DooPose } from "@/components/ui/doo";
 import { LinkButton } from "./link-button";
-import { catalogHref, guideHref } from "./routes";
+import { brandHref, catalogHref, componentHref, guideHref } from "./routes";
 import { installCommand, siteDescription } from "./site-data";
 
 type Copy = readonly [string, string];
 type Sample = { type: "button"; variant: "default" | "secondary" | "outline" }
   | { type: "status"; variant: "saving" | "saved" | "failed" }
-  | { type: "progress"; value: number };
+  | { type: "progress"; value: number }
+  | { type: "doo"; pose: DooPose };
 type Choice = { value: string; label: Copy; sample: Sample };
 type Question = {
+  coach?: DooPose;
   prompt: Copy;
   context: Copy;
   correct: string;
@@ -31,10 +35,11 @@ type Question = {
 
 const questions = [
   {
+    coach: "teaching",
     prompt: ["哪个按钮适合做主要操作？", "Which button should be the primary action?"],
     context: ["用户已完成设置，准备进入下一步。", "The user has finished setup and is ready to move on."],
     correct: "continue",
-    explanation: ["默认绿色按钮用于当前页面最重要的操作。", "The default green button highlights the most important action on the screen."],
+    explanation: ["默认主色按钮用于当前页面最重要的操作。", "The default primary button highlights the most important action on the screen."],
     hint: ["找一找表示进入下一步的操作。保存草稿和取消都不会继续流程。", "Look for the action that moves the user forward. Saving a draft and canceling both leave the flow unfinished."],
     choices: [
       { value: "draft", label: ["保存草稿", "Save draft"], sample: { type: "button", variant: "secondary" } },
@@ -43,6 +48,19 @@ const questions = [
     ],
   },
   {
+    prompt: ["哪个 Doo 适合空状态？", "Which Doo fits an empty search result?"],
+    context: ["搜索已完成，没有匹配的内容。点选一个 Doo 来告诉用户。", "The search finished with no matches. Choose a Doo to show the user."],
+    correct: "empty",
+    explanation: ['用 <Doo pose="empty" /> 表示暂无内容，搭配「试试其他关键词」给出下一步建议。', 'Use <Doo pose="empty" /> with a suggestion like “Try another keyword.”'],
+    hint: ["搜索成功了，只是没有找到内容。看看哪个 Doo 正在找东西。", "The search worked. Look for the Doo that’s looking for something."],
+    choices: [
+      { value: "error", label: ["警告标志", "Warning sign"], sample: { type: "doo", pose: "error" } },
+      { value: "loading", label: ["旋转圆环", "Spinning ring"], sample: { type: "doo", pose: "loading" } },
+      { value: "empty", label: ["空盒子", "Empty box"], sample: { type: "doo", pose: "empty" } },
+    ],
+  },
+  {
+    coach: "thinking",
     prompt: ["正在保存时应该显示什么？", "What should you show while saving?"],
     context: ["用户刚点击保存，服务器还没有返回结果。", "The user just clicked Save. The server hasn’t responded yet."],
     correct: "saving",
@@ -55,6 +73,7 @@ const questions = [
     ],
   },
   {
+    coach: "exploring",
     prompt: ["哪一条进度代表完成了三分之二？", "Which bar shows two of three tasks complete?"],
     context: ["三个任务里已经完成两个，还有最后一个待办。", "Two tasks are done. One is still to do."],
     correct: "two",
@@ -68,11 +87,12 @@ const questions = [
   },
 ] satisfies readonly Question[];
 
-const mascot = new URL("./assets/lesson-chameleon.svg", import.meta.url).href;
-
 function ChoiceSample({ choice }: { choice: Choice }) {
   const t = useText();
   const { sample } = choice;
+  if (sample.type === "doo") {
+    return <Doo pose={sample.pose} size={132} animated interactive />;
+  }
   if (sample.type === "button") {
     return <span className={`${buttonVariants({ size: "sm", variant: sample.variant })} lesson-button-sample`}>{t(...choice.label)}</span>;
   }
@@ -137,7 +157,7 @@ function Lesson({ state, setState }: { state: LessonState; setState: (state: Les
     <section className="home-lesson" aria-label={lessonName}>
       <Card className="lesson-card">
         <CardHeader className="lesson-status">
-          <div className="lesson-progress-heading"><span>{t("入门练习", "Getting started")}</span><span className="text-muted-foreground tabular-nums">{current ? t(`第 ${count} / ${questions.length} 题`, `Question ${count} of ${questions.length}`) : t("练习完成", "Lesson complete")}</span></div>
+          <div className="lesson-progress-heading"><span>{t("和 Doo 一起练习", "Practice with Doo")}</span><span className="text-muted-foreground tabular-nums">{current ? t(`第 ${count} / ${questions.length} 题`, `Question ${count} of ${questions.length}`) : t("练习完成", "Lesson complete")}</span></div>
           <Progress value={completed} max={questions.length} aria-label={t("课程进度", "Lesson progress")} />
           <Button type="button" variant="ghost" size="icon-xs" className="lesson-restart" disabled={!step && !answer} onClick={restart} title={t("重新开始", "Restart lesson")} aria-label={t("重新开始练习", "Restart lesson")}><RotateCcw aria-hidden="true" /></Button>
         </CardHeader>
@@ -149,9 +169,11 @@ function Lesson({ state, setState }: { state: LessonState; setState: (state: Les
                   <h2 ref={heading} id={`${id}-prompt`} tabIndex={-1}>{t(...current.prompt)}</h2>
                   <p id={`${id}-context`}>{t(...current.context)}</p>
                 </div>
-                <img className="lesson-mascot" src={mascot} alt="" width={440} height={285} />
+                {(feedback || current.coach) && (
+                  <Doo pose={feedback ?? current.coach} animated interactive style={{ width: "clamp(4.5rem, 15vw, 8rem)" }} />
+                )}
               </div>
-              <RadioGroup key={step} className="lesson-choices" aria-labelledby={`${id}-prompt`} aria-describedby={`${id}-context`} value={answer} readOnly={feedback !== null} onValueChange={(value) => { if (!feedback) setState({ step, answer: String(value), feedback: null }); }} onKeyDown={shortcut}>
+              <RadioGroup key={step} className="lesson-choices" data-sample={current.choices[0].sample.type} aria-labelledby={`${id}-prompt`} aria-describedby={`${id}-context`} value={answer} readOnly={feedback !== null} onValueChange={(value) => { if (!feedback) setState({ step, answer: String(value), feedback: null }); }} onKeyDown={shortcut}>
                 {current.choices.map((choice, index) => (
                   <label key={choice.value} className="lesson-option" htmlFor={`${id}-option-${index}`} data-selected={choice.value === answer || undefined} data-result={choice.value === answer ? feedback ?? undefined : undefined}>
                     <RadioGroupItem id={`${id}-option-${index}`} aria-label={t(...choice.label)} aria-keyshortcuts={String(index + 1)} value={choice.value} />
@@ -177,10 +199,10 @@ function Lesson({ state, setState }: { state: LessonState; setState: (state: Les
           </form>
         ) : (
           <CardContent className="lesson-finish">
-            <div className="lesson-finish-mark"><Trophy aria-hidden="true" /></div>
+            <Doo pose="graduating" size={152} animated interactive />
             <h2 ref={heading} tabIndex={-1}>{t("入门练习完成！", "Lesson complete!")}</h2>
-            <p>{t("你已体验主要按钮、加载反馈和任务进度。接下来可以试试更多组件，或把第一个组件装进项目。", "You’ve practiced primary buttons, loading feedback, and progress. Explore more components or add the first one to your project.")}</p>
-            <div className="lesson-finish-actions"><LinkButton href={catalogHref}>{t("浏览组件", "Browse components")}<ArrowRight data-icon="inline-end" aria-hidden="true" /></LinkButton><Button type="button" variant="ghost" onClick={restart}>{t("再练一次", "Practice again")}</Button></div>
+            <p>{t("你和 Doo 一起完成了按钮、空状态、加载反馈和进度条练习。", "You and Doo explored buttons, empty states, loading feedback, and progress bars.")}</p>
+            <div className="lesson-finish-actions"><LinkButton href={catalogHref}>{t("浏览组件", "Browse components")}<ArrowRight data-icon="inline-end" aria-hidden="true" /></LinkButton><LinkButton href={componentHref("doo")} className="normal-case" variant="outline">{t("试用 Doo 组件", "Try the Doo component")}</LinkButton><Button type="button" variant="ghost" onClick={restart}>{t("再练一次", "Practice again")}</Button></div>
           </CardContent>
         )}
       </Card>
@@ -195,7 +217,16 @@ export default function Home() {
   return (
     <div className="site-bound lesson-home">
       <header className="lesson-intro">
-        <h1>Dolingo UI</h1>
+        <div className="lesson-wordmark">
+          <Tooltip>
+            <TooltipTrigger render={<a href={brandHref + "?section=gallery"} />} className="lesson-doo"
+              aria-label={t("认识一下Doo，打开角色画廊", "Meet Doo in the character gallery")}>
+              <Doo animated interactive size={192} />
+            </TooltipTrigger>
+            <TooltipContent side="right">{t("认识一下Doo", "Meet Doo")}</TooltipContent>
+          </Tooltip>
+          <h1>Dolingo UI</h1>
+        </div>
         <p>{t(...siteDescription)}</p>
         <div className="lesson-install">
           <CommandSnippet command={installCommand("button")} label={t(" Button 安装命令", "Button install command")} />

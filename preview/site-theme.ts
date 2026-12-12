@@ -76,7 +76,7 @@ function channels(hex: string) {
   return [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16));
 }
 
-function mix(from: string, to: string, ratio: number) {
+export function mix(from: string, to: string, ratio: number) {
   const destination = channels(to);
   const mixed = channels(from).map((channel, index) =>
     Math.round(channel + (destination[index] - channel) * ratio).toString(16).padStart(2, "0")

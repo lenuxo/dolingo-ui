@@ -124,6 +124,13 @@ export const categories: Category[] = [
       ["spinner", "加载指示"],
     ],
   },
+  {
+    id: "mascots",
+    label: ["角色与插画", "Mascots & illustrations"],
+    description: ["把 Doo 带进你的界面。", "Bring Doo into your interface."],
+    load: () => import("./doo-demo"),
+    entries: [["doo", "变色龙吉祥物", "Doo"]],
+  },
 ];
 
 export const components = categories.flatMap((category) => category.entries.map(([id, chinese, title]) => ({

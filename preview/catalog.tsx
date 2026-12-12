@@ -1,3 +1,4 @@
+import { SiteMascot } from "./site-mascot";
 import { LinkButton } from "./link-button";
 import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, LayoutGrid, Search, X } from "lucide-react";
@@ -44,7 +45,15 @@ function ComponentSearch({ query, onChange }: { query: string; onChange: (query:
 
 function NoResults() {
   const t = useText();
-  return <Empty className="min-h-45 border border-dashed bg-muted/35"><EmptyHeader><EmptyMedia variant="icon"><Search aria-hidden="true" /></EmptyMedia><EmptyTitle>{t("没有匹配的组件", "No matching components")}</EmptyTitle><EmptyDescription>{t("试试组件名称、分类或英文 ID。", "Try a component name, category, or registry ID.")}</EmptyDescription></EmptyHeader></Empty>;
+  return (
+    <Empty className="min-h-45 border border-dashed bg-muted/35">
+      <EmptyHeader>
+        <EmptyMedia><SiteMascot scene="search" /></EmptyMedia>
+        <EmptyTitle>{t("没有匹配的组件", "No matching components")}</EmptyTitle>
+        <EmptyDescription>{t("试试组件名称、分类或英文 ID。", "Try a component name, category, or registry ID.")}</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  );
 }
 
 function ComponentDirectory({ current, activeCategory, showTokens, visible, query, setQuery }: {

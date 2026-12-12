@@ -1,3 +1,4 @@
+import { SiteMascot } from "./site-mascot";
 import { LinkButton } from "./link-button";
 import type { ReactNode } from "react";
 import { ArrowRight, BookOpen, ChevronDown, Info } from "lucide-react";
@@ -98,7 +99,10 @@ export default function Guide({ section }: { section?: string }) {
           <GuideSection id="usage" title={sections[3][1]}>
             <p>{t("组件源码安装到项目里。以下示例使用常见的 @/ 别名。实际路径以 components.json 的 aliases.ui 为准。", "The component source lives in your project. This example uses the common @/ alias. Follow aliases.ui in components.json if yours is different.")}</p>
             <CodeBlock title="save-button.tsx" code={buttonExample} language="tsx" copy wrap />
-            <LinkButton variant="ghost" href={componentHref("button")} className="justify-self-start gap-2 px-0 text-[color:var(--dolingo-link-blue)] normal-case tracking-normal">{t("试用 Button", "Try Button")} <ArrowRight aria-hidden="true" /></LinkButton>
+            <div className="flex items-center gap-3 justify-self-start">
+              <LinkButton variant="ghost" href={componentHref("button")} className="gap-2 px-0 text-[color:var(--dolingo-link-blue)] normal-case tracking-normal">{t("试用 Button", "Try Button")} <ArrowRight aria-hidden="true" /></LinkButton>
+              <SiteMascot scene="guide" />
+            </div>
           </GuideSection>
           <GuideSection id="theme" title={sections[4][1]}>
             <p>{t("主题 token 写入 components.json 的 tailwind.css 所指向的全局样式文件。根元素添加 dark 类即可切换深色。已有组件如果使用相同的语义变量，也会一起应用配色。", "The theme tokens go into the global stylesheet configured at tailwind.css in components.json. Add the dark class to the root element to switch themes. Existing components using the same semantic tokens pick up the palette too.")}</p>

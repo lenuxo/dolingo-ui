@@ -1,0 +1,24 @@
+.site-mascot {
+  display: block;
+  width: clamp(4.5rem, 14vw, 7.5rem);
+  pointer-events: none;
+  user-select: none;
+}
+
+.site-mascot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.site-mascot[data-scene="search"] { width: 5.5rem; }
+.site-mascot[data-scene="guide"] { width: 3.75rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-mascot stop { transition: stop-color .48s ease; }
+  .site-mascot :is(.markings, .belly, .chin, .tail path:last-child, .feet) { transition: fill .48s ease; }
+  a:is(:hover, :focus-visible) + .site-mascot[data-scene="guide"] .wave {
+    transform-origin: 86px 204px;
+    animation: mascot-wave .72s ease-in-out;
+  }
+}
+
+@keyframes mascot-wave {
+  20%, 65% { transform: rotate(29deg); }
+  42%, 84% { transform: rotate(-5deg); }
+}

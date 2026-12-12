@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import { transform } from "lightningcss";
 
-const template = new URL("../preview/assets/dolingo-tail.template.svg", import.meta.url);
+const brandSource = new URL("../brand/", import.meta.url);
 const brandDirectory = new URL("../preview/public/brand/", import.meta.url);
 const colorAlias = /^var\(\s*--([\w-]+)\s*\)$/;
 
@@ -37,14 +37,19 @@ function writeAsset(name, value) {
   if (!existsSync(file) || !readFileSync(file).equals(bytes)) writeFileSync(file, bytes);
 }
 
-function buildBrandAssets({ light, dark }) {
-  const tile = svgColor(light, "eager-green");
-  const tail = svgColor(dark, "dolingo-action-green-foreground");
-  const svg = readFileSync(template, "utf8").replace("{{tile}}", tile).replace("{{tail}}", tail);
+function buildBrandAssets({ light }) {
+  const web = readFileSync(new URL("dolingo-web.svg", brandSource), "utf8")
+    .replace(/class="mark-skin" fill="[^"]+"/, 'fill="' + svgColor(light, "eager-green") + '"');
+  const app = readFileSync(new URL("dolingo-app.svg", brandSource), "utf8");
+  const render = (svg, value) => new Resvg(svg, { fitTo: { mode: "width", value } }).render().asPng();
   mkdirSync(brandDirectory, { recursive: true });
-  writeAsset("dolingo-tail.svg", "<!-- Generated from registry.json. -->\n" + svg);
-  writeAsset("dolingo-tail-32.png", new Resvg(svg, { fitTo: { mode: "width", value: 32 } }).render().asPng());
-  writeAsset("dolingo-tail-touch.png", new Resvg(svg, { fitTo: { mode: "width", value: 180 }, background: tile }).render().asPng());
+  writeAsset("dolingo-web.svg", web);
+  writeAsset("dolingo-web-32.png", render(web, 32));
+  // iOS applies its own corner mask to the full-bleed artwork.
+  writeAsset("dolingo-app-180.png", render(app.replace(/rx="[^"]+"/, 'rx="0"'), 180));
+  for (const size of [192, 512]) {
+    writeAsset(`dolingo-app-${size}.png`, render(app, size));
+  }
 }
 
 export function previewTheme(registry) {

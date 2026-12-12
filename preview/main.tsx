@@ -14,6 +14,7 @@ import { getThemeOverrides, readThemePreset, themeStorageKey, ThemeOverridesCont
 import type { ThemePickerProps } from "./theme-picker";
 import "./style.css";
 
+const Brand = lazy(() => import("./brand"));
 const Home = lazy(() => import("./home"));
 const CatalogWorkspace = lazy(() => import("./catalog"));
 const Guide = lazy(() => import("./guide"));
@@ -88,7 +89,7 @@ function Website({ themePicker, changeLanguage }: { themePicker: ThemePickerProp
   const section = "section" in route ? route.section : undefined;
   const title = item ? t(item.chinese, item.title) : {
     home: t("开源 React 组件库", "Open-source React components"), catalog: t(...catalogLabel), tokens: t("设计 Token", "Design tokens"),
-    guide: t("接入指南", "Installation guide"), missing: t("找不到页面", "Page not found"), component: "",
+    brand: t("品牌设计", "Brand"), guide: t("接入指南", "Installation guide"), missing: t("找不到页面", "Page not found"), component: "",
   }[page];
   const description = t(...siteDescription);
 
@@ -102,6 +103,7 @@ function Website({ themePicker, changeLanguage }: { themePicker: ThemePickerProp
   else if (route.page === "catalog" || route.page === "tokens" || item) {
     content = <CatalogWorkspace item={item} showTokens={route.page === "tokens"} section={section} />;
   }
+  else if (route.page === "brand") content = <Brand />;
   else if (route.page === "guide") content = <Guide section={section} />;
   else content = <MissingPage />;
 
@@ -154,13 +156,14 @@ function App() {
     savePreference("dolingo-theme", dark ? "dark" : "light");
   }, [dark]);
   useLayoutEffect(() => {
+    document.documentElement.dataset.preset = preset.id;
     const style = document.documentElement.style;
     const declarations = Object.entries(overrides[dark ? "dark" : "light"]);
     for (const [name, value] of declarations) style.setProperty(`--${name}`, value);
     return () => {
       for (const [name] of declarations) style.removeProperty(`--${name}`);
     };
-  }, [dark, overrides]);
+  }, [dark, overrides, preset]);
 
   return (
     <DolingoLocaleProvider value={locale}>

@@ -1,15 +1,14 @@
 /// <reference types="vite/client" />
 
-import { useContext } from "react";
 import { LinkButton } from "./link-button";
 import { Button } from "@/components/ui/button";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { useDolingoLocale, useText } from "@/hooks/use-dolingo-locale";
 import { author, catalogLabel, repository, version } from "./site-data";
-import { catalogHref, guideHref, homeHref } from "./routes";
-import { ThemeOverridesContext } from "./site-theme";
+import { brandHref, catalogHref, guideHref, homeHref } from "./routes";
 import { ThemePicker, type ThemePickerProps } from "./theme-picker";
-import markTemplate from "./assets/dolingo-tail.template.svg?raw";
+import webMark from "../brand/dolingo-web.svg?raw";
+import monoMark from "../brand/dolingo-mono.svg?raw";
 
 function GitHubMark() {
   // GitHub mark from github.com/primer/octicons (MIT).
@@ -20,24 +19,11 @@ function GitHubMark() {
   );
 }
 
-function BrandWordmark({ dark }: { dark: boolean }) {
-  const colors = useContext(ThemeOverridesContext)[dark ? "dark" : "light"];
-  const themedMark = colors["eager-green"] && markTemplate
-    .replace("{{tile}}", colors["eager-green"])
-    .replace("{{tail}}", colors["dolingo-action-green-foreground"]);
-  const src = themedMark ? `data:image/svg+xml,${encodeURIComponent(themedMark)}` : "./brand/dolingo-tail.svg";
+function BrandLink({ mono = false }: { mono?: boolean }) {
   return (
-    <>
-      <img src={src} className="site-mark" alt="" width={96} height={96} />
+    <a href={homeHref} className="site-brand" data-mono={mono || undefined}>
+      <span className="site-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mono ? monoMark : webMark }} />
       <span>Dolingo UI</span>
-    </>
-  );
-}
-
-function BrandLink({ dark }: { dark: boolean }) {
-  return (
-    <a href={homeHref} className="site-brand">
-      <BrandWordmark dark={dark} />
     </a>
   );
 }
@@ -47,17 +33,17 @@ type HeaderProps = { page: string; themePicker: ThemePickerProps; changeLanguage
 export function SiteHeader({ page, themePicker, changeLanguage }: HeaderProps) {
   const t = useText();
   const locale = useDolingoLocale();
-  const { dark } = themePicker;
   const links = [
     ["home", homeHref, t("首页", "Home")],
     ["catalog", catalogHref, t(...catalogLabel)],
+    ["brand", brandHref, t("品牌设计", "Brand")],
     ["guide", guideHref(), t("接入指南", "Guide")],
   ];
 
   return (
     <header className="site-header">
       <div className="site-bound site-header-inner">
-        <BrandLink dark={dark} />
+        <BrandLink />
         <NavigationMenu className="site-navigation" aria-label={t("网站导航", "Main navigation")}>
           <NavigationMenuList>
             {links.map(([key, href, label]) => {
@@ -65,7 +51,10 @@ export function SiteHeader({ page, themePicker, changeLanguage }: HeaderProps) {
               return (
                 <NavigationMenuItem key={key}>
                   <NavigationMenuLink active={active} aria-current={active ? "page" : undefined} href={href} className="site-nav-link">
-                    {label}
+                    {key === "catalog" ? <>
+                      <span className="nav-full">{label}</span>
+                      <span className="nav-short">{t("组件", "Components")}</span>
+                    </> : label}
                   </NavigationMenuLink>
                 </NavigationMenuItem>
               );
@@ -92,7 +81,7 @@ export function SiteFooter({ dark }: { dark: boolean }) {
     <footer className="site-footer">
       <div className="site-bound flex flex-wrap items-center justify-between gap-x-8 gap-y-5 py-7">
         <div className="flex flex-wrap items-center gap-3.5">
-          <BrandLink dark={dark} />
+          <BrandLink mono={!dark} />
           <span className="text-sm text-muted-foreground">{t("作者", "By")} <a className="site-text-link" href={author}>Duan</a></span>
         </div>
         <nav aria-label={t("仓库信息", "Repository links")} className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-semibold">

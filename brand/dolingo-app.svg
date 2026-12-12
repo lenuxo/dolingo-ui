@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+<title>Dolingo UI</title>
+<defs><clipPath id="tile"><rect width="96" height="96" rx="25"/></clipPath></defs>
+<g clip-path="url(#tile)">
+<rect width="96" height="96" fill="#149c3c"/>
+<path fill="#64db09" d="M-8 60Q-4 18 28 20C45 6 66 2 75 4 87 7 79 20 104 33V99H-9Z"/>
+<path fill="#a1f83b" d="M-2 86Q22 95 55 83C62 81 66 93 60 99H0Z"/>
+<ellipse fill="white" cx="13" cy="51" rx="14" ry="21" transform="rotate(14 13 51)"/>
+<ellipse fill="#023b41" cx="18" cy="53" rx="8.5" ry="15" transform="rotate(12 18 53)"/>
+<circle fill="white" cx="21" cy="44" r="3"/>
+<path fill="#64db09" d="M-4 61Q12 49 31 62V77H-4Z"/>
+<ellipse fill="white" cx="61" cy="47" rx="28" ry="29" transform="rotate(16 61 47)"/>
+<ellipse fill="#023b41" cx="66" cy="49" rx="17" ry="20" transform="rotate(16 66 49)"/>
+<circle fill="white" cx="72" cy="40" r="5.8"/>
+<ellipse fill="#ff963b" cx="78" cy="79" rx="10" ry="6" transform="rotate(-18 78 79)"/>
+<path fill="none" stroke="#023b41" stroke-width="5.6" stroke-linecap="round" d="M12 72Q24 82 34 69"/>
+</g>
+</svg>
