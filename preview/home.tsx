@@ -68,7 +68,7 @@ const questions = [
   },
 ] satisfies readonly Question[];
 
-const mascot = new URL("./assets/lesson-chameleon.webp", import.meta.url).href;
+const mascot = new URL("./assets/lesson-chameleon.svg", import.meta.url).href;
 
 function ChoiceSample({ choice }: { choice: Choice }) {
   const t = useText();
@@ -149,7 +149,7 @@ function Lesson({ state, setState }: { state: LessonState; setState: (state: Les
                   <h2 ref={heading} id={`${id}-prompt`} tabIndex={-1}>{t(...current.prompt)}</h2>
                   <p id={`${id}-context`}>{t(...current.context)}</p>
                 </div>
-                <img className="lesson-mascot" src={mascot} alt="" width={440} height={284} />
+                <img className="lesson-mascot" src={mascot} alt="" width={440} height={285} />
               </div>
               <RadioGroup key={step} className="lesson-choices" aria-labelledby={`${id}-prompt`} aria-describedby={`${id}-context`} value={answer} readOnly={feedback !== null} onValueChange={(value) => { if (!feedback) setState({ step, answer: String(value), feedback: null }); }} onKeyDown={shortcut}>
                 {current.choices.map((choice, index) => (
