@@ -126,10 +126,10 @@ export const categories: Category[] = [
   },
   {
     id: "mascots",
-    label: ["角色与插画", "Mascots & illustrations"],
-    description: ["把 Doo 带进你的界面。", "Bring Doo into your interface."],
+    label: ["角色与品牌", "Mascots & branding"],
+    description: ["在界面中使用 Doo 和品牌标识。", "Use Doo and the brand marks in your interface."],
     load: () => import("./doo-demo"),
-    entries: [["doo", "变色龙吉祥物", "Doo"]],
+    entries: [["doo", "变色龙吉祥物", "Doo"], ["brand-logo", "品牌标识", "BrandLogo"]],
   },
 ];
 

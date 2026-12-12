@@ -12,9 +12,13 @@ import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDolingoLocale, useText } from "@/hooks/use-dolingo-locale";
 import { categories, components, type CatalogComponent } from "./catalog-data";
+import { reference } from "./docs-data";
+import { componentNotes } from "./ai-docs";
+import { CodeBlock } from "@/components/ui/code-block";
+import { CopyForAI } from "./copy-for-ai";
 import { CommandSnippet } from "./command-snippet";
 import { catalogHref, categoryHref, componentHref, guideHref, tokensHref } from "./routes";
-import { catalogLabel, installCommand, repository } from "./site-data";
+import { catalogLabel, installCommand, repository, version } from "./site-data";
 import { TokenReference } from "./tokens";
 
 const previews = Object.fromEntries(components.map((component) => [component.id, lazy(async () => {
@@ -161,7 +165,10 @@ function Catalog({ visible, filtered }: { visible: CatalogComponent[]; filtered:
   return (
     <article className="catalog-index">
       <header className="docs-intro">
-        <h1 tabIndex={-1}>{t(...catalogLabel)}</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 tabIndex={-1}>{t(...catalogLabel)}</h1>
+          <CopyForAI scope="catalog" />
+        </div>
         <p>{t("查看全局设计 Token，或按分类查找组件、试用交互并复制安装命令。", "Explore the global design tokens, or browse components to try their interactions and copy install commands.")}</p>
         {filtered && <p role="status" className="catalog-result-count">{t(`${visible.length} 个结果`, `${visible.length} ${visible.length === 1 ? "result" : "results"}`)}</p>}
       </header>
@@ -221,6 +228,8 @@ function ComponentPage({ item }: { item: CatalogComponent }) {
   const t = useText();
   const locale = useDolingoLocale();
   const Preview = previews[item.id];
+  const doc = reference[item.id];
+  const notes = componentNotes(item.id, locale);
   const index = components.indexOf(item);
   const previous = components[index - 1];
   const next = components[index + 1];
@@ -238,14 +247,32 @@ function ComponentPage({ item }: { item: CatalogComponent }) {
       </Breadcrumb>
       <header className="docs-intro component-intro">
         <div><h1 tabIndex={-1}>{item.title}</h1>{locale === "zh-CN" && <p>{item.chinese}</p>}</div>
-        <a className="site-text-link flex items-center gap-1.5 text-sm font-bold" href={`${repository}/blob/main/src/components/ui/${item.id}.tsx`}>{t("查看源码", "View source")} <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+        <div className="flex flex-wrap items-center gap-4">
+          <a className="site-text-link flex items-center gap-1.5 text-sm font-bold" href={`${repository}/blob/main/${doc.path}`}>{t("查看源码", "View source")} <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+          <CopyForAI key={item.id} scope="component" item={item} />
+        </div>
       </header>
       <section aria-labelledby="component-install" className="component-install">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="component-install">{t("安装", "Installation")}</h2>
           <a className="site-text-link text-sm" href={guideHref("registry")}>{t("配置 @dolingo registry", "Configure the @dolingo registry")}</a>
         </div>
-        <CommandSnippet command={installCommand(item.id)} label={t(` ${item.id} 安装命令`, `${item.id} install command`)} />
+        {doc.previewSource ? (
+          <p className="text-sm text-muted-foreground">{t(`${version} 暂未包含此组件。复制给 AI 的文档已包含完整源码。`, `This component is unavailable in ${version}. The AI document includes its full source.`)}</p>
+        ) : <CommandSnippet command={installCommand(item.id)} label={t(` ${item.id} 安装命令`, `${item.id} install command`)} />}
+        <Collapsible className="guide-disclosure p-1.5">
+          <CollapsibleTrigger render={<Button variant="ghost" size="sm" className="w-full justify-between normal-case tracking-normal" />}>
+            {t("查看用法和依赖", "Usage and dependencies")} <ChevronDown aria-hidden="true" />
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <div className="grid min-w-0 gap-3 p-2 text-sm">
+              {notes && <p>{notes}</p>}
+              <CodeBlock title={item.id + "-example.tsx"} code={doc.example} language="tsx" copy wrap />
+              <p className="break-words">{t("导出", "Exports")} · {doc.exports.join(", ")}</p>
+              {!!doc.dependencies.length && <p className="break-words">{t("直接依赖", "Direct dependencies")} · {doc.dependencies.join(", ")}</p>}
+            </div>
+          </CollapsibleContent>
+        </Collapsible>
       </section>
       <Card className="component-panel" size="sm">
         <CardHeader className="component-panel-header"><CardTitle className="text-lg font-extrabold">{t("交互预览", "Interactive preview")}</CardTitle></CardHeader>

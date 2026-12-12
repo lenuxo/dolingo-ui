@@ -1,4 +1,4 @@
-import project from "../package.json";
+import project from "../package.json" with { type: "json" };
 
 export const repository = "https://github.com/lenuxo/dolingo-ui";
 export const author = "https://github.com/lenuxo";
@@ -18,4 +18,8 @@ export const packageManagers = {
   bun: "bunx --bun shadcn@latest",
 };
 
-export const installCommand = (id: string) => `${packageManagers.pnpm} add @dolingo/${id}`;
+export const installCommand = (id: string, manager: keyof typeof packageManagers = "pnpm") => `${packageManagers[manager]} add @dolingo/${id}`;
+
+export const site = "https://lenuxo.github.io/dolingo-ui/#/";
+export const isPreview = (id: string) => id === "brand-logo" && version === "v0.8.0";
+export const directInstall = (id: string) => `${packageManagers.pnpm} add ${directRegistryItem(id)}`;

@@ -12,8 +12,10 @@ import { LinkButton } from "./link-button";
 import { brandHref, tokensHref, componentHref } from "./routes";
 import { repository } from "./site-data";
 import { defaultPalettes } from "./site-theme";
-import { type Asset, downloadPNG, downloadSVG, logos, svgUrl } from "./brand-assets";
+import { type Asset, downloadPNG, downloadSVG, logos } from "./brand-assets";
 import { Switch } from "@/components/ui/switch";
+import { BrandLogo } from "@/components/ui/brand-logo";
+import { LogoCode } from "./logo-demo";
 import { Doo } from "@/components/ui/doo";
 import { type Scene, groups, mascot, scenes } from "./doo-scenes";
 import { DooPlayground } from "./doo-demo";
@@ -67,10 +69,11 @@ function AssetPreview({ asset }: { asset: Asset }) {
         </TabsList>}
         {backgrounds.map(([id]) => (
           <TabsContent key={id} value={id} className="brand-preview" data-bg={id}>
-            <img alt={t(asset.name[0], asset.name[1])} src={svgUrl(svg)} />
+            <BrandLogo variant={asset.variant} aria-label={t(...asset.name)} />
           </TabsContent>
         ))}
       </Tabs>
+      <LogoCode variant={asset.variant} size={64} />
       <div className="grid grid-cols-2 gap-3 pb-1">
         <Button onClick={() => downloadSVG(svg, name)}><Download /> SVG</Button>
         <Button variant="outline" onClick={() => copy(svg)}><Copy />{t("复制 SVG", "Copy SVG")}</Button>
@@ -103,7 +106,7 @@ function AssetTile({ asset, animated, interactive }: { asset: Asset | Scene; ani
     <Dialog>
       <Card size="sm" className="brand-tile" data-asset={asset.id}>
         <DialogTrigger className="brand-open" aria-label={(logo ? t("预览并下载", "Preview and download ") : t("试用 Doo · ", "Try Doo · ")) + t(asset.name[0], asset.name[1])}>
-          <span className="brand-art">{logo ? <img alt="" src={svgUrl(asset.svg)} /> : <Doo interactive={interactive} animated={animated} pose={asset.id} style={{ width: "94%" }} />}</span>
+          <span className="brand-art">{logo ? <BrandLogo variant={asset.variant} /> : <Doo interactive={interactive} animated={animated} pose={asset.id} style={{ width: "94%" }} />}</span>
           <span className="brand-caption">
             <strong className="dolingo-display">{t(asset.name[0], asset.name[1])}</strong>
             {logo && <span>{t(...asset.use)}</span>}
@@ -161,7 +164,7 @@ function Guidelines() {
       <div className="brand-rules">
         {[false, true].map(wrong => <Card size="sm" key={String(wrong)} className="brand-rule">
           <div aria-hidden="true" data-wrong={wrong}>
-            <img src={svgUrl(logos[0].svg)} alt="" />
+            <BrandLogo />
             {wrong ? <X className="text-destructive" /> : <Check className="text-primary" />}
           </div>
           <p>{wrong ? t("避免拉伸、裁切或遮挡眼睛。", "Avoid stretching, cropping or covering the eyes.") :
@@ -184,7 +187,12 @@ export default function Brand() {
     <div className="site-bound brand-page">
       <Hero />
       <section>
-        <h2>{t("品牌标识", "Logos")}</h2>
+        <div className="brand-line">
+          <h2>{t("品牌标识", "Logos")}</h2>
+          <LinkButton href={componentHref("brand-logo")} variant="link" size="sm" className="normal-case">
+            {t("试用 BrandLogo 组件", "Try BrandLogo")}<ArrowUpRight />
+          </LinkButton>
+        </div>
         <div className="brand-logos">
           {logos.map(asset => <AssetTile key={asset.id} asset={asset} />)}
         </div>

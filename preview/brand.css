@@ -35,9 +35,9 @@
 .brand-art { display: grid; place-items: center; width: 100%; aspect-ratio: 1.15; padding: 6%; }
 .brand-gallery .brand-art { aspect-ratio: 1; }
 .brand-tabs { flex-wrap: wrap; }
-.brand-art img { height: 100%; max-width: 100%; min-height: 0; object-fit: contain; }
+.brand-art [data-slot=brand-logo] { height: 100%; max-width: 100%; min-height: 0; display: block; }
 .brand-logos .brand-art { background: color-mix(in oklab, var(--eager-green) 11%, var(--card)); aspect-ratio: 1.82; padding: 0; }
-.brand-logos img { width: 33%; height: auto; }
+.brand-logos [data-slot=brand-logo] { width: 33%; height: auto; }
 [data-asset="dolingo-app"] .brand-art { background: color-mix(in oklab, var(--spark-blue) 12%, var(--card)); }
 [data-asset="dolingo-mono"] .brand-art { background: #f2f6f7; }
 .brand-caption { width: 100%; display: grid; gap: .3rem; position: relative; padding: .1rem 2.4rem 1.1rem 1.1rem; }
@@ -49,7 +49,7 @@
 
 .brand-dialog { width: min(31rem, 100vw - 2rem); max-width: none; }
 .brand-preview { border-radius: 1rem; border: 1px solid var(--border); padding: 1rem; }
-.brand-preview img { width: 100%; height: clamp(8rem, 36dvh, 20rem); object-fit: contain; }
+.brand-preview [data-slot=brand-logo] { width: 100%; height: clamp(8rem, 36dvh, 20rem); display: block; }
 .brand-preview[data-bg=light] { background: white; }
 .brand-preview[data-bg=dark] { background: #14232a; }
 .brand-preview[data-bg=grid] { background: repeating-conic-gradient(#e6ebee 0 25%, white 0 50%) 0 0 / 24px 24px; }
@@ -62,12 +62,12 @@
 .brand-rules { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .brand-rule { flex-direction: row; align-items: center; padding-inline: 1.2rem; line-height: 1.6; }
 .brand-rule > div { flex: none; position: relative; padding: 1.25rem; border: 2px dashed var(--border); border-radius: .8rem; }
-.brand-rule img { width: 5rem; }
-.brand-rule [data-wrong=true] img { transform: scale(1.4,.78); }
-.brand-rule svg { position: absolute; right: -.5rem; bottom: -.5rem; border-radius: 50%; background: var(--card); stroke-width: 3; }
+.brand-rule [data-slot=brand-logo] { height: auto; width: 5rem; }
+.brand-rule [data-wrong=true] [data-slot=brand-logo] { transform: scale(1.4,.78); }
+.brand-rule svg:not([data-slot=brand-logo]) { position: absolute; right: -.5rem; bottom: -.5rem; border-radius: 50%; background: var(--card); stroke-width: 3; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .brand-stage > [data-slot=doo]:not(.site-mascot), .brand-open:is(:hover,:focus-visible) img { animation: pose-hop .42s ease-out; }
+  .brand-stage > [data-slot=doo]:not(.site-mascot), .brand-open:is(:hover,:focus-visible) [data-slot=brand-logo] { animation: pose-hop .42s ease-out; }
 }
 @keyframes pose-hop { 38% { transform: translateY(-5%) rotate(-3deg); } 72% { transform: translateY(1%) scale(1.03,.97); } }
 @media (max-width: 850px) {
@@ -79,7 +79,7 @@
   .brand-logos { grid-template-columns: 1fr; }
   .brand-logos .brand-open { flex-direction: row; align-items: stretch; }
   .brand-logos .brand-art { width: 31%; aspect-ratio: auto; min-height: 7rem; }
-  .brand-logos img { width: 63%; }
+  .brand-logos [data-slot=brand-logo] { width: 63%; }
   .brand-logos .brand-caption { width: 69%; border: 0; align-content: center; padding-left: .85rem; }
   .brand-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
   .brand-caption strong { font-size: 1rem; }
@@ -89,7 +89,7 @@
   .brand-actions { gap: .65rem; }
   .brand-actions [data-slot=button], .brand-dialog [data-slot=button] { padding-inline: .75rem; font-size: .875rem; }
   .brand-colors strong { font-size: .8rem; }
-  .brand-rule img { width: 3.75rem; }
+  .brand-rule [data-slot=brand-logo] { height: auto; width: 3.75rem; }
 }
 @media (max-width: 380px) {
   .brand-tabs [role=tab] { font-size: .75rem; padding-inline: .3rem; }

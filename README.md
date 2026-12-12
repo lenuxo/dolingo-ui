@@ -6,31 +6,39 @@
 
 [Component gallery](https://lenuxo.github.io/dolingo-ui/#/components) · [Brand](https://lenuxo.github.io/dolingo-ui/#/brand) · [Installation guide](https://lenuxo.github.io/dolingo-ui/#/guide) · [简体中文](README.zh-CN.md)
 
+**[AI coding reference](AI.md)** · Give your assistant the setup guide and examples by category. Copy the full reference from the catalog or just one component from its detail page.
+
 [![Practice with Doo on the Dolingo UI homepage](docs/images/home.webp)](https://lenuxo.github.io/dolingo-ui/)
 
 ## Install your first component
 
 Run this in a React project configured for shadcn/ui with Tailwind CSS v4.
 
+<!-- generated:install -->
 ```bash
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.8.0/public/r/button.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/button.json
 ```
+<!-- /generated:install -->
 
 The CLI copies the component source into your project and adds the shared theme. The theme sets global color and radius tokens, so existing components that use those tokens will pick up the new styles.
 
 To enable the `@dolingo/` shorthand, add the registry entry to your project's `components.json`.
 
+<!-- generated:config -->
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.8.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/{name}.json"
   }
 }
 ```
+<!-- /generated:config -->
 
+<!-- generated:multiple -->
 ```bash
 pnpm dlx shadcn@latest add @dolingo/button @dolingo/card
 ```
+<!-- /generated:multiple -->
 
 For setup from scratch, dark mode, and localization, see the [installation guide](https://lenuxo.github.io/dolingo-ui/#/guide).
 
@@ -42,9 +50,11 @@ Doo is the Dolingo UI chameleon and a React component you can install. Welcome a
 
 With the `@dolingo` registry configured above, run
 
+<!-- generated:doo -->
 ```bash
 pnpm dlx shadcn@latest add @dolingo/doo
 ```
+<!-- /generated:doo -->
 
 ```tsx
 import { Doo } from "@/components/ui/doo"
@@ -72,16 +82,18 @@ The installed registry ships Dolingo's default theme. The gallery's presets are 
 <details>
 <summary>Component IDs</summary>
 
+<!-- generated:catalog -->
 | Category | Components |
 | --- | --- |
 | Actions | `button`, `button-group`, `toggle`, `toggle-group` |
 | Forms & selection | `calendar`, `checkbox`, `combobox`, `field`, `input`, `input-group`, `input-otp`, `label`, `native-select`, `questionnaire`, `radio-group`, `select`, `slider`, `switch`, `textarea` |
 | Navigation & menus | `breadcrumb`, `command`, `context-menu`, `dropdown-menu`, `menubar`, `navigation-menu`, `pagination`, `sidebar`, `tabs` |
-| Dialogs & overlays | `alert-dialog`, `dialog`, `drawer`, `hover-card`, `popover`, `sheet`, `tooltip` |
+| Overlays | `alert-dialog`, `dialog`, `drawer`, `sheet`, `hover-card`, `popover`, `tooltip` |
 | Content & data | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `code-block`, `empty`, `item`, `kbd`, `marker`, `table` |
 | Layout & disclosure | `accordion`, `collapsible`, `resizable`, `scroll-area`, `separator` |
 | Status & feedback | `alert`, `progress`, `skeleton`, `sonner`, `spinner` |
-| Mascots & illustrations | `doo` |
+| Mascots & branding | `doo`, `brand-logo` |
+<!-- /generated:catalog -->
 
 </details>
 
@@ -93,5 +105,7 @@ npm run dev:preview
 ```
 
 Component source lives in [`src/components/ui`](src/components/ui). Run `npm run build` to generate the installable registry files, or `npm run build:preview` to build the site.
+
+Use Node.js 24 and `npm run docs:generate` to refresh both AI references and the generated README sections. Run `npm run docs:check` to catch drift. [Maintenance notes](docs/ai-reference.md)
 
 Built by [Duan](https://github.com/lenuxo) · [MIT License](LICENSE) · [Source and credits](NOTICE.md)

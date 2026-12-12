@@ -37,7 +37,33 @@ export function Reading() {
 
 Run `npm run build` after editing the SVG sources. 修改 SVG 原稿后运行 `npm run build` 同步组件与注册表。
 
-## Logos / 标识
+## BrandLogo / 品牌标识
+
+[Source / 组件源码](../src/components/ui/brand-logo.tsx) · [Local registry item / 本地注册表文件](../public/r/brand-logo.json)
+
+The web mark is the default. Use `size` to set both dimensions. A logo next to visible brand text is decorative. Give a standalone logo an accessible name.
+
+默认显示网站标识，`size` 同时控制宽高。旁边有品牌文字时，标识默认作为装饰。单独展示时请添加无障碍名称。
+
+```tsx
+import { BrandLogo } from "@/components/ui/brand-logo"
+
+export function BrandExamples() {
+  return (
+    <>
+      <BrandLogo size={36} /> Dolingo UI
+      <BrandLogo variant="app" size={64} aria-label="Dolingo UI" />
+      <span style={{ display: "inline-block", background: "white" }}>
+        <BrandLogo variant="mono" size={48} aria-label="Dolingo UI" />
+      </span>
+    </>
+  )
+}
+```
+
+Run `npm run build` after editing the three logo SVGs. The generated React component works without an SVG loader or the Doo component.
+
+修改三份标识 SVG 后运行 `npm run build`。生成的组件可独立使用，无需 SVG 加载器或 Doo 组件。
 
 **Mono** uses the background for the whites of the eyes and the smile. Keep the mark dark and the background light. Never reverse it for dark mode.
 

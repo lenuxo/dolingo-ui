@@ -7,8 +7,7 @@ import { useDolingoLocale, useText } from "@/hooks/use-dolingo-locale";
 import { author, catalogLabel, repository, version } from "./site-data";
 import { brandHref, catalogHref, guideHref, homeHref } from "./routes";
 import { ThemePicker, type ThemePickerProps } from "./theme-picker";
-import webMark from "../brand/dolingo-web.svg?raw";
-import monoMark from "../brand/dolingo-mono.svg?raw";
+import { BrandLogo } from "@/components/ui/brand-logo";
 
 function GitHubMark() {
   // GitHub mark from github.com/primer/octicons (MIT).
@@ -22,7 +21,7 @@ function GitHubMark() {
 function BrandLink({ mono = false }: { mono?: boolean }) {
   return (
     <a href={homeHref} className="site-brand" data-mono={mono || undefined}>
-      <span className="site-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mono ? monoMark : webMark }} />
+      <BrandLogo className="site-mark" variant={mono ? "mono" : "web"} />
       <span>Dolingo UI</span>
     </a>
   );

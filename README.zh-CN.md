@@ -6,31 +6,39 @@
 
 [组件与主题](https://lenuxo.github.io/dolingo-ui/#/components) · [品牌设计](https://lenuxo.github.io/dolingo-ui/#/brand) · [接入指南](https://lenuxo.github.io/dolingo-ui/#/guide) · [English](README.md)
 
+**[给 AI 编程助手的完整组件手册](AI.zh-CN.md)** · 包含接入步骤和分组示例。也可在官网组件总览复制全文，或在组件详情页只复制当前组件的用法。
+
 [![和 Doo 一起在首页体验组件](docs/images/home-zh.webp)](https://lenuxo.github.io/dolingo-ui/)
 
 ## 安装第一个组件
 
 这条命令适用于已配置 shadcn/ui 和 Tailwind CSS v4 的 React 项目。
 
+<!-- generated:install -->
 ```bash
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.8.0/public/r/button.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/button.json
 ```
+<!-- /generated:install -->
 
 CLI 会把组件源码和共享主题写入项目。主题提供全局颜色和圆角变量，使用这些变量的现有组件也会应用新样式。
 
 把 registry 配置合并到项目的 `components.json`，就可以用 `@dolingo/` 短命令批量安装。
 
+<!-- generated:config -->
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.8.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/{name}.json"
   }
 }
 ```
+<!-- /generated:config -->
 
+<!-- generated:multiple -->
 ```bash
 pnpm dlx shadcn@latest add @dolingo/button @dolingo/card
 ```
+<!-- /generated:multiple -->
 
 从零初始化项目、接入深色模式或配置组件语言，见[完整接入指南](https://lenuxo.github.io/dolingo-ui/#/guide)。
 
@@ -42,9 +50,11 @@ Doo 是 Dolingo UI 的变色龙吉祥物，也是一个可按需安装的 React 
 
 配置好上面的 `@dolingo` 注册表后，运行
 
+<!-- generated:doo -->
 ```bash
 pnpm dlx shadcn@latest add @dolingo/doo
 ```
+<!-- /generated:doo -->
 
 ```tsx
 import { Doo } from "@/components/ui/doo"
@@ -72,16 +82,18 @@ export function NoResults() {
 <details>
 <summary>查看组件 ID</summary>
 
+<!-- generated:catalog -->
 | 分类 | 组件 |
 | --- | --- |
 | 按钮与操作 | `button`、`button-group`、`toggle`、`toggle-group` |
 | 表单与选择 | `calendar`、`checkbox`、`combobox`、`field`、`input`、`input-group`、`input-otp`、`label`、`native-select`、`questionnaire`、`radio-group`、`select`、`slider`、`switch`、`textarea` |
 | 导航与菜单 | `breadcrumb`、`command`、`context-menu`、`dropdown-menu`、`menubar`、`navigation-menu`、`pagination`、`sidebar`、`tabs` |
-| 弹层与对话框 | `alert-dialog`、`dialog`、`drawer`、`hover-card`、`popover`、`sheet`、`tooltip` |
+| 弹层与对话框 | `alert-dialog`、`dialog`、`drawer`、`sheet`、`hover-card`、`popover`、`tooltip` |
 | 内容与数据 | `aspect-ratio`、`avatar`、`badge`、`card`、`carousel`、`chart`、`code-block`、`empty`、`item`、`kbd`、`marker`、`table` |
 | 布局与展开 | `accordion`、`collapsible`、`resizable`、`scroll-area`、`separator` |
 | 状态与反馈 | `alert`、`progress`、`skeleton`、`sonner`、`spinner` |
-| 角色与插画 | `doo` |
+| 角色与品牌 | `doo`、`brand-logo` |
+<!-- /generated:catalog -->
 
 </details>
 
@@ -93,5 +105,7 @@ npm run dev:preview
 ```
 
 组件源码位于 [`src/components/ui`](src/components/ui)。用 `npm run build` 生成 CLI 安装文件，用 `npm run build:preview` 构建网站。
+
+使用 Node.js 24 运行 `npm run docs:generate` 更新双语手册和 README 的生成区块。`npm run docs:check` 会检查文档是否与注册表、组件清单和示例保持同步。[维护说明](docs/ai-reference.md)
 
 作者 [Duan](https://github.com/lenuxo) · [MIT 许可证](LICENSE) · [来源与署名](NOTICE.md)

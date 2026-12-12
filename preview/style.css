@@ -60,9 +60,6 @@
   button:enabled, summary { cursor: pointer; }
 }
 
-:root { --site-heading-ink: var(--primary); }
-.dark { --site-heading-ink: var(--site-brand-ink, var(--eager-green)); }
-
 #root { min-height: 100dvh; display: flex; flex-direction: column; }
 #main-content { flex: 1; min-width: 0; outline: none; }
 .site-bound { width: min(1200px, calc(100% - 4rem)); margin-inline: auto; }
@@ -74,8 +71,7 @@
 .site-header { position: sticky; z-index: 30; top: 0; border-bottom: 1px solid var(--border); background: var(--background); }
 .site-header-inner { min-height: 4.5rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
 .site-brand { display: inline-flex; color: var(--site-brand-ink, var(--eager-green)); width: fit-content; align-items: center; gap: .625rem; font-size: 1.125rem; letter-spacing: -.025em; font-weight: 850; white-space: nowrap; border-radius: .75rem; }
-.site-mark { flex: none; width: 2.25rem; aspect-ratio: 1; }
-.site-mark svg { display: block; width: 100%; height: 100%; }
+.site-mark { display: block; flex: none; width: 2.25rem; height: auto; aspect-ratio: 1; }
 .site-mark .mark-skin { fill: var(--eager-green); }
 :root:not([data-preset="dolingo"]) .site-mark .mark-skin { fill: color-mix(in oklab, var(--eager-green) 82%, white); }
 :root:not([data-preset="dolingo"]) .site-mark .mark-chin { fill: color-mix(in oklab, var(--eager-green) 53%, white); }
@@ -109,7 +105,7 @@
   gap: .75rem;
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
 }
-.lesson-intro { text-align: center; padding-bottom: clamp(.5rem, 1.4vw, 1rem); }
+.lesson-intro { text-align: center; padding-bottom: clamp(1.5rem, 3.5vw, 3rem); }
 .lesson-wordmark { display: flex; flex-direction: column; align-items: center; gap: .625rem; }
 .lesson-doo { display: flex; width: clamp(8rem, 40vw, 12rem); border-radius: 1rem; }
 .lesson-doo:focus-visible { outline: 3px solid var(--ring); outline-offset: .35rem; }
@@ -121,7 +117,7 @@
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-.lesson-intro p {
+.lesson-intro > p {
   max-width: 62ch;
   margin: .8rem auto 0;
   color: var(--muted-foreground);
@@ -129,10 +125,10 @@
   line-height: 1.6;
   text-wrap: balance;
 }
-.lesson-intro p:lang(zh-CN) { word-break: keep-all; }
+.lesson-intro > p:lang(zh-CN) { word-break: keep-all; }
 .lesson-install { width: min(100%, 31rem); margin: 1.125rem auto 0; }
 .lesson-install .command-snippet code { text-align: start; white-space: pre-wrap; overflow-wrap: anywhere; }
-.lesson-install [data-slot="button"] { width: 2.75rem; height: 2.75rem; }
+.lesson-install .command-snippet [data-slot="button"] { width: 2.75rem; height: 2.75rem; }
 .lesson-registry-link {
   display: inline-flex;
   align-items: center;
@@ -163,7 +159,7 @@
 .lesson-status [data-slot="progress-track"] { height: .7rem; }
 .lesson-restart { grid-column: 2; grid-row: 1 / -1; align-self: center; width: 2.75rem; height: 2.75rem; border-radius: .7rem; }
 .lesson-form { min-width: 0; }
-.lesson-question { display: grid; gap: 1rem; padding-block: 1.15rem; }
+.lesson-question { container-type: inline-size; display: grid; gap: 1rem; padding-block: 1.15rem; }
 .lesson-prompt { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .55rem 1.35rem; }
 .lesson-prompt:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
 .lesson-prompt h2, .lesson-finish h2 { color: var(--foreground); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 850; letter-spacing: -.027em; line-height: 1.15; text-wrap: balance; }
@@ -171,20 +167,30 @@
 .lesson-prompt p { margin-top: .48rem; color: var(--muted-foreground); font-size: .93rem; line-height: 1.5; max-width: 58ch; text-wrap: pretty; }
 .lesson-choices { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
 .lesson-option { min-height: 3.55rem; display: flex; align-items: center; gap: .75rem; min-width: 0; cursor: pointer; border: 2px solid var(--border); border-radius: .8rem; padding: .5rem .75rem; box-shadow: 0 2px 0 var(--border); }
-.lesson-choices[data-sample="doo"] {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.4rem, 1.5vw, 1rem);
+@container (min-width: 30rem) {
+  .lesson-choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(.65rem, 2.4cqi, 1rem);
+  }
+  .lesson-choices .lesson-option {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .5rem;
+    padding: .85rem;
+  }
+  .lesson-choices .lesson-option-example {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-height: 3rem;
+    justify-content: center;
+  }
 }
-.lesson-choices[data-sample="doo"] .lesson-option {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: .25rem;
-  padding: clamp(.35rem, 1.5vw, .85rem);
-}
-.lesson-choices[data-sample="doo"] .lesson-option-example {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  justify-content: center;
+@container (width < 30rem) {
+  .lesson-choices[data-sample="doo"] .lesson-option-example {
+    justify-content: center;
+    max-width: 5rem;
+    margin-inline: auto;
+  }
 }
 .lesson-option:hover { border-color: var(--input); background: var(--muted); }
 .lesson-option:has([data-slot="radio-group-item"]:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
@@ -220,7 +226,7 @@
 
 .docs-page { padding-top: clamp(2rem, 5vw, 4rem); }
 .docs-intro { margin-bottom: 2.1rem; }
-.docs-intro h1 { color: var(--site-heading-ink); font-size: clamp(2.3rem, 5.2vw, 4rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 850; overflow-wrap: anywhere; }
+.docs-intro h1 { color: var(--site-brand-ink, var(--eager-green)); font-size: clamp(2.3rem, 5.2vw, 4rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 850; overflow-wrap: anywhere; }
 .docs-intro p { max-width: 58ch; margin-top: .8rem; color: var(--muted-foreground); font-size: 1.05rem; line-height: 1.68; text-wrap: pretty; }
 .docs-grid { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
 .catalog-search:has(input) { background: var(--card); }

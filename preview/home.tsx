@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { ArrowRight, Check, CircleAlert, RotateCcw } from "lucide-react";
+import { ArrowRight, Check, CircleAlert, RotateCcw, Sparkles } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -10,6 +10,8 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Spinner } from "@/components/ui/spinner";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useText } from "@/hooks/use-dolingo-locale";
+import { CopyForAI } from "./copy-for-ai";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CommandSnippet } from "./command-snippet";
 import { components } from "./catalog-data";
 import { Doo, type DooPose } from "@/components/ui/doo";
@@ -219,8 +221,8 @@ export default function Home() {
       <header className="lesson-intro">
         <div className="lesson-wordmark">
           <Tooltip>
-            <TooltipTrigger render={<a href={brandHref + "?section=gallery"} />} className="lesson-doo"
-              aria-label={t("认识一下Doo，打开角色画廊", "Meet Doo in the character gallery")}>
+            <TooltipTrigger render={<a href={brandHref} />} className="lesson-doo"
+              aria-label={t("认识一下Doo，打开品牌设计页", "Meet Doo on the brand page")}>
               <Doo animated interactive size={192} />
             </TooltipTrigger>
             <TooltipContent side="right">{t("认识一下Doo", "Meet Doo")}</TooltipContent>
@@ -229,10 +231,25 @@ export default function Home() {
         </div>
         <p>{t(...siteDescription)}</p>
         <div className="lesson-install">
-          <CommandSnippet command={installCommand("button")} label={t(" Button 安装命令", "Button install command")} />
-          <a href={guideHref("registry")} className="lesson-registry-link">
-            {t("首次接入？先配置 @dolingo", "First install? Set up @dolingo")}<ArrowRight aria-hidden="true" />
-          </a>
+          <Tabs defaultValue="ai" className="gap-3">
+            <TabsList className="self-center" aria-label={t("接入方式", "Setup method")}>
+              <TabsTrigger value="ai"><Sparkles aria-hidden="true" /> AI</TabsTrigger>
+              <TabsTrigger value="npm" className="normal-case">npm</TabsTrigger>
+              <TabsTrigger value="pnpm" className="normal-case">pnpm</TabsTrigger>
+            </TabsList>
+            <TabsContent value="ai" className="grid gap-3">
+              <CopyForAI scope="home" />
+              <span className="text-sm text-muted-foreground">{t("粘贴给 AI 编程助手，让它配置项目并接入第一个按钮。", "Paste into your AI coder to configure the project and add a button.")}</span>
+            </TabsContent>
+            {(["npm", "pnpm"] as const).map(manager => (
+              <TabsContent key={manager} value={manager}>
+                <CommandSnippet command={installCommand("button", manager)} label={t(` ${manager} 安装命令`, `${manager} install command`)} />
+                <a href={guideHref("registry")} className="lesson-registry-link">
+                  {t("首次接入？先配置 @dolingo", "First install? Set up @dolingo")}<ArrowRight aria-hidden="true" />
+                </a>
+              </TabsContent>
+            ))}
+          </Tabs>
         </div>
       </header>
       <Lesson state={lesson} setState={setLesson} />

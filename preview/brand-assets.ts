@@ -1,16 +1,19 @@
 /// <reference types="vite/client" />
+import type { BrandLogoVariant } from "@/components/ui/brand-logo";
+
 const sources = import.meta.glob<string>("../brand/dolingo-{web,app,mono}.svg", { query: "?raw", import: "default", eager: true });
 
 type Copy = readonly [string, string];
-export type Asset = { id: string; name: Copy; use: Copy; svg: string };
-function asset(id: string, name: Copy, use: Copy): Asset {
-  return { id, name, use, svg: sources["../brand/" + id + ".svg"] };
+export type Asset = { id: string; variant: BrandLogoVariant; name: Copy; use: Copy; svg: string };
+function asset(variant: BrandLogoVariant, name: Copy, use: Copy): Asset {
+  const id = "dolingo-" + variant;
+  return { id, variant, name, use, svg: sources["../brand/" + id + ".svg"] };
 }
 
 export const logos = [
-  asset("dolingo-web", ["网站标识", "Web logo"], ["用于导航栏、网站图标和文档。", "For navigation, favicons and documentation."]),
-  asset("dolingo-app", ["应用图标", "App icon"], ["用于主屏幕和应用列表。", "For home screens and app launchers."]),
-  asset("dolingo-mono", ["单色标识", "Mono logo"], ["仅限浅底深色，让背景透出眼白和笑容。", "Use dark ink on a light background to keep the eyes and smile visible."]),
+  asset("web", ["网站标识", "Web logo"], ["用于导航栏、网站图标和文档。", "For navigation, favicons and documentation."]),
+  asset("app", ["应用图标", "App icon"], ["用于主屏幕和应用列表。", "For home screens and app launchers."]),
+  asset("mono", ["单色标识", "Mono logo"], ["仅限浅底深色，让背景透出眼白和笑容。", "Use dark ink on a light background to keep the eyes and smile visible."]),
 ];
 function save(blob: Blob, filename: string) {
   const link = document.createElement("a");
@@ -20,7 +23,7 @@ function save(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
 
-export function svgUrl(svg: string) {
+function svgUrl(svg: string) {
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
