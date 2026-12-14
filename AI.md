@@ -1,4 +1,4 @@
-# Dolingo UI v0.9.0 · Component reference
+# Dolingo UI v0.10.0 · Component reference
 
 Choose components for the requested task from the index. Each entry includes setup, public exports and a working example. Install only what you need. Examples are standalone files.
 
@@ -13,7 +13,7 @@ Follow project conventions and preserve local changes. Flag incompatibilities be
 | Content & data | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `code-block`, `empty`, `item`, `kbd`, `marker`, `table` |
 | Layout & disclosure | `accordion`, `collapsible`, `resizable`, `scroll-area`, `separator` |
 | Status & feedback | `alert`, `progress`, `skeleton`, `sonner`, `spinner` |
-| Mascots & branding | `doo`, `brand-logo` |
+| Mascots & branding | `doo`, `doo-lesson`, `brand-logo` |
 
 The setup walkthrough uses Button. Substitute the required component ID for your task.
 
@@ -31,12 +31,12 @@ pnpm dlx shadcn@latest init --base base
 
 ## Configure the registry
 
-Merge this entry into registries in components.json. Preserve other settings and the literal {name} placeholder. The URL pins v0.9.0. Review any existing version before changing it.
+Merge this entry into registries in components.json. Preserve other settings and the literal {name} placeholder. The URL pins v0.10.0. Review any existing version before changing it.
 
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.10.0/public/r/{name}.json"
   }
 }
 ```
@@ -44,7 +44,7 @@ Merge this entry into registries in components.json. Preserve other settings and
 Alternatively, configure with the CLI
 
 ```sh
-pnpm dlx shadcn@latest registry add '@dolingo=https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/{name}.json'
+pnpm dlx shadcn@latest registry add '@dolingo=https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.10.0/public/r/{name}.json'
 ```
 
 ## Install a component
@@ -72,7 +72,7 @@ bunx --bun shadcn@latest add @dolingo/button
 Alternatively, install directly from a URL
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/button.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.10.0/public/r/button.json
 ```
 
 [Browse the catalog](https://lenuxo.github.io/dolingo-ui/#/components)
@@ -159,7 +159,7 @@ pnpm dlx shadcn@latest add @dolingo/button
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/button.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/button)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/button.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/button)
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -181,7 +181,7 @@ pnpm dlx shadcn@latest add @dolingo/button-group
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/separator, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/button-group.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/button-group)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/button-group.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/button-group)
 
 ```tsx
 import { ButtonGroup } from "@/components/ui/button-group"
@@ -203,7 +203,7 @@ pnpm dlx shadcn@latest add @dolingo/toggle
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/toggle.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/toggle)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/toggle.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/toggle)
 
 ```tsx
 import { Toggle } from "@/components/ui/toggle"
@@ -225,7 +225,7 @@ pnpm dlx shadcn@latest add @dolingo/toggle-group
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme, @dolingo/toggle
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/toggle-group.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/toggle-group)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/toggle-group.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/toggle-group)
 
 ```tsx
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -251,7 +251,7 @@ pnpm dlx shadcn@latest add @dolingo/calendar
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, lucide-react@^1.89.0, react-day-picker@^10.0.2, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/calendar.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/calendar)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/calendar.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/calendar)
 
 ```tsx
 import { Calendar } from "@/components/ui/calendar"
@@ -273,7 +273,7 @@ pnpm dlx shadcn@latest add @dolingo/checkbox
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/checkbox.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/checkbox)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/checkbox.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/checkbox)
 
 ```tsx
 import { Checkbox } from "@/components/ui/checkbox"
@@ -295,7 +295,7 @@ pnpm dlx shadcn@latest add @dolingo/combobox
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/input-group, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/combobox.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/combobox)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/combobox.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/combobox)
 
 ```tsx
 import { Combobox, ComboboxInput, ComboboxContent, ComboboxEmpty, ComboboxList, ComboboxItem } from "@/components/ui/combobox"
@@ -323,7 +323,7 @@ pnpm dlx shadcn@latest add @dolingo/field
 
 **Direct dependencies managed by the CLI** class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/label, @dolingo/separator, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/field.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/field)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/field.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/field)
 
 ```tsx
 import { Field, FieldLabel, FieldDescription } from "@/components/ui/field"
@@ -345,7 +345,7 @@ pnpm dlx shadcn@latest add @dolingo/input
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/input.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/input)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/input.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/input)
 
 ```tsx
 import { Input } from "@/components/ui/input"
@@ -367,7 +367,7 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 
 **Direct dependencies managed by the CLI** class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/button, @dolingo/input, @dolingo/textarea, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/input-group.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/input-group)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/input-group.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/input-group)
 
 ```tsx
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
@@ -389,7 +389,7 @@ pnpm dlx shadcn@latest add @dolingo/input-otp
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, input-otp@^1.5.0, lucide-react@^1.89.0, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/input-otp.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/input-otp)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/input-otp.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/input-otp)
 
 ```tsx
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
@@ -413,7 +413,7 @@ pnpm dlx shadcn@latest add @dolingo/label
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/label.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/label)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/label.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/label)
 
 ```tsx
 import { Label } from "@/components/ui/label"
@@ -435,7 +435,7 @@ pnpm dlx shadcn@latest add @dolingo/native-select
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/native-select.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/native-select)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/native-select.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/native-select)
 
 ```tsx
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -457,7 +457,7 @@ pnpm dlx shadcn@latest add @dolingo/questionnaire
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/card, @dolingo/input, @dolingo/kbd, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/questionnaire.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/questionnaire)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/questionnaire.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/questionnaire)
 
 ```tsx
 import { Questionnaire } from "@/components/ui/questionnaire"
@@ -482,7 +482,7 @@ pnpm dlx shadcn@latest add @dolingo/radio-group
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/radio-group.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/radio-group)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/radio-group.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/radio-group)
 
 ```tsx
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
@@ -504,7 +504,7 @@ pnpm dlx shadcn@latest add @dolingo/select
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/select.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/select)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/select.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/select)
 
 ```tsx
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"
@@ -529,7 +529,7 @@ pnpm dlx shadcn@latest add @dolingo/slider
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/slider.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/slider)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/slider.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/slider)
 
 ```tsx
 import { Slider } from "@/components/ui/slider"
@@ -551,7 +551,7 @@ pnpm dlx shadcn@latest add @dolingo/switch
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/switch.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/switch)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/switch.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/switch)
 
 ```tsx
 import { Switch } from "@/components/ui/switch"
@@ -573,7 +573,7 @@ pnpm dlx shadcn@latest add @dolingo/textarea
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/textarea.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/textarea)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/textarea.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/textarea)
 
 ```tsx
 import { Textarea } from "@/components/ui/textarea"
@@ -599,7 +599,7 @@ pnpm dlx shadcn@latest add @dolingo/breadcrumb
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/breadcrumb.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/breadcrumb)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/breadcrumb.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/breadcrumb)
 
 ```tsx
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb"
@@ -621,7 +621,7 @@ pnpm dlx shadcn@latest add @dolingo/command
 
 **Direct dependencies managed by the CLI** cmdk@^1.1.1, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/dialog, @dolingo/input-group, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/command.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/command)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/command.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/command)
 
 ```tsx
 import { Command, CommandInput, CommandList, CommandEmpty, CommandItem } from "@/components/ui/command"
@@ -643,7 +643,7 @@ pnpm dlx shadcn@latest add @dolingo/context-menu
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/context-menu.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/context-menu)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/context-menu.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/context-menu)
 
 ```tsx
 import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from "@/components/ui/context-menu"
@@ -665,7 +665,7 @@ pnpm dlx shadcn@latest add @dolingo/dropdown-menu
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/dropdown-menu.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/dropdown-menu)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/dropdown-menu.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/dropdown-menu)
 
 ```tsx
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
@@ -687,7 +687,7 @@ pnpm dlx shadcn@latest add @dolingo/menubar
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/dropdown-menu, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/menubar.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/menubar)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/menubar.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/menubar)
 
 ```tsx
 import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from "@/components/ui/menubar"
@@ -709,7 +709,7 @@ pnpm dlx shadcn@latest add @dolingo/navigation-menu
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/navigation-menu.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/navigation-menu)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/navigation-menu.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/navigation-menu)
 
 ```tsx
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from "@/components/ui/navigation-menu"
@@ -731,7 +731,7 @@ pnpm dlx shadcn@latest add @dolingo/pagination
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/pagination.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/pagination)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/pagination.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/pagination)
 
 ```tsx
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "@/components/ui/pagination"
@@ -753,7 +753,7 @@ pnpm dlx shadcn@latest add @dolingo/sidebar
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/input, @dolingo/separator, @dolingo/sheet, @dolingo/skeleton, @dolingo/theme, @dolingo/tooltip, @dolingo/use-mobile, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/sidebar.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/sidebar)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/sidebar.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/sidebar)
 
 ```tsx
 import { SidebarProvider, Sidebar, SidebarContent, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar"
@@ -775,7 +775,7 @@ pnpm dlx shadcn@latest add @dolingo/tabs
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/tabs.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/tabs)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/tabs.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/tabs)
 
 ```tsx
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
@@ -805,7 +805,7 @@ pnpm dlx shadcn@latest add @dolingo/alert-dialog
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/button, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/alert-dialog.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/alert-dialog)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/alert-dialog.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/alert-dialog)
 
 ```tsx
 import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog"
@@ -833,7 +833,7 @@ pnpm dlx shadcn@latest add @dolingo/dialog
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/dialog.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/dialog)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/dialog.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/dialog)
 
 ```tsx
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody } from "@/components/ui/dialog"
@@ -861,7 +861,7 @@ pnpm dlx shadcn@latest add @dolingo/drawer
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/drawer.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/drawer)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/drawer.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/drawer)
 
 ```tsx
 import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from "@/components/ui/drawer"
@@ -883,7 +883,7 @@ pnpm dlx shadcn@latest add @dolingo/sheet
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/sheet.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/sheet)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/sheet.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/sheet)
 
 ```tsx
 import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet"
@@ -905,7 +905,7 @@ pnpm dlx shadcn@latest add @dolingo/hover-card
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/hover-card.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/hover-card)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/hover-card.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/hover-card)
 
 ```tsx
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card"
@@ -927,7 +927,7 @@ pnpm dlx shadcn@latest add @dolingo/popover
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/popover.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/popover)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/popover.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/popover)
 
 ```tsx
 import { Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription } from "@/components/ui/popover"
@@ -951,7 +951,7 @@ pnpm dlx shadcn@latest add @dolingo/tooltip
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/tooltip.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/tooltip)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/tooltip.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/tooltip)
 
 ```tsx
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip"
@@ -977,7 +977,7 @@ pnpm dlx shadcn@latest add @dolingo/aspect-ratio
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/aspect-ratio.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/aspect-ratio)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/aspect-ratio.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/aspect-ratio)
 
 ```tsx
 import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -999,7 +999,7 @@ pnpm dlx shadcn@latest add @dolingo/avatar
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/avatar.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/avatar)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/avatar.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/avatar)
 
 ```tsx
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
@@ -1021,7 +1021,7 @@ pnpm dlx shadcn@latest add @dolingo/badge
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/badge.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/badge)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/badge.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/badge)
 
 ```tsx
 import { Badge } from "@/components/ui/badge"
@@ -1043,7 +1043,7 @@ pnpm dlx shadcn@latest add @dolingo/card
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/card.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/card)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/card.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/card)
 
 ```tsx
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
@@ -1068,7 +1068,7 @@ pnpm dlx shadcn@latest add @dolingo/carousel
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, embla-carousel-react@^8.6.0, lucide-react@^1.89.0, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/carousel.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/carousel)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/carousel.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/carousel)
 
 ```tsx
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel"
@@ -1090,7 +1090,7 @@ pnpm dlx shadcn@latest add @dolingo/chart
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, recharts@^3.8.0, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/chart.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/chart)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/chart.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/chart)
 
 ```tsx
 import { ChartContainer } from "@/components/ui/chart"
@@ -1115,7 +1115,7 @@ pnpm dlx shadcn@latest add @dolingo/code-block
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, lucide-react@^1.89.0, prism-react-renderer@^2.4.1, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/code-block.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/code-block)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/code-block.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/code-block)
 
 ```tsx
 import { CodeBlock } from "@/components/ui/code-block"
@@ -1137,7 +1137,7 @@ pnpm dlx shadcn@latest add @dolingo/empty
 
 **Direct dependencies managed by the CLI** class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/empty.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/empty)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/empty.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/empty)
 
 ```tsx
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@/components/ui/empty"
@@ -1159,7 +1159,7 @@ pnpm dlx shadcn@latest add @dolingo/item
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/separator, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/item.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/item)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/item.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/item)
 
 ```tsx
 import { Item, ItemContent, ItemTitle, ItemDescription } from "@/components/ui/item"
@@ -1181,7 +1181,7 @@ pnpm dlx shadcn@latest add @dolingo/kbd
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/kbd.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/kbd)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/kbd.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/kbd)
 
 ```tsx
 import { KbdGroup, Kbd } from "@/components/ui/kbd"
@@ -1203,7 +1203,7 @@ pnpm dlx shadcn@latest add @dolingo/marker
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/marker.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/marker)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/marker.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/marker)
 
 ```tsx
 import { Marker, MarkerContent } from "@/components/ui/marker"
@@ -1225,7 +1225,7 @@ pnpm dlx shadcn@latest add @dolingo/table
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/table.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/table)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/table.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/table)
 
 ```tsx
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table"
@@ -1254,7 +1254,7 @@ pnpm dlx shadcn@latest add @dolingo/accordion
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/accordion.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/accordion)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/accordion.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/accordion)
 
 ```tsx
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
@@ -1276,7 +1276,7 @@ pnpm dlx shadcn@latest add @dolingo/collapsible
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/collapsible.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/collapsible)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/collapsible.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/collapsible)
 
 ```tsx
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible"
@@ -1298,7 +1298,7 @@ pnpm dlx shadcn@latest add @dolingo/resizable
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, react-resizable-panels@^4.27.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/resizable.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/resizable)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/resizable.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/resizable)
 
 ```tsx
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable"
@@ -1320,7 +1320,7 @@ pnpm dlx shadcn@latest add @dolingo/scroll-area
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/scroll-area.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/scroll-area)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/scroll-area.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/scroll-area)
 
 ```tsx
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -1342,7 +1342,7 @@ pnpm dlx shadcn@latest add @dolingo/separator
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/separator.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/separator)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/separator.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/separator)
 
 ```tsx
 import { Separator } from "@/components/ui/separator"
@@ -1368,7 +1368,7 @@ pnpm dlx shadcn@latest add @dolingo/alert
 
 **Direct dependencies managed by the CLI** class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/alert.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/alert)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/alert.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/alert)
 
 ```tsx
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"
@@ -1390,7 +1390,7 @@ pnpm dlx shadcn@latest add @dolingo/progress
 
 **Direct dependencies managed by the CLI** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/progress.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/progress)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/progress.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/progress)
 
 ```tsx
 import { Progress } from "@/components/ui/progress"
@@ -1412,7 +1412,7 @@ pnpm dlx shadcn@latest add @dolingo/skeleton
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/skeleton.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/skeleton)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/skeleton.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/skeleton)
 
 ```tsx
 import { Skeleton } from "@/components/ui/skeleton"
@@ -1436,7 +1436,7 @@ pnpm dlx shadcn@latest add @dolingo/sonner
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, lucide-react@^1.89.0, next-themes@^0.4.6, sonner@^2.0.8, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/sonner.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/sonner)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/sonner.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/sonner)
 
 ```tsx
 import { Toaster } from "@/components/ui/sonner"
@@ -1459,7 +1459,7 @@ pnpm dlx shadcn@latest add @dolingo/spinner
 
 **Direct dependencies managed by the CLI** cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/spinner.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/spinner)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/spinner.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/spinner)
 
 ```tsx
 import { Spinner } from "@/components/ui/spinner"
@@ -1487,7 +1487,7 @@ pnpm dlx shadcn@latest add @dolingo/doo
 
 **Direct dependencies managed by the CLI** @dolingo/theme
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/doo.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/doo)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/doo.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/doo)
 
 ```tsx
 import { Doo } from "@/components/ui/doo"
@@ -1495,6 +1495,28 @@ import { Doo } from "@/components/ui/doo"
 export function Example() {
   return (
     <Doo pose="reading" size={160} animated interactive aria-label="Doo reading" />
+  )
+}
+```
+
+### DooLesson · `doo-lesson`
+
+Control state with idle, thinking, idea, waiting, correct, incorrect, encourage or completed. Feedback persists until the state changes. Size defaults to 128. Motion (animated) and shading default to true. Respects reduced motion. Supply aria-label when conveying feedback without text.
+
+**Exports** `dooLessonStates`, `type DooLessonState`, `type DooLessonProps`, `DooLesson`
+
+```sh
+pnpm dlx shadcn@latest add @dolingo/doo-lesson
+```
+
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/doo-lesson.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/doo-lesson)
+
+```tsx
+import { DooLesson } from "@/components/ui/doo-lesson"
+
+export function Example() {
+  return (
+    <DooLesson state="correct" size={128} aria-label="Correct" />
   )
 }
 ```
@@ -1509,7 +1531,7 @@ Choose web, app or mono. Use mono only on light backgrounds.
 pnpm dlx shadcn@latest add @dolingo/brand-logo
 ```
 
-[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/brand-logo.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/brand-logo)
+[Source](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/brand-logo.tsx) · [Preview](https://lenuxo.github.io/dolingo-ui/#/components/brand-logo)
 
 ```tsx
 import { BrandLogo } from "@/components/ui/brand-logo"

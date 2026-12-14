@@ -93,6 +93,7 @@ function providerNotes(id: "tooltip" | "sonner", locale: DolingoLocale) {
 export function componentNotes(id: string, locale: DolingoLocale) {
   const t = translate(locale);
   if (id === "tooltip" || id === "sonner") return providerNotes(id, locale);
+  if (id === "doo-lesson") return t("用 state 控制 idle、thinking、idea、waiting、correct、incorrect、encourage 或 completed。反馈会保留到下一次状态变化。size 默认 128，animated 和 shading 默认开启。遵循系统减少动态效果设置。独立传达结果时请提供 aria-label。", "Control state with idle, thinking, idea, waiting, correct, incorrect, encourage or completed. Feedback persists until the state changes. Size defaults to 128. Motion (animated) and shading default to true. Respects reduced motion. Supply aria-label when conveying feedback without text.")
   if (id === "doo") return t("保留 doo-art/ 目录。animated 开启待机动画，interactive 开启指针交互，两者均遵循减少动态效果设置。", "Keep the sibling doo-art/ directory. animated enables idle motion and interactive enables pointer reactions. Both respect reduced motion.");
   if (id === "brand-logo") return t("可选 web、app、mono，单色版仅用于浅底。", "Choose web, app or mono. Use mono only on light backgrounds.");
   return "";

@@ -21,5 +21,5 @@ export const packageManagers = {
 export const installCommand = (id: string, manager: keyof typeof packageManagers = "pnpm") => `${packageManagers[manager]} add @dolingo/${id}`;
 
 export const site = "https://lenuxo.github.io/dolingo-ui/#/";
-export const isPreview = (id: string) => id === "brand-logo" && version === "v0.8.0";
+export const isPreview = (id: string) => id === "doo-lesson" && version === "v0.9.0";
 export const directInstall = (id: string) => `${packageManagers.pnpm} add ${directRegistryItem(id)}`;

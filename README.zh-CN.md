@@ -16,7 +16,7 @@
 
 <!-- generated:install -->
 ```bash
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/button.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.10.0/public/r/button.json
 ```
 <!-- /generated:install -->
 
@@ -28,7 +28,7 @@ CLI 会把组件源码和共享主题写入项目。主题提供全局颜色和�
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.10.0/public/r/{name}.json"
   }
 }
 ```
@@ -92,7 +92,7 @@ export function NoResults() {
 | 内容与数据 | `aspect-ratio`、`avatar`、`badge`、`card`、`carousel`、`chart`、`code-block`、`empty`、`item`、`kbd`、`marker`、`table` |
 | 布局与展开 | `accordion`、`collapsible`、`resizable`、`scroll-area`、`separator` |
 | 状态与反馈 | `alert`、`progress`、`skeleton`、`sonner`、`spinner` |
-| 角色与品牌 | `doo`、`brand-logo` |
+| 角色与品牌 | `doo`、`doo-lesson`、`brand-logo` |
 <!-- /generated:catalog -->
 
 </details>

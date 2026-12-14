@@ -6,6 +6,7 @@ import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
 import { useText } from "@/hooks/use-dolingo-locale";
 import { CommandSnippet } from "./command-snippet";
+import { LessonPlayground } from "./doo-lesson-demo";
 import LogoDemo from "./logo-demo";
 import { pointerHints, scenes } from "./doo-scenes";
 import { installCommand } from "./site-data";
@@ -60,4 +61,4 @@ export function DooPlayground({ initial }: { initial?: DooPose }) {
   );
 }
 
-export default { doo: DooPlayground, "brand-logo": LogoDemo };
+export default { doo: DooPlayground, "doo-lesson": LessonPlayground, "brand-logo": LogoDemo };

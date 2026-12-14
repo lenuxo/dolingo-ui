@@ -58,6 +58,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Toggle } from "@/components/ui/toggle"
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip"
+import { DooLesson } from "@/components/ui/doo-lesson"
 import { Doo } from "@/components/ui/doo"
 import { BrandLogo } from "@/components/ui/brand-logo"
 
@@ -270,6 +271,9 @@ export const examples = {
   ),
   "tooltip": (
     <TooltipProvider><Tooltip><TooltipTrigger>Save</TooltipTrigger><TooltipContent>Save changes</TooltipContent></Tooltip></TooltipProvider>
+  ),
+  "doo-lesson": (
+    <DooLesson state="correct" size={128} aria-label="Correct" />
   ),
   "doo": (
     <Doo pose="reading" size={160} animated interactive aria-label="Doo reading" />

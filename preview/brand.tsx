@@ -18,6 +18,7 @@ import { BrandLogo } from "@/components/ui/brand-logo";
 import { LogoCode } from "./logo-demo";
 import { Doo } from "@/components/ui/doo";
 import { type Scene, groups, mascot, scenes } from "./doo-scenes";
+import { LessonPlayground } from "./doo-lesson-demo";
 import { DooPlayground } from "./doo-demo";
 import "./brand.css";
 
@@ -196,6 +197,16 @@ export default function Brand() {
         <div className="brand-logos">
           {logos.map(asset => <AssetTile key={asset.id} asset={asset} />)}
         </div>
+      </section>
+      <section id="lesson">
+        <div className="brand-line">
+          <h2 tabIndex={-1}>{t("Doo 的课堂反馈", "Doo in class")}</h2>
+          <LinkButton href={componentHref("doo-lesson")} variant="link" size="sm" className="normal-case">
+            {t("试用 DooLesson", "Try DooLesson")}<ArrowUpRight />
+          </LinkButton>
+        </div>
+        <p className="brand-note">{t("切换课堂状态，看看 Doo 如何用表情、动作和气泡回应你。", "Pick a classroom moment to see Doo respond with gestures, expressions and bubbles.")}</p>
+        <LessonPlayground compact />
       </section>
       <section id="gallery">
         <div className="brand-line">

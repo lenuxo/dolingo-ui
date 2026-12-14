@@ -16,7 +16,7 @@ Run this in a React project configured for shadcn/ui with Tailwind CSS v4.
 
 <!-- generated:install -->
 ```bash
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/button.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.10.0/public/r/button.json
 ```
 <!-- /generated:install -->
 
@@ -28,7 +28,7 @@ To enable the `@dolingo/` shorthand, add the registry entry to your project's `c
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.10.0/public/r/{name}.json"
   }
 }
 ```
@@ -92,7 +92,7 @@ The installed registry ships Dolingo's default theme. The gallery's presets are 
 | Content & data | `aspect-ratio`, `avatar`, `badge`, `card`, `carousel`, `chart`, `code-block`, `empty`, `item`, `kbd`, `marker`, `table` |
 | Layout & disclosure | `accordion`, `collapsible`, `resizable`, `scroll-area`, `separator` |
 | Status & feedback | `alert`, `progress`, `skeleton`, `sonner`, `spinner` |
-| Mascots & branding | `doo`, `brand-logo` |
+| Mascots & branding | `doo`, `doo-lesson`, `brand-logo` |
 <!-- /generated:catalog -->
 
 </details>

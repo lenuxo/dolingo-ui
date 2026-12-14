@@ -14,6 +14,7 @@ import { CopyForAI } from "./copy-for-ai";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CommandSnippet } from "./command-snippet";
 import { components } from "./catalog-data";
+import { DooLesson, type DooLessonState } from "@/components/ui/doo-lesson";
 import { Doo, type DooPose } from "@/components/ui/doo";
 import { LinkButton } from "./link-button";
 import { brandHref, catalogHref, componentHref, guideHref } from "./routes";
@@ -26,7 +27,7 @@ type Sample = { type: "button"; variant: "default" | "secondary" | "outline" }
   | { type: "doo"; pose: DooPose };
 type Choice = { value: string; label: Copy; sample: Sample };
 type Question = {
-  coach?: DooPose;
+  coach?: DooLessonState;
   prompt: Copy;
   context: Copy;
   correct: string;
@@ -37,7 +38,7 @@ type Question = {
 
 const questions = [
   {
-    coach: "teaching",
+    coach: "idle",
     prompt: ["哪个按钮适合做主要操作？", "Which button should be the primary action?"],
     context: ["用户已完成设置，准备进入下一步。", "The user has finished setup and is ready to move on."],
     correct: "continue",
@@ -75,7 +76,7 @@ const questions = [
     ],
   },
   {
-    coach: "exploring",
+    coach: "idea",
     prompt: ["哪一条进度代表完成了三分之二？", "Which bar shows two of three tasks complete?"],
     context: ["三个任务里已经完成两个，还有最后一个待办。", "Two tasks are done. One is still to do."],
     correct: "two",
@@ -171,9 +172,8 @@ function Lesson({ state, setState }: { state: LessonState; setState: (state: Les
                   <h2 ref={heading} id={`${id}-prompt`} tabIndex={-1}>{t(...current.prompt)}</h2>
                   <p id={`${id}-context`}>{t(...current.context)}</p>
                 </div>
-                {(feedback || current.coach) && (
-                  <Doo pose={feedback ?? current.coach} animated interactive style={{ width: "clamp(4.5rem, 15vw, 8rem)" }} />
-                )}
+                <DooLesson state={feedback ?? (answer ? "encourage" : current.coach ?? "thinking")}
+                  style={{ width: "clamp(4.5rem, 15vw, 8rem)" }} />
               </div>
               <RadioGroup key={step} className="lesson-choices" data-sample={current.choices[0].sample.type} aria-labelledby={`${id}-prompt`} aria-describedby={`${id}-context`} value={answer} readOnly={feedback !== null} onValueChange={(value) => { if (!feedback) setState({ step, answer: String(value), feedback: null }); }} onKeyDown={shortcut}>
                 {current.choices.map((choice, index) => (
@@ -201,10 +201,10 @@ function Lesson({ state, setState }: { state: LessonState; setState: (state: Les
           </form>
         ) : (
           <CardContent className="lesson-finish">
-            <Doo pose="graduating" size={152} animated interactive />
+            <DooLesson state="completed" size={152} />
             <h2 ref={heading} tabIndex={-1}>{t("入门练习完成！", "Lesson complete!")}</h2>
             <p>{t("你和 Doo 一起完成了按钮、空状态、加载反馈和进度条练习。", "You and Doo explored buttons, empty states, loading feedback, and progress bars.")}</p>
-            <div className="lesson-finish-actions"><LinkButton href={catalogHref}>{t("浏览组件", "Browse components")}<ArrowRight data-icon="inline-end" aria-hidden="true" /></LinkButton><LinkButton href={componentHref("doo")} className="normal-case" variant="outline">{t("试用 Doo 组件", "Try the Doo component")}</LinkButton><Button type="button" variant="ghost" onClick={restart}>{t("再练一次", "Practice again")}</Button></div>
+            <div className="lesson-finish-actions"><LinkButton href={catalogHref}>{t("浏览组件", "Browse components")}<ArrowRight data-icon="inline-end" aria-hidden="true" /></LinkButton><LinkButton href={componentHref("doo-lesson")} className="normal-case" variant="outline">{t("试用 DooLesson", "Try DooLesson")}</LinkButton><Button type="button" variant="ghost" onClick={restart}>{t("再练一次", "Practice again")}</Button></div>
           </CardContent>
         )}
       </Card>

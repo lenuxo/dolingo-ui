@@ -1,4 +1,4 @@
-# Dolingo UI v0.9.0 · 组件使用手册
+# Dolingo UI v0.10.0 · 组件使用手册
 
 按用户任务从下表选取所需组件。每个条目包含安装方式、公开导出和可运行示例。只安装用到的组件，示例是独立文件。
 
@@ -13,7 +13,7 @@
 | 内容与数据 | `aspect-ratio`、`avatar`、`badge`、`card`、`carousel`、`chart`、`code-block`、`empty`、`item`、`kbd`、`marker`、`table` |
 | 布局与展开 | `accordion`、`collapsible`、`resizable`、`scroll-area`、`separator` |
 | 状态与反馈 | `alert`、`progress`、`skeleton`、`sonner`、`spinner` |
-| 角色与品牌 | `doo`、`brand-logo` |
+| 角色与品牌 | `doo`、`doo-lesson`、`brand-logo` |
 
 以下用 Button 演示接入流程。实际使用时请换成所需组件的 ID。
 
@@ -31,12 +31,12 @@ pnpm dlx shadcn@latest init --base base
 
 ## 配置 registry
 
-把以下条目合并进 components.json 的 registries 字段，保留其他配置与 {name} 占位符。地址固定到 v0.9.0，已有其他版本时请先检查差异。
+把以下条目合并进 components.json 的 registries 字段，保留其他配置与 {name} 占位符。地址固定到 v0.10.0，已有其他版本时请先检查差异。
 
 ```json
 {
   "registries": {
-    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/{name}.json"
+    "@dolingo": "https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.10.0/public/r/{name}.json"
   }
 }
 ```
@@ -44,7 +44,7 @@ pnpm dlx shadcn@latest init --base base
 或用 CLI 写入配置
 
 ```sh
-pnpm dlx shadcn@latest registry add '@dolingo=https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/{name}.json'
+pnpm dlx shadcn@latest registry add '@dolingo=https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.10.0/public/r/{name}.json'
 ```
 
 ## 安装组件
@@ -72,7 +72,7 @@ bunx --bun shadcn@latest add @dolingo/button
 或用 URL 直接安装
 
 ```sh
-pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.9.0/public/r/button.json
+pnpm dlx shadcn@latest add https://raw.githubusercontent.com/lenuxo/dolingo-ui/v0.10.0/public/r/button.json
 ```
 
 [浏览组件清单](https://lenuxo.github.io/dolingo-ui/#/components)
@@ -159,7 +159,7 @@ pnpm dlx shadcn@latest add @dolingo/button
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/button.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/button)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/button.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/button)
 
 ```tsx
 import { Button } from "@/components/ui/button"
@@ -181,7 +181,7 @@ pnpm dlx shadcn@latest add @dolingo/button-group
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/separator, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/button-group.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/button-group)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/button-group.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/button-group)
 
 ```tsx
 import { ButtonGroup } from "@/components/ui/button-group"
@@ -203,7 +203,7 @@ pnpm dlx shadcn@latest add @dolingo/toggle
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/toggle.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/toggle)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/toggle.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/toggle)
 
 ```tsx
 import { Toggle } from "@/components/ui/toggle"
@@ -225,7 +225,7 @@ pnpm dlx shadcn@latest add @dolingo/toggle-group
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme, @dolingo/toggle
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/toggle-group.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/toggle-group)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/toggle-group.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/toggle-group)
 
 ```tsx
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -251,7 +251,7 @@ pnpm dlx shadcn@latest add @dolingo/calendar
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, lucide-react@^1.89.0, react-day-picker@^10.0.2, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/calendar.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/calendar)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/calendar.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/calendar)
 
 ```tsx
 import { Calendar } from "@/components/ui/calendar"
@@ -273,7 +273,7 @@ pnpm dlx shadcn@latest add @dolingo/checkbox
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/checkbox.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/checkbox)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/checkbox.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/checkbox)
 
 ```tsx
 import { Checkbox } from "@/components/ui/checkbox"
@@ -295,7 +295,7 @@ pnpm dlx shadcn@latest add @dolingo/combobox
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/input-group, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/combobox.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/combobox)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/combobox.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/combobox)
 
 ```tsx
 import { Combobox, ComboboxInput, ComboboxContent, ComboboxEmpty, ComboboxList, ComboboxItem } from "@/components/ui/combobox"
@@ -323,7 +323,7 @@ pnpm dlx shadcn@latest add @dolingo/field
 
 **CLI 自动处理的直接依赖** class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/label, @dolingo/separator, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/field.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/field)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/field.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/field)
 
 ```tsx
 import { Field, FieldLabel, FieldDescription } from "@/components/ui/field"
@@ -345,7 +345,7 @@ pnpm dlx shadcn@latest add @dolingo/input
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/input.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/input)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/input.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/input)
 
 ```tsx
 import { Input } from "@/components/ui/input"
@@ -367,7 +367,7 @@ pnpm dlx shadcn@latest add @dolingo/input-group
 
 **CLI 自动处理的直接依赖** class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/button, @dolingo/input, @dolingo/textarea, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/input-group.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/input-group)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/input-group.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/input-group)
 
 ```tsx
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
@@ -389,7 +389,7 @@ pnpm dlx shadcn@latest add @dolingo/input-otp
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, input-otp@^1.5.0, lucide-react@^1.89.0, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/input-otp.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/input-otp)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/input-otp.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/input-otp)
 
 ```tsx
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp"
@@ -413,7 +413,7 @@ pnpm dlx shadcn@latest add @dolingo/label
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/label.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/label)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/label.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/label)
 
 ```tsx
 import { Label } from "@/components/ui/label"
@@ -435,7 +435,7 @@ pnpm dlx shadcn@latest add @dolingo/native-select
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/native-select.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/native-select)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/native-select.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/native-select)
 
 ```tsx
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
@@ -457,7 +457,7 @@ pnpm dlx shadcn@latest add @dolingo/questionnaire
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/card, @dolingo/input, @dolingo/kbd, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/questionnaire.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/questionnaire)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/questionnaire.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/questionnaire)
 
 ```tsx
 import { Questionnaire } from "@/components/ui/questionnaire"
@@ -482,7 +482,7 @@ pnpm dlx shadcn@latest add @dolingo/radio-group
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/radio-group.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/radio-group)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/radio-group.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/radio-group)
 
 ```tsx
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
@@ -504,7 +504,7 @@ pnpm dlx shadcn@latest add @dolingo/select
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/select.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/select)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/select.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/select)
 
 ```tsx
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select"
@@ -529,7 +529,7 @@ pnpm dlx shadcn@latest add @dolingo/slider
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/slider.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/slider)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/slider.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/slider)
 
 ```tsx
 import { Slider } from "@/components/ui/slider"
@@ -551,7 +551,7 @@ pnpm dlx shadcn@latest add @dolingo/switch
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/switch.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/switch)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/switch.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/switch)
 
 ```tsx
 import { Switch } from "@/components/ui/switch"
@@ -573,7 +573,7 @@ pnpm dlx shadcn@latest add @dolingo/textarea
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/textarea.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/textarea)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/textarea.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/textarea)
 
 ```tsx
 import { Textarea } from "@/components/ui/textarea"
@@ -599,7 +599,7 @@ pnpm dlx shadcn@latest add @dolingo/breadcrumb
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/breadcrumb.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/breadcrumb)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/breadcrumb.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/breadcrumb)
 
 ```tsx
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb"
@@ -621,7 +621,7 @@ pnpm dlx shadcn@latest add @dolingo/command
 
 **CLI 自动处理的直接依赖** cmdk@^1.1.1, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/dialog, @dolingo/input-group, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/command.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/command)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/command.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/command)
 
 ```tsx
 import { Command, CommandInput, CommandList, CommandEmpty, CommandItem } from "@/components/ui/command"
@@ -643,7 +643,7 @@ pnpm dlx shadcn@latest add @dolingo/context-menu
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/context-menu.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/context-menu)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/context-menu.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/context-menu)
 
 ```tsx
 import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem } from "@/components/ui/context-menu"
@@ -665,7 +665,7 @@ pnpm dlx shadcn@latest add @dolingo/dropdown-menu
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/dropdown-menu.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/dropdown-menu)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/dropdown-menu.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/dropdown-menu)
 
 ```tsx
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
@@ -687,7 +687,7 @@ pnpm dlx shadcn@latest add @dolingo/menubar
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/dropdown-menu, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/menubar.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/menubar)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/menubar.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/menubar)
 
 ```tsx
 import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent, MenubarItem } from "@/components/ui/menubar"
@@ -709,7 +709,7 @@ pnpm dlx shadcn@latest add @dolingo/navigation-menu
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/navigation-menu.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/navigation-menu)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/navigation-menu.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/navigation-menu)
 
 ```tsx
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from "@/components/ui/navigation-menu"
@@ -731,7 +731,7 @@ pnpm dlx shadcn@latest add @dolingo/pagination
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/pagination.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/pagination)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/pagination.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/pagination)
 
 ```tsx
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "@/components/ui/pagination"
@@ -753,7 +753,7 @@ pnpm dlx shadcn@latest add @dolingo/sidebar
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/input, @dolingo/separator, @dolingo/sheet, @dolingo/skeleton, @dolingo/theme, @dolingo/tooltip, @dolingo/use-mobile, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/sidebar.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/sidebar)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/sidebar.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/sidebar)
 
 ```tsx
 import { SidebarProvider, Sidebar, SidebarContent, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar"
@@ -775,7 +775,7 @@ pnpm dlx shadcn@latest add @dolingo/tabs
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/tabs.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/tabs)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/tabs.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/tabs)
 
 ```tsx
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs"
@@ -805,7 +805,7 @@ pnpm dlx shadcn@latest add @dolingo/alert-dialog
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/button, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/alert-dialog.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/alert-dialog)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/alert-dialog.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/alert-dialog)
 
 ```tsx
 import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog"
@@ -833,7 +833,7 @@ pnpm dlx shadcn@latest add @dolingo/dialog
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/dialog.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/dialog)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/dialog.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/dialog)
 
 ```tsx
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody } from "@/components/ui/dialog"
@@ -861,7 +861,7 @@ pnpm dlx shadcn@latest add @dolingo/drawer
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/drawer.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/drawer)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/drawer.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/drawer)
 
 ```tsx
 import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from "@/components/ui/drawer"
@@ -883,7 +883,7 @@ pnpm dlx shadcn@latest add @dolingo/sheet
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/sheet.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/sheet)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/sheet.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/sheet)
 
 ```tsx
 import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet"
@@ -905,7 +905,7 @@ pnpm dlx shadcn@latest add @dolingo/hover-card
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/hover-card.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/hover-card)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/hover-card.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/hover-card)
 
 ```tsx
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "@/components/ui/hover-card"
@@ -927,7 +927,7 @@ pnpm dlx shadcn@latest add @dolingo/popover
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/popover.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/popover)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/popover.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/popover)
 
 ```tsx
 import { Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription } from "@/components/ui/popover"
@@ -951,7 +951,7 @@ pnpm dlx shadcn@latest add @dolingo/tooltip
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/tooltip.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/tooltip)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/tooltip.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/tooltip)
 
 ```tsx
 import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip"
@@ -977,7 +977,7 @@ pnpm dlx shadcn@latest add @dolingo/aspect-ratio
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/aspect-ratio.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/aspect-ratio)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/aspect-ratio.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/aspect-ratio)
 
 ```tsx
 import { AspectRatio } from "@/components/ui/aspect-ratio"
@@ -999,7 +999,7 @@ pnpm dlx shadcn@latest add @dolingo/avatar
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/avatar.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/avatar)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/avatar.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/avatar)
 
 ```tsx
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
@@ -1021,7 +1021,7 @@ pnpm dlx shadcn@latest add @dolingo/badge
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/badge.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/badge)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/badge.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/badge)
 
 ```tsx
 import { Badge } from "@/components/ui/badge"
@@ -1043,7 +1043,7 @@ pnpm dlx shadcn@latest add @dolingo/card
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/card.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/card)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/card.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/card)
 
 ```tsx
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
@@ -1068,7 +1068,7 @@ pnpm dlx shadcn@latest add @dolingo/carousel
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, embla-carousel-react@^8.6.0, lucide-react@^1.89.0, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/carousel.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/carousel)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/carousel.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/carousel)
 
 ```tsx
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel"
@@ -1090,7 +1090,7 @@ pnpm dlx shadcn@latest add @dolingo/chart
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, recharts@^3.8.0, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/chart.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/chart)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/chart.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/chart)
 
 ```tsx
 import { ChartContainer } from "@/components/ui/chart"
@@ -1115,7 +1115,7 @@ pnpm dlx shadcn@latest add @dolingo/code-block
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, lucide-react@^1.89.0, prism-react-renderer@^2.4.1, @dolingo/button, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/code-block.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/code-block)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/code-block.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/code-block)
 
 ```tsx
 import { CodeBlock } from "@/components/ui/code-block"
@@ -1137,7 +1137,7 @@ pnpm dlx shadcn@latest add @dolingo/empty
 
 **CLI 自动处理的直接依赖** class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/empty.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/empty)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/empty.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/empty)
 
 ```tsx
 import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@/components/ui/empty"
@@ -1159,7 +1159,7 @@ pnpm dlx shadcn@latest add @dolingo/item
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/separator, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/item.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/item)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/item.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/item)
 
 ```tsx
 import { Item, ItemContent, ItemTitle, ItemDescription } from "@/components/ui/item"
@@ -1181,7 +1181,7 @@ pnpm dlx shadcn@latest add @dolingo/kbd
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/kbd.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/kbd)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/kbd.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/kbd)
 
 ```tsx
 import { KbdGroup, Kbd } from "@/components/ui/kbd"
@@ -1203,7 +1203,7 @@ pnpm dlx shadcn@latest add @dolingo/marker
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/marker.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/marker)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/marker.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/marker)
 
 ```tsx
 import { Marker, MarkerContent } from "@/components/ui/marker"
@@ -1225,7 +1225,7 @@ pnpm dlx shadcn@latest add @dolingo/table
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/table.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/table)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/table.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/table)
 
 ```tsx
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table"
@@ -1254,7 +1254,7 @@ pnpm dlx shadcn@latest add @dolingo/accordion
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/accordion.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/accordion)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/accordion.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/accordion)
 
 ```tsx
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion"
@@ -1276,7 +1276,7 @@ pnpm dlx shadcn@latest add @dolingo/collapsible
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/collapsible.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/collapsible)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/collapsible.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/collapsible)
 
 ```tsx
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@/components/ui/collapsible"
@@ -1298,7 +1298,7 @@ pnpm dlx shadcn@latest add @dolingo/resizable
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, react-resizable-panels@^4.27.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/resizable.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/resizable)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/resizable.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/resizable)
 
 ```tsx
 import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@/components/ui/resizable"
@@ -1320,7 +1320,7 @@ pnpm dlx shadcn@latest add @dolingo/scroll-area
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/scroll-area.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/scroll-area)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/scroll-area.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/scroll-area)
 
 ```tsx
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -1342,7 +1342,7 @@ pnpm dlx shadcn@latest add @dolingo/separator
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/separator.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/separator)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/separator.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/separator)
 
 ```tsx
 import { Separator } from "@/components/ui/separator"
@@ -1368,7 +1368,7 @@ pnpm dlx shadcn@latest add @dolingo/alert
 
 **CLI 自动处理的直接依赖** class-variance-authority@^0.7.1, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/alert.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/alert)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/alert.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/alert)
 
 ```tsx
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert"
@@ -1390,7 +1390,7 @@ pnpm dlx shadcn@latest add @dolingo/progress
 
 **CLI 自动处理的直接依赖** @base-ui/react@^1.9.0, cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/progress.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/progress)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/progress.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/progress)
 
 ```tsx
 import { Progress } from "@/components/ui/progress"
@@ -1412,7 +1412,7 @@ pnpm dlx shadcn@latest add @dolingo/skeleton
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/skeleton.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/skeleton)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/skeleton.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/skeleton)
 
 ```tsx
 import { Skeleton } from "@/components/ui/skeleton"
@@ -1436,7 +1436,7 @@ pnpm dlx shadcn@latest add @dolingo/sonner
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, lucide-react@^1.89.0, next-themes@^0.4.6, sonner@^2.0.8, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/sonner.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/sonner)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/sonner.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/sonner)
 
 ```tsx
 import { Toaster } from "@/components/ui/sonner"
@@ -1459,7 +1459,7 @@ pnpm dlx shadcn@latest add @dolingo/spinner
 
 **CLI 自动处理的直接依赖** cn@^0.5.2, lucide-react@^1.89.0, @dolingo/theme, @dolingo/use-dolingo-locale
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/spinner.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/spinner)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/spinner.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/spinner)
 
 ```tsx
 import { Spinner } from "@/components/ui/spinner"
@@ -1487,7 +1487,7 @@ pnpm dlx shadcn@latest add @dolingo/doo
 
 **CLI 自动处理的直接依赖** @dolingo/theme
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/doo.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/doo)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/doo.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/doo)
 
 ```tsx
 import { Doo } from "@/components/ui/doo"
@@ -1495,6 +1495,28 @@ import { Doo } from "@/components/ui/doo"
 export function Example() {
   return (
     <Doo pose="reading" size={160} animated interactive aria-label="Doo reading" />
+  )
+}
+```
+
+### DooLesson（课程反馈） · `doo-lesson`
+
+用 state 控制 idle、thinking、idea、waiting、correct、incorrect、encourage 或 completed。反馈会保留到下一次状态变化。size 默认 128，animated 和 shading 默认开启。遵循系统减少动态效果设置。独立传达结果时请提供 aria-label。
+
+**导出** `dooLessonStates`, `type DooLessonState`, `type DooLessonProps`, `DooLesson`
+
+```sh
+pnpm dlx shadcn@latest add @dolingo/doo-lesson
+```
+
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/doo-lesson.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/doo-lesson)
+
+```tsx
+import { DooLesson } from "@/components/ui/doo-lesson"
+
+export function Example() {
+  return (
+    <DooLesson state="correct" size={128} aria-label="Correct" />
   )
 }
 ```
@@ -1509,7 +1531,7 @@ export function Example() {
 pnpm dlx shadcn@latest add @dolingo/brand-logo
 ```
 
-[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.9.0/src/components/ui/brand-logo.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/brand-logo)
+[源码](https://github.com/lenuxo/dolingo-ui/blob/v0.10.0/src/components/ui/brand-logo.tsx) · [预览](https://lenuxo.github.io/dolingo-ui/#/components/brand-logo)
 
 ```tsx
 import { BrandLogo } from "@/components/ui/brand-logo"

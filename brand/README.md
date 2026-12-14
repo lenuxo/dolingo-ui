@@ -7,6 +7,14 @@
 | [C · Mono](dolingo-mono.svg) | Dark mark on light backgrounds only · 仅限浅色背景搭配深色主体 |
 | [Doo](dolingo-chameleon.svg) | Original full-body mascot · 变色龙全身静态原稿 |
 
+## DooLesson · 课堂反馈
+
+[React component / 组件源码](../src/components/ui/doo-lesson.tsx) · [Usage / 使用说明](../AI.zh-CN.md)
+
+Set `state` from the current lesson result. Doo keeps the cue visible until the next state change. Use `animated={false}` for a still frame or `shading={false}` for flat colors.
+
+将 `state` 绑定到练习状态，气泡会保留到下一次状态变化。用 `animated={false}` 关闭动画，用 `shading={false}` 切换为纯色。组件可独立使用，无需安装 Doo 插画。
+
 ## Doo
 
 [Gallery / 角色画廊](https://lenuxo.github.io/dolingo-ui/#/brand?section=gallery) · [Registry setup / 接入指南](https://lenuxo.github.io/dolingo-ui/#/guide?section=registry)
